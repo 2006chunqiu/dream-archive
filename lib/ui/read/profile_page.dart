@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'world.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
@@ -419,6 +421,21 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 12),
+          FilledButton.tonalIcon(
+            onPressed: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      WorldPage(period: p, days: days, openSources: _sources),
+                ),
+              );
+              _refresh();
+            },
+            icon: const Icon(Icons.public_rounded),
+            label: const Text('进入我的梦境世界'),
           ),
           if (p.enough &&
               recent != null &&

@@ -1,4 +1,5 @@
 import '../sculpture.dart';
+import 'atlas.dart';
 
 import 'dart:convert';
 
@@ -187,6 +188,14 @@ class _KnowledgePageState extends State<KnowledgePage> {
           Text(
             '$_conceptCount 个概念  ·  $_cardCount 张卡片  ·  离线可读',
             style: DreamType.small,
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => const Atlas())),
+            icon: const Icon(Icons.hub_outlined),
+            label: const Text('探索意象关系图'),
           ),
           const SizedBox(height: 12),
           TextField(

@@ -13,6 +13,9 @@ class ProfileDream {
       mood = Mood.fromCode(r['mood'] as String?),
       intensity = r['mood_intensity'] as int?,
       stress = r['stress'] as int?,
+      caffeine = r['caffeine'] as String?,
+      exercise = r['exercise'] as String?,
+      dayMood = r['highlight_emotion'] as String?,
       highlight = (r['day'] as String?)?.trim() ?? '',
       interrupted = r['is_interrupted'] == 1,
       lucid = r['is_lucid'] == 1,
@@ -21,6 +24,7 @@ class ProfileDream {
   final String night, title, text, highlight;
   final Mood? mood;
   final int? intensity, stress;
+  final String? caffeine, exercise, dayMood;
   final bool interrupted, lucid, nightmare;
   final symbols = <String, String>{};
   final people = <String>{};
@@ -159,7 +163,7 @@ class DreamProfile {
       final rows = await db.query(
         '''
      SELECT d.id,d.title,d.night_date,coalesce(d.transcript_clean,d.transcript_raw) AS body,
-       d.mood,d.mood_intensity,d.is_lucid,d.is_nightmare,d.is_interrupted,p.stress,
+       d.mood,d.mood_intensity,d.is_lucid,d.is_nightmare,d.is_interrupted,p.stress,p.caffeine,p.exercise,p.highlight_emotion,
        coalesce(nullif(p.highlight,''),p.day_residue) AS day
      FROM dreams d LEFT JOIN pre_sleep_logs p ON p.log_date=d.night_date
      WHERE $valid ORDER BY d.night_date DESC,d.recorded_at DESC,d.id DESC''',

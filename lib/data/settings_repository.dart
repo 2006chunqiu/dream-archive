@@ -194,6 +194,9 @@ class SettingsRepository {
       await db.run('DELETE FROM agent_runs');
       await db.run('DELETE FROM ai_call_logs');
       await db.run(
+        "DELETE FROM app_settings WHERE key='local_feedback' OR key LIKE 'portrait.note.%'",
+      );
+      await db.run(
         'DELETE FROM symbols WHERE id NOT IN '
         '(SELECT DISTINCT symbol_id FROM dream_symbols)',
       );

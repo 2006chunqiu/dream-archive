@@ -1,4 +1,5 @@
 import '../read/profile_page.dart';
+import 'feedback.dart';
 import '../sculpture.dart';
 import '../account_switch.dart';
 
@@ -366,12 +367,23 @@ class _MePageState extends State<MePage> {
                   onTap: _checkingKnowledge ? null : _reloadKnowledge,
                 ),
                 _SettingsTile(
-                  icon: Icons.system_update_alt,
-                  title: '检查更新',
-                  subtitle: '当前版本 $_installedLabel',
-                  trailing: _checking ? '检查中…' : '检查',
-                  onTap: () => _checkUpdate(),
+                  icon: Icons.rate_review_outlined,
+                  title: '试用反馈',
+                  subtitle: '记录体验，在本机预览与复制',
+                  trailing: '填写',
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const FeedbackPage()),
+                  ),
                 ),
+                if (AppInfo.updateUrl.isNotEmpty)
+                  _SettingsTile(
+                    icon: Icons.system_update_alt,
+                    title: '检查更新',
+                    subtitle: '当前版本 $_installedLabel',
+                    trailing: _checking ? '检查中…' : '检查',
+                    onTap: () => _checkUpdate(),
+                  ),
               ],
             ),
           ),
