@@ -63,6 +63,7 @@ void main() {
         'classify',
         'reflection',
         'knowledge_interpretation',
+        'compare',
         'extract',
       ]) {
         await expectLater(send(feature), denied);

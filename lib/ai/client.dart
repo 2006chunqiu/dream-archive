@@ -281,7 +281,8 @@ class AiClient {
                 protect != null &&
                     feature != 'extract' &&
                     feature != 'verify' &&
-                    feature != 'knowledge_interpretation'
+                    feature != 'knowledge_interpretation' &&
+                    feature != 'compare'
                 ? await protect!(user)
                 : user,
           },

@@ -46,10 +46,9 @@ class RecorderService {
 
   Future<bool> requestPermission() async {
     final status = await Permission.microphone.request();
-    if (status.isGranted) return true;
-    if (status.isPermanentlyDenied || status.isRestricted) return false;
-    _recorder ??= AudioRecorder();
-    return _recorder!.hasPermission();
+    // The record plugin's hasPermission can prompt a second time.
+    // Respect the first Android decision and show the writing fallback.
+    return status.isGranted;
   }
 
   Future<bool> hasPermission() async {

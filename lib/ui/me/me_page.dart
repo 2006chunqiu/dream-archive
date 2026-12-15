@@ -238,16 +238,16 @@ class _MePageState extends State<MePage> {
                     const Divider(),
                     _ConsentRow(
                       title: '文本处理',
-                      desc: '校订后的梦文本发送到服务做整理',
+                      desc: '发送选中的文本以整理、分类、对读或续写',
                       on: _consents['text'] ?? false,
                       onChanged: (v) => _toggle('text', v),
                     ),
                     const Divider(),
                     _ConsentRow(
-                      title: '配图生成（可选）',
-                      desc: '只发送通过复核的画面描述',
-                      on: _consents['image'] ?? false,
-                      onChanged: (v) => _toggle('image', v),
+                      title: '向量检索',
+                      desc: '仅点云端精排并确认时提交搜索词与候选片段',
+                      on: _consents['embedding'] ?? false,
+                      onChanged: (v) => _toggle('embedding', v),
                     ),
                     const Divider(),
                     _ConsentRow(
@@ -452,6 +452,13 @@ class _MePageState extends State<MePage> {
 
   Future<void> _toggle(String scope, bool value) async {
     if (value) {
+      final cfg = await slf.jobs.config();
+      if (!mounted) return;
+      if ((scope == 'asr' ? !cfg.hasAsr : !cfg.isConfigured) ||
+          (scope == 'embedding' && _consents['text'] != true)) {
+        Crumbs.show(context, '请先在 AI 服务设置中配置对应服务，向量检索还需文本授权。');
+        return;
+      }
       await slf.settings.grant(scope);
     } else {
       await slf.settings.revoke(scope);

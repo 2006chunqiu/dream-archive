@@ -57,6 +57,15 @@ class DemoClient extends AiClient {
           ],
           'is_interrupted': null,
         });
+      case 'compare':
+        return jsonEncode({
+          'observations': [
+            {
+              'text': '一种看法是，可以对照两段里你所在的位置。回忆当时的声音和光线，两次有没有不同？',
+              'evidence_ids': ['E1', 'E2'],
+            },
+          ],
+        });
       case 'classify':
         return jsonEncode({
           'flag': SafetyGateway.evaluateLocal(text).level.code,

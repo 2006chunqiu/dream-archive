@@ -61,6 +61,7 @@ Future<bool> ensureConsent(BuildContext context, String scope) async {
     context: context,
     builder: (ctx) => AlertDialog(
       title: Text(t.$1),
+      scrollable: true,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

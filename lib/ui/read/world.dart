@@ -1,3 +1,5 @@
+import 'compare_dreams.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
@@ -216,6 +218,19 @@ class _WorldState extends State<WorldPage> {
                       onPressed: () => explore(name),
                       child: const Text('关联知识'),
                     ),
+                    if (ProfilePeriod.nightsOf(focus.dreams) >= 2)
+                      TextButton(
+                        onPressed: () async {
+                          await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => CompareDreams(focus),
+                            ),
+                          );
+                          await refresh();
+                        },
+                        child: const Text('双夜对读'),
+                      ),
                   ],
                 ),
                 if (shared.isNotEmpty) ...[
