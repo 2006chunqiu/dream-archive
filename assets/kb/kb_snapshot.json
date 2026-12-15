@@ -1,0 +1,6617 @@
+{
+  "kb_version": "2026.12.14-a",
+  "schema_version": 1,
+  "concepts": [
+    {
+      "id": "stairs",
+      "kind": "image",
+      "name": "楼梯",
+      "name_trad": "樓梯",
+      "lang": "zh"
+    },
+    {
+      "id": "falling",
+      "kind": "sensation",
+      "name": "坠落",
+      "name_trad": "墜落",
+      "lang": "zh"
+    },
+    {
+      "id": "flying",
+      "kind": "action",
+      "name": "飞行",
+      "name_trad": "飛行",
+      "lang": "zh"
+    },
+    {
+      "id": "lost",
+      "kind": "action",
+      "name": "迷路",
+      "name_trad": "迷路",
+      "lang": "zh"
+    },
+    {
+      "id": "house",
+      "kind": "place",
+      "name": "房屋",
+      "name_trad": "房屋",
+      "lang": "zh"
+    },
+    {
+      "id": "door",
+      "kind": "image",
+      "name": "门",
+      "name_trad": "門",
+      "lang": "zh"
+    },
+    {
+      "id": "water",
+      "kind": "image",
+      "name": "水",
+      "name_trad": "水",
+      "lang": "zh"
+    },
+    {
+      "id": "fire",
+      "kind": "image",
+      "name": "火",
+      "name_trad": "火",
+      "lang": "zh"
+    },
+    {
+      "id": "snake",
+      "kind": "image",
+      "name": "蛇",
+      "name_trad": "蛇",
+      "lang": "zh"
+    },
+    {
+      "id": "animal",
+      "kind": "image",
+      "name": "动物",
+      "name_trad": "動物",
+      "lang": "zh"
+    },
+    {
+      "id": "exam",
+      "kind": "plot",
+      "name": "考试",
+      "name_trad": "考試",
+      "lang": "zh"
+    },
+    {
+      "id": "late",
+      "kind": "plot",
+      "name": "迟到",
+      "name_trad": "遲到",
+      "lang": "zh"
+    },
+    {
+      "id": "classroom",
+      "kind": "place",
+      "name": "教室",
+      "name_trad": "教室",
+      "lang": "zh"
+    },
+    {
+      "id": "stranger",
+      "kind": "role",
+      "name": "陌生人",
+      "name_trad": "陌生人",
+      "lang": "zh"
+    },
+    {
+      "id": "family",
+      "kind": "role",
+      "name": "家人",
+      "name_trad": "家人",
+      "lang": "zh"
+    },
+    {
+      "id": "chase",
+      "kind": "action",
+      "name": "被追",
+      "name_trad": "被追",
+      "lang": "zh"
+    },
+    {
+      "id": "teeth",
+      "kind": "image",
+      "name": "牙齿",
+      "name_trad": "牙齒",
+      "lang": "zh"
+    },
+    {
+      "id": "naked",
+      "kind": "sensation",
+      "name": "裸体",
+      "name_trad": "裸體",
+      "lang": "zh"
+    },
+    {
+      "id": "paralysis",
+      "kind": "sensation",
+      "name": "无法移动",
+      "name_trad": "無法移動",
+      "lang": "zh"
+    },
+    {
+      "id": "death",
+      "kind": "plot",
+      "name": "死亡",
+      "name_trad": "死亡",
+      "lang": "zh"
+    },
+    {
+      "id": "reunion",
+      "kind": "plot",
+      "name": "重逢",
+      "name_trad": "重逢",
+      "lang": "zh"
+    },
+    {
+      "id": "lucid",
+      "kind": "plot",
+      "name": "清醒梦",
+      "name_trad": "清醒夢",
+      "lang": "zh"
+    },
+    {
+      "id": "memory",
+      "kind": "plot",
+      "name": "白天经历入梦",
+      "name_trad": "白天經歷入夢",
+      "lang": "zh"
+    },
+    {
+      "id": "loss",
+      "kind": "plot",
+      "name": "梦见逝者",
+      "name_trad": "夢見逝者",
+      "lang": "zh"
+    },
+    {
+      "id": "nightmare",
+      "kind": "plot",
+      "name": "噩梦",
+      "name_trad": "噩夢",
+      "lang": "zh"
+    },
+    {
+      "id": "train",
+      "kind": "image",
+      "name": "列车",
+      "lang": "zh"
+    },
+    {
+      "id": "phone",
+      "kind": "image",
+      "name": "手机",
+      "lang": "zh"
+    },
+    {
+      "id": "lift",
+      "kind": "image",
+      "name": "电梯",
+      "lang": "zh"
+    },
+    {
+      "id": "bridge",
+      "kind": "place",
+      "name": "桥",
+      "lang": "zh"
+    },
+    {
+      "id": "ocean",
+      "kind": "place",
+      "name": "大海",
+      "lang": "zh"
+    },
+    {
+      "id": "boat",
+      "kind": "image",
+      "name": "船",
+      "lang": "zh"
+    },
+    {
+      "id": "rain",
+      "kind": "image",
+      "name": "雨",
+      "lang": "zh"
+    },
+    {
+      "id": "snow",
+      "kind": "image",
+      "name": "雪",
+      "lang": "zh"
+    },
+    {
+      "id": "forest",
+      "kind": "place",
+      "name": "森林",
+      "lang": "zh"
+    },
+    {
+      "id": "mountain",
+      "kind": "place",
+      "name": "山",
+      "lang": "zh"
+    },
+    {
+      "id": "school",
+      "kind": "place",
+      "name": "校园",
+      "lang": "zh"
+    },
+    {
+      "id": "dorm",
+      "kind": "place",
+      "name": "宿舍",
+      "lang": "zh"
+    },
+    {
+      "id": "office",
+      "kind": "place",
+      "name": "办公室",
+      "lang": "zh"
+    },
+    {
+      "id": "stage",
+      "kind": "place",
+      "name": "舞台",
+      "lang": "zh"
+    },
+    {
+      "id": "friend",
+      "kind": "image",
+      "name": "朋友",
+      "lang": "zh"
+    },
+    {
+      "id": "pet",
+      "kind": "image",
+      "name": "宠物",
+      "lang": "zh"
+    },
+    {
+      "id": "mirror",
+      "kind": "image",
+      "name": "镜子",
+      "lang": "zh"
+    },
+    {
+      "id": "key",
+      "kind": "image",
+      "name": "钥匙",
+      "lang": "zh"
+    },
+    {
+      "id": "clock",
+      "kind": "image",
+      "name": "时钟",
+      "lang": "zh"
+    },
+    {
+      "id": "sound",
+      "kind": "sensation",
+      "name": "声音",
+      "lang": "zh"
+    },
+    {
+      "id": "smell",
+      "kind": "sensation",
+      "name": "气味",
+      "lang": "zh"
+    },
+    {
+      "id": "color",
+      "kind": "sensation",
+      "name": "颜色",
+      "lang": "zh"
+    },
+    {
+      "id": "running",
+      "kind": "plot",
+      "name": "跑不动",
+      "lang": "zh"
+    },
+    {
+      "id": "voice",
+      "kind": "sensation",
+      "name": "说不出话",
+      "lang": "zh"
+    },
+    {
+      "id": "loop",
+      "kind": "plot",
+      "name": "重复梦",
+      "lang": "zh"
+    },
+    {
+      "id": "wake",
+      "kind": "plot",
+      "name": "假醒",
+      "lang": "zh"
+    },
+    {
+      "id": "recall",
+      "kind": "plot",
+      "name": "梦的回忆",
+      "lang": "zh"
+    },
+    {
+      "id": "butterfly",
+      "kind": "image",
+      "name": "蝴蝶",
+      "lang": "zh"
+    },
+    {
+      "id": "garden",
+      "kind": "place",
+      "name": "花园",
+      "lang": "zh"
+    },
+    {
+      "id": "tree",
+      "kind": "image",
+      "name": "树",
+      "lang": "zh"
+    },
+    {
+      "id": "stars",
+      "kind": "image",
+      "name": "星空",
+      "lang": "zh"
+    },
+    {
+      "id": "moon",
+      "kind": "image",
+      "name": "月亮",
+      "lang": "zh"
+    },
+    {
+      "id": "pillow",
+      "kind": "image",
+      "name": "枕头",
+      "lang": "zh"
+    },
+    {
+      "id": "car",
+      "kind": "image",
+      "name": "汽车",
+      "lang": "zh"
+    },
+    {
+      "id": "letter",
+      "kind": "image",
+      "name": "信",
+      "lang": "zh"
+    },
+    {
+      "id": "room",
+      "kind": "place",
+      "name": "密室",
+      "lang": "zh"
+    },
+    {
+      "id": "bag",
+      "kind": "image",
+      "name": "背包",
+      "lang": "zh"
+    },
+    {
+      "id": "crowd",
+      "kind": "image",
+      "name": "人群",
+      "lang": "zh"
+    },
+    {
+      "id": "food",
+      "kind": "image",
+      "name": "食物",
+      "lang": "zh"
+    },
+    {
+      "id": "library",
+      "kind": "place",
+      "name": "图书馆",
+      "lang": "zh"
+    },
+    {
+      "id": "keysong",
+      "kind": "image",
+      "name": "旋律",
+      "lang": "zh"
+    },
+    {
+      "id": "camera",
+      "kind": "image",
+      "name": "相机",
+      "lang": "zh"
+    }
+  ],
+  "aliases": [
+    {
+      "concept_id": "stairs",
+      "alias": "楼梯",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stairs",
+      "alias": "楼梯间",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stairs",
+      "alias": "楼梯口",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stairs",
+      "alias": "梯子",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stairs",
+      "alias": "台阶",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stairs",
+      "alias": "楼梯上",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stairs",
+      "alias": "台阶上",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "falling",
+      "alias": "坠落",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "falling",
+      "alias": "掉下去",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "falling",
+      "alias": "掉下来",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "falling",
+      "alias": "摔下去",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "falling",
+      "alias": "失重",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "falling",
+      "alias": "往下掉",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "flying",
+      "alias": "飞行",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "flying",
+      "alias": "飞",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "flying",
+      "alias": "飞起来",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "flying",
+      "alias": "飘浮",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "flying",
+      "alias": "腾空",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "flying",
+      "alias": "悬浮",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lost",
+      "alias": "迷路",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lost",
+      "alias": "找不到路",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lost",
+      "alias": "找不到出口",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lost",
+      "alias": "走不出去",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "house",
+      "alias": "房子",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "house",
+      "alias": "房屋",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "house",
+      "alias": "屋子",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "house",
+      "alias": "房间",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "house",
+      "alias": "大楼",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "house",
+      "alias": "楼道",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "door",
+      "alias": "门",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "door",
+      "alias": "房门",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "door",
+      "alias": "大门",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "door",
+      "alias": "锁门",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "door",
+      "alias": "开门",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "water",
+      "alias": "水",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "water",
+      "alias": "河里",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "water",
+      "alias": "海边",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "water",
+      "alias": "游泳",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "water",
+      "alias": "涨水",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "water",
+      "alias": "落水",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "fire",
+      "alias": "火",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "fire",
+      "alias": "着火",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "fire",
+      "alias": "燃烧",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "fire",
+      "alias": "火焰",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "fire",
+      "alias": "火灾",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "snake",
+      "alias": "蛇",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "snake",
+      "alias": "小蛇",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "snake",
+      "alias": "毒蛇",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "snake",
+      "alias": "大蛇",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "snake",
+      "alias": "蟒蛇",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "animal",
+      "alias": "动物",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "animal",
+      "alias": "猫",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "animal",
+      "alias": "狗",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "animal",
+      "alias": "老鼠",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "animal",
+      "alias": "鸟",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "animal",
+      "alias": "鱼",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "exam",
+      "alias": "考试",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "exam",
+      "alias": "考试迟到",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "exam",
+      "alias": "考场上",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "exam",
+      "alias": "答卷",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "exam",
+      "alias": "考试紧张",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "late",
+      "alias": "迟到",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "late",
+      "alias": "赶不上",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "late",
+      "alias": "来不及",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "late",
+      "alias": "错过",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "classroom",
+      "alias": "教室",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "classroom",
+      "alias": "课堂",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "classroom",
+      "alias": "上课",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "classroom",
+      "alias": "课堂里",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stranger",
+      "alias": "陌生人",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stranger",
+      "alias": "不认识的人",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stranger",
+      "alias": "生人",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "family",
+      "alias": "家人",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "family",
+      "alias": "父母",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "family",
+      "alias": "妈妈",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "family",
+      "alias": "爸爸",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "family",
+      "alias": "哥哥",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "family",
+      "alias": "姐姐",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "chase",
+      "alias": "被追",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "chase",
+      "alias": "追赶",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "chase",
+      "alias": "逃跑",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "chase",
+      "alias": "逃不掉",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "chase",
+      "alias": "有人在追",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "teeth",
+      "alias": "牙齿",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "teeth",
+      "alias": "掉牙",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "teeth",
+      "alias": "牙掉了",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "teeth",
+      "alias": "牙疼",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "teeth",
+      "alias": "牙齿脱落",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "naked",
+      "alias": "裸体",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "naked",
+      "alias": "没穿衣服",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "naked",
+      "alias": "赤身",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "naked",
+      "alias": "光着身子",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "paralysis",
+      "alias": "动不了",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "paralysis",
+      "alias": "无法移动",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "paralysis",
+      "alias": "迈不开腿",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "paralysis",
+      "alias": "身体僵硬",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "death",
+      "alias": "死亡",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "death",
+      "alias": "死去",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "death",
+      "alias": "死人",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "death",
+      "alias": "葬礼",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "reunion",
+      "alias": "重逢",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "reunion",
+      "alias": "见到故人",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "reunion",
+      "alias": " reunion",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "reunion",
+      "alias": "久别",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lucid",
+      "alias": "清醒梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lucid",
+      "alias": "知道自己做梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lucid",
+      "alias": "梦里知道在做梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lucid",
+      "alias": "lucid",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "memory",
+      "alias": "白天经历",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "memory",
+      "alias": "回忆入梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "memory",
+      "alias": "白天的事",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "memory",
+      "alias": "最近的事",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "loss",
+      "alias": "逝者",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "loss",
+      "alias": "去世的亲人",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "loss",
+      "alias": "梦见去世的人",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "loss",
+      "alias": "亡故",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "nightmare",
+      "alias": "噩梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "nightmare",
+      "alias": "恶梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "nightmare",
+      "alias": "被吓醒",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "nightmare",
+      "alias": "恐惧的梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "train",
+      "alias": "列车",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "train",
+      "alias": "火车",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "train",
+      "alias": "地铁",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "train",
+      "alias": "高铁",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "train",
+      "alias": "車站",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "train",
+      "alias": "站台",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "train",
+      "alias": "赶火车",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "phone",
+      "alias": "手机",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "phone",
+      "alias": "电话",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "phone",
+      "alias": "手機",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "phone",
+      "alias": "消息",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "phone",
+      "alias": "聊天记录",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "phone",
+      "alias": "拨号",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lift",
+      "alias": "电梯",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lift",
+      "alias": "電梯",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lift",
+      "alias": "升降梯",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lift",
+      "alias": "坐电梯",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "bridge",
+      "alias": "桥",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "bridge",
+      "alias": "大桥",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "bridge",
+      "alias": "桥梁",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "bridge",
+      "alias": "過橋",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "bridge",
+      "alias": "过桥",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "ocean",
+      "alias": "大海",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "ocean",
+      "alias": "海",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "ocean",
+      "alias": "海边",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "ocean",
+      "alias": "海浪",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "ocean",
+      "alias": "沙滩",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "ocean",
+      "alias": "海洋",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "boat",
+      "alias": "船",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "boat",
+      "alias": "小船",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "boat",
+      "alias": "航行",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "boat",
+      "alias": "帆船",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "boat",
+      "alias": "漂流",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "rain",
+      "alias": "雨",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "rain",
+      "alias": "下雨",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "rain",
+      "alias": "暴雨",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "rain",
+      "alias": "雨伞",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "rain",
+      "alias": "雷雨",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "rain",
+      "alias": "风雨",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "snow",
+      "alias": "雪",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "snow",
+      "alias": "下雪",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "snow",
+      "alias": "冰",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "snow",
+      "alias": "冰雪",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "snow",
+      "alias": "暴风雪",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "forest",
+      "alias": "森林",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "forest",
+      "alias": "树林",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "forest",
+      "alias": "林间",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "forest",
+      "alias": "迷雾",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "mountain",
+      "alias": "山",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "mountain",
+      "alias": "高山",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "mountain",
+      "alias": "登山",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "mountain",
+      "alias": "爬山",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "mountain",
+      "alias": "山顶",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "school",
+      "alias": "校园",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "school",
+      "alias": "学校",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "school",
+      "alias": "母校",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "school",
+      "alias": "操场",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "school",
+      "alias": "高中",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "dorm",
+      "alias": "宿舍",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "dorm",
+      "alias": "寝室",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "dorm",
+      "alias": "室友",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "dorm",
+      "alias": "床铺",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "office",
+      "alias": "办公室",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "office",
+      "alias": "上班",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "office",
+      "alias": "公司",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "office",
+      "alias": "实习",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "office",
+      "alias": "工作",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stage",
+      "alias": "舞台",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stage",
+      "alias": "演讲",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stage",
+      "alias": "表演",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stage",
+      "alias": "答辩",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stage",
+      "alias": "公开发言",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "friend",
+      "alias": "朋友",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "friend",
+      "alias": "故友",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "friend",
+      "alias": "同学",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "friend",
+      "alias": "旧友",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "friend",
+      "alias": "好友",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "pet",
+      "alias": "宠物",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "pet",
+      "alias": "小猫",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "pet",
+      "alias": "小狗",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "pet",
+      "alias": "猫",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "pet",
+      "alias": "狗",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "pet",
+      "alias": "宠物猫",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "mirror",
+      "alias": "镜子",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "mirror",
+      "alias": "鏡子",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "mirror",
+      "alias": "倒影",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "mirror",
+      "alias": "照镜子",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "key",
+      "alias": "钥匙",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "key",
+      "alias": "門鎖",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "key",
+      "alias": "锁",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "key",
+      "alias": "开锁",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "key",
+      "alias": "找钥匙",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "clock",
+      "alias": "时钟",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "clock",
+      "alias": "时间",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "clock",
+      "alias": "钟表",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "clock",
+      "alias": "手表",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "clock",
+      "alias": "时间变慢",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "sound",
+      "alias": "声音",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "sound",
+      "alias": "音乐",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "sound",
+      "alias": "歌声",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "sound",
+      "alias": "呼喊",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "sound",
+      "alias": "听见",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "smell",
+      "alias": "气味",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "smell",
+      "alias": "香味",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "smell",
+      "alias": "气息",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "smell",
+      "alias": "嗅觉",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "smell",
+      "alias": "味道",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "color",
+      "alias": "颜色",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "color",
+      "alias": "色彩",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "color",
+      "alias": "黑白",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "color",
+      "alias": "彩色",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "color",
+      "alias": "红色",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "color",
+      "alias": "蓝色",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "running",
+      "alias": "跑不动",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "running",
+      "alias": "奔跑",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "running",
+      "alias": "逃跑",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "running",
+      "alias": "腿软",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "running",
+      "alias": "跑步",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "voice",
+      "alias": "说不出话",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "voice",
+      "alias": "失声",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "voice",
+      "alias": "喊不出来",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "voice",
+      "alias": "无法说话",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "loop",
+      "alias": "重复梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "loop",
+      "alias": "循环",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "loop",
+      "alias": "反复做同一个梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "loop",
+      "alias": "循环梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "wake",
+      "alias": "假醒",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "wake",
+      "alias": "梦中梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "wake",
+      "alias": "以为醒了",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "wake",
+      "alias": "醒不来",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "recall",
+      "alias": "梦的回忆",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "recall",
+      "alias": "梦境回忆",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "recall",
+      "alias": "忘记梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "recall",
+      "alias": "记不住梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "recall",
+      "alias": "快速眼动",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "recall",
+      "alias": "REM",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "recall",
+      "alias": "非快速眼动",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "butterfly",
+      "alias": "蝴蝶",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "butterfly",
+      "alias": "梦蝶",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "butterfly",
+      "alias": "庄周",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "butterfly",
+      "alias": "蝶",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "butterfly",
+      "alias": "莊周",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "garden",
+      "alias": "花园",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "garden",
+      "alias": "花园梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "garden",
+      "alias": "花朵",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "garden",
+      "alias": "花园游玩",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "garden",
+      "alias": "庭院",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "tree",
+      "alias": "树",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "tree",
+      "alias": "大树",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "tree",
+      "alias": "槐树",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "tree",
+      "alias": "树洞",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "tree",
+      "alias": "蚂蚁",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stars",
+      "alias": "星空",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stars",
+      "alias": "星座",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stars",
+      "alias": "星星",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stars",
+      "alias": "夜空",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stars",
+      "alias": "黄道",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stars",
+      "alias": "十二星座",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stars",
+      "alias": "星象",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "moon",
+      "alias": "月亮",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "moon",
+      "alias": "月光",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "moon",
+      "alias": "月食",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "moon",
+      "alias": "满月",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "moon",
+      "alias": "明月",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "pillow",
+      "alias": "枕头",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "pillow",
+      "alias": "黄粱一梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "pillow",
+      "alias": "邯郸梦",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "pillow",
+      "alias": "黄粱",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "pillow",
+      "alias": "枕中记",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "car",
+      "alias": "汽车",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "car",
+      "alias": "开车",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "car",
+      "alias": "刹车",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "car",
+      "alias": "车辆",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "car",
+      "alias": "方向盘",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "letter",
+      "alias": "信",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "letter",
+      "alias": "书信",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "letter",
+      "alias": "信封",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "letter",
+      "alias": "日记",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "letter",
+      "alias": "写字",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "room",
+      "alias": "密室",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "room",
+      "alias": "空房间",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "room",
+      "alias": "新房间",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "room",
+      "alias": "走廊",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "room",
+      "alias": "隐藏房间",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "bag",
+      "alias": "背包",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "bag",
+      "alias": "丢东西",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "bag",
+      "alias": "行李",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "bag",
+      "alias": "箱子",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "bag",
+      "alias": "忘带东西",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "crowd",
+      "alias": "人群",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "crowd",
+      "alias": "拥挤",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "crowd",
+      "alias": "人山人海",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "crowd",
+      "alias": "人潮",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "food",
+      "alias": "食物",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "food",
+      "alias": "吃饭",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "food",
+      "alias": "饭桌",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "food",
+      "alias": "聚餐",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "food",
+      "alias": "味觉",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "library",
+      "alias": "图书馆",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "library",
+      "alias": "书店",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "library",
+      "alias": "找书",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "library",
+      "alias": "阅读",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "library",
+      "alias": "书架",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lost",
+      "alias": "走丢",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "lost",
+      "alias": "找不到家",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "door",
+      "alias": "推门",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "door",
+      "alias": "敲门",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "late",
+      "alias": "误点",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "classroom",
+      "alias": "课桌",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "classroom",
+      "alias": "黑板",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "stranger",
+      "alias": "路人",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "family",
+      "alias": "亲人",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "naked",
+      "alias": "衣着不合适",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "naked",
+      "alias": "忘穿衣服",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "paralysis",
+      "alias": "鬼压床",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "reunion",
+      "alias": "相见",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "reunion",
+      "alias": "再见",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "reunion",
+      "alias": "故人",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "keysong",
+      "alias": "旋律",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "keysong",
+      "alias": "乐器",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "keysong",
+      "alias": "钢琴",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "keysong",
+      "alias": "歌曲",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "keysong",
+      "alias": "唱歌",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "camera",
+      "alias": "相机",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "camera",
+      "alias": "照片",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "camera",
+      "alias": "拍照",
+      "lang": "zh"
+    },
+    {
+      "concept_id": "camera",
+      "alias": "合照",
+      "lang": "zh"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_freud_interpretation",
+      "kind": "psych_history",
+      "title": "《梦的解析》（Die Traumdeutung）",
+      "institution": "Sigmund Freud（A. A. Brill 1913 英译）"
+    },
+    {
+      "id": "src_pelliot_3908",
+      "kind": "dream_book",
+      "title": "《新集周公解梦书》（敦煌写本）",
+      "institution": "法国国家图书馆（Bibliothèque nationale de France）"
+    },
+    {
+      "id": "src_chester_beatty",
+      "kind": "dream_book",
+      "title": "Chester Beatty III 梦书（古埃及）",
+      "institution": "大英博物馆（The British Museum）"
+    },
+    {
+      "id": "src_or_14221",
+      "kind": "dream_book",
+      "title": "匿名解梦写本（Or 14221）",
+      "institution": "大英图书馆（The British Library）/ Qatar Digital Library"
+    },
+    {
+      "id": "src_pmid_15612605",
+      "kind": "science",
+      "title": "Typical dreams: stability and gender differences.",
+      "institution": "The Journal of psychology"
+    },
+    {
+      "id": "src_pmid_42937088",
+      "kind": "science",
+      "title": "Typical Dream Themes in a Large Internet Sample: A Replication and Extension.",
+      "institution": "Journal of sleep research"
+    },
+    {
+      "id": "src_pmid_27337287",
+      "kind": "science",
+      "title": "Lucid dreaming incidence: A quality effects meta-analysis of 50years of research.",
+      "institution": "Consciousness and cognition"
+    },
+    {
+      "id": "src_pmid_29868897",
+      "kind": "science",
+      "title": "Incorporation of recent waking-life experiences in dreams correlates with frontal theta activity in REM sleep.",
+      "institution": "Social cognitive and affective neuroscience"
+    },
+    {
+      "id": "src_pmid_41570642",
+      "kind": "science",
+      "title": "Dreams of the deceased: A scoping and mixed-methods systematic review.",
+      "institution": "Sleep medicine"
+    },
+    {
+      "id": "src_pmid_42603389",
+      "kind": "science",
+      "title": "Adverse experiences in childhood and adolescence in relation to sleep health in adulthood: An overview of systematic reviews and a global evidence map.",
+      "institution": "Sleep medicine reviews"
+    },
+    {
+      "id": "src_journal",
+      "kind": "reflection",
+      "title": "梦境档案员 · 口述与观察手册",
+      "institution": "梦境档案员"
+    },
+    {
+      "id": "src_20417102",
+      "kind": "science",
+      "title": "Dreaming of a learning task is associated with enhanced sleep-dependent memory consolidation",
+      "institution": "E. J. Wamsley 等"
+    },
+    {
+      "id": "src_28394322",
+      "kind": "science",
+      "title": "The neural correlates of dreaming",
+      "institution": "F. Siclari 等"
+    },
+    {
+      "id": "src_29682834",
+      "kind": "science",
+      "title": "The nature of delayed dream incorporation ('dream-lag effect'): Personally significant events persist, but not major daily activities or concerns",
+      "institution": "Journal of Sleep Research · PMID 29682834"
+    },
+    {
+      "id": "src_9817817",
+      "kind": "science",
+      "title": "Emotions in diary dreams",
+      "institution": "M. Schredl 等"
+    },
+    {
+      "id": "src_33607035",
+      "kind": "science",
+      "title": "Real-time dialogue between experimenters and dreamers during REM sleep",
+      "institution": "K. R. Konkoly 等"
+    },
+    {
+      "id": "src_37891763",
+      "kind": "science",
+      "title": "Mental Imagery in Dreams of Congenitally Blind People",
+      "institution": "M. J. O. Andrade"
+    },
+    {
+      "id": "src_15739850",
+      "kind": "science",
+      "title": "Time required for motor activity in lucid dreams",
+      "institution": "D. Erlacher 与 M. Schredl"
+    },
+    {
+      "id": "src_lit0",
+      "kind": "religion_lit",
+      "title": "《庄子·齐物论》",
+      "institution": "庄周"
+    },
+    {
+      "id": "src_lit1",
+      "kind": "religion_lit",
+      "title": "《枕中记》",
+      "institution": "沈既济"
+    },
+    {
+      "id": "src_lit2",
+      "kind": "religion_lit",
+      "title": "《南柯太守传》",
+      "institution": "李公佐"
+    },
+    {
+      "id": "src_lit3",
+      "kind": "religion_lit",
+      "title": "《江城子·乙卯正月二十日夜记梦》",
+      "institution": "苏轼"
+    },
+    {
+      "id": "src_lit4",
+      "kind": "religion_lit",
+      "title": "《十一月四日风雨大作》",
+      "institution": "陆游"
+    },
+    {
+      "id": "src_lit5",
+      "kind": "religion_lit",
+      "title": "《梦游天姥吟留别》",
+      "institution": "李白"
+    },
+    {
+      "id": "src_lit6",
+      "kind": "religion_lit",
+      "title": "《梦李白二首》",
+      "institution": "杜甫"
+    },
+    {
+      "id": "src_lit7",
+      "kind": "religion_lit",
+      "title": "《牡丹亭·惊梦》",
+      "institution": "汤显祖"
+    },
+    {
+      "id": "src_lit8",
+      "kind": "religion_lit",
+      "title": "《西江月·世事一场大梦》",
+      "institution": "苏轼"
+    },
+    {
+      "id": "src_sky0",
+      "kind": "astrology",
+      "title": "The World between Empires · 173",
+      "institution": "大都会艺术博物馆"
+    },
+    {
+      "id": "src_sky1",
+      "kind": "astrology",
+      "title": "Quick Look Guide",
+      "institution": "美国国会图书馆"
+    },
+    {
+      "id": "src_sky2",
+      "kind": "astrology",
+      "title": "What Is the Ecliptic?",
+      "institution": "Sky & Telescope"
+    }
+  ],
+  "source_versions": [
+    {
+      "id": "ver_freud_brill_1913",
+      "source_id": "src_freud_interpretation",
+      "edition": "A. A. Brill 1913 English translation",
+      "authors": "Sigmund Freud",
+      "translator": "A. A. Brill",
+      "language": "en",
+      "issued": "1913",
+      "identifier": "66048",
+      "identifier_type": "url",
+      "url": "https://www.gutenberg.org/ebooks/66048",
+      "license": "Public domain (Project Gutenberg)",
+      "verified_at": "2026-12-05",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初"
+    },
+    {
+      "id": "ver_pelliot_3908",
+      "source_id": "src_pelliot_3908",
+      "edition": "Pelliot chinois 3908",
+      "authors": null,
+      "translator": null,
+      "language": "zh",
+      "issued": null,
+      "identifier": "Pelliot chinois 3908",
+      "identifier_type": "catalog",
+      "url": "https://gallica.bnf.fr/ark:/12148/btv1b8302902t",
+      "license": "未确认（Gallica 使用条件）",
+      "verified_at": "2026-12-05",
+      "era": "唐代",
+      "region": "敦煌",
+      "access": {
+        "status": 403,
+        "outcome": "forbidden",
+        "note": "正文页与 IIIF 清单均返回 403"
+      }
+    },
+    {
+      "id": "ver_ea10683_3",
+      "source_id": "src_chester_beatty",
+      "edition": "EA10683,3",
+      "authors": null,
+      "translator": null,
+      "language": "egy",
+      "issued": null,
+      "identifier": "EA10683,3",
+      "identifier_type": "catalog",
+      "url": "https://www.britishmuseum.org/collection/object/E_EA10683-3",
+      "license": "未确认",
+      "verified_at": "2026-12-05",
+      "era": "古埃及（新王国时期）",
+      "region": "埃及",
+      "access": {
+        "status": 403,
+        "outcome": "forbidden",
+        "note": "藏品页返回 403"
+      }
+    },
+    {
+      "id": "ver_or_14221",
+      "source_id": "src_or_14221",
+      "edition": "Or 14221",
+      "authors": null,
+      "translator": null,
+      "language": "ar",
+      "issued": null,
+      "identifier": "Or 14221",
+      "identifier_type": "catalog",
+      "url": "https://www.qdl.qa/en",
+      "license": "未确认（QDL 版权与复用条件）",
+      "verified_at": "2026-12-05",
+      "era": "伊斯兰中世纪",
+      "region": "中东",
+      "access": {
+        "status": 403,
+        "outcome": "forbidden",
+        "note": "18v 叶面返回 403，IIIF 清单超时"
+      }
+    },
+    {
+      "id": "ver_pmid_15612605",
+      "source_id": "src_pmid_15612605",
+      "edition": "The Journal of psychology",
+      "authors": "Schredl M, Ciric P, Götz S",
+      "translator": null,
+      "language": "en",
+      "issued": "2004",
+      "identifier": "10.3200/JRLP.138.6.485-494",
+      "identifier_type": "doi",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15612605/",
+      "license": "见期刊条款（PubMed 记录）",
+      "verified_at": "2026-12-05",
+      "era": "2004",
+      "region": null,
+      "access": {
+        "status": 200,
+        "outcome": "ok",
+        "note": "PubMed 元数据可读，DOI 已 Crossref 核验"
+      }
+    },
+    {
+      "id": "ver_pmid_42937088",
+      "source_id": "src_pmid_42937088",
+      "edition": "Journal of sleep research",
+      "authors": "Friedrich C, Nielsen T",
+      "translator": null,
+      "language": "en",
+      "issued": "2026",
+      "identifier": "10.1111/jsr.70476",
+      "identifier_type": "doi",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42937088/",
+      "license": "见期刊条款（PubMed 记录）",
+      "verified_at": "2026-12-05",
+      "era": "2026",
+      "region": null,
+      "access": {
+        "status": 200,
+        "outcome": "ok",
+        "note": "PubMed 元数据可读，DOI 已 Crossref 核验"
+      }
+    },
+    {
+      "id": "ver_pmid_27337287",
+      "source_id": "src_pmid_27337287",
+      "edition": "Consciousness and cognition",
+      "authors": "Saunders D, Roe C, Smith G",
+      "translator": null,
+      "language": "en",
+      "issued": "2016",
+      "identifier": "10.1016/j.concog.2016.06.002",
+      "identifier_type": "doi",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27337287/",
+      "license": "见期刊条款（PubMed 记录）",
+      "verified_at": "2026-12-05",
+      "era": "2016",
+      "region": null,
+      "access": {
+        "status": 200,
+        "outcome": "ok",
+        "note": "PubMed 元数据可读，DOI 已 Crossref 核验"
+      }
+    },
+    {
+      "id": "ver_pmid_29868897",
+      "source_id": "src_pmid_29868897",
+      "edition": "Social cognitive and affective neuroscience",
+      "authors": "Eichenlaub J, van Rijn E, Gaskell M",
+      "translator": null,
+      "language": "en",
+      "issued": "2018",
+      "identifier": "10.1093/scan/nsy041",
+      "identifier_type": "doi",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29868897/",
+      "license": "见期刊条款（PubMed 记录）",
+      "verified_at": "2026-12-05",
+      "era": "2018",
+      "region": null,
+      "access": {
+        "status": 200,
+        "outcome": "ok",
+        "note": "PubMed 元数据可读，DOI 已 Crossref 核验"
+      }
+    },
+    {
+      "id": "ver_pmid_41570642",
+      "source_id": "src_pmid_41570642",
+      "edition": "Sleep medicine",
+      "authors": "Mamat Z, Owaisi R, Alrai S",
+      "translator": null,
+      "language": "en",
+      "issued": "2026",
+      "identifier": "10.1016/j.sleep.2026.108787",
+      "identifier_type": "doi",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41570642/",
+      "license": "见期刊条款（PubMed 记录）",
+      "verified_at": "2026-12-05",
+      "era": "2026",
+      "region": null,
+      "access": {
+        "status": 200,
+        "outcome": "ok",
+        "note": "PubMed 元数据可读，DOI 已 Crossref 核验"
+      }
+    },
+    {
+      "id": "ver_pmid_42603389",
+      "source_id": "src_pmid_42603389",
+      "edition": "Sleep medicine reviews",
+      "authors": "Gaston S, Zhou W, Singh R",
+      "translator": null,
+      "language": "en",
+      "issued": "2026",
+      "identifier": "10.1016/j.smrv.2026.102350",
+      "identifier_type": "doi",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42603389/",
+      "license": "见期刊条款（PubMed 记录）",
+      "verified_at": "2026-12-05",
+      "era": "2026",
+      "region": null,
+      "access": {
+        "status": 200,
+        "outcome": "ok",
+        "note": "PubMed 元数据可读，DOI 已 Crossref 核验"
+      }
+    },
+    {
+      "id": "ver_journal",
+      "source_id": "src_journal",
+      "edition": "0.4 自我提问练习",
+      "authors": "梦境档案员",
+      "language": "zh",
+      "url": null,
+      "license": "项目原创",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "id": "ver_20417102",
+      "source_id": "src_20417102",
+      "edition": "PubMed 收录摘要",
+      "authors": "E. J. Wamsley 等",
+      "language": "en",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20417102/",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14",
+      "identifier": "20417102",
+      "identifier_type": "pmid"
+    },
+    {
+      "id": "ver_28394322",
+      "source_id": "src_28394322",
+      "edition": "PubMed 收录摘要",
+      "authors": "F. Siclari 等",
+      "language": "en",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28394322/",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14",
+      "identifier": "28394322",
+      "identifier_type": "pmid"
+    },
+    {
+      "id": "ver_29682834",
+      "source_id": "src_29682834",
+      "edition": "PubMed 收录摘要",
+      "authors": "Journal of Sleep Research · PMID 29682834",
+      "language": "en",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29682834/",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14",
+      "identifier": "29682834",
+      "identifier_type": "pmid"
+    },
+    {
+      "id": "ver_9817817",
+      "source_id": "src_9817817",
+      "edition": "PubMed 收录摘要",
+      "authors": "M. Schredl 等",
+      "language": "en",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9817817/",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14",
+      "identifier": "9817817",
+      "identifier_type": "pmid"
+    },
+    {
+      "id": "ver_33607035",
+      "source_id": "src_33607035",
+      "edition": "PubMed 收录摘要",
+      "authors": "K. R. Konkoly 等",
+      "language": "en",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33607035/",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14",
+      "identifier": "33607035",
+      "identifier_type": "pmid"
+    },
+    {
+      "id": "ver_37891763",
+      "source_id": "src_37891763",
+      "edition": "PubMed 收录摘要",
+      "authors": "M. J. O. Andrade",
+      "language": "en",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37891763/",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14",
+      "identifier": "37891763",
+      "identifier_type": "pmid"
+    },
+    {
+      "id": "ver_15739850",
+      "source_id": "src_15739850",
+      "edition": "PubMed 收录摘要",
+      "authors": "D. Erlacher 与 M. Schredl",
+      "language": "en",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15739850/",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14",
+      "identifier": "15739850",
+      "identifier_type": "pmid"
+    },
+    {
+      "id": "ver_lit0",
+      "source_id": "src_lit0",
+      "edition": "维基文库公开文本",
+      "authors": "庄周",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E8%8E%8A%E5%AD%90%E5%85%A7%E7%AF%87%E8%A8%BB/%E5%8D%B7%E4%BA%8C",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "id": "ver_lit1",
+      "source_id": "src_lit1",
+      "edition": "维基文库公开文本",
+      "authors": "沈既济",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E6%9E%95%E4%B8%AD%E8%A8%98",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "id": "ver_lit2",
+      "source_id": "src_lit2",
+      "edition": "维基文库公开文本",
+      "authors": "李公佐",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E5%8D%97%E6%9F%AF%E5%A4%AA%E5%AE%88%E5%82%B3",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "id": "ver_lit3",
+      "source_id": "src_lit3",
+      "edition": "维基文库公开文本",
+      "authors": "苏轼",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E6%B1%9F%E5%9F%8E%E5%AD%90_%28%E8%98%87%E8%BB%BE%29/%E6%B1%9F%E5%9F%8E%E5%AD%90_%28%E4%B9%99%E5%8D%AF%E6%AD%A3%E6%9C%88%E4%BA%8C%E5%8D%81%E6%97%A5%E5%A4%9C%E8%A8%98%E5%A4%A2%29",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "id": "ver_lit4",
+      "source_id": "src_lit4",
+      "edition": "维基文库公开文本",
+      "authors": "陆游",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E5%8D%81%E4%B8%80%E6%9C%88%E5%9B%9B%E6%97%A5%E9%A3%8E%E9%9B%A8%E5%A4%A7%E4%BD%9C",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "id": "ver_lit5",
+      "source_id": "src_lit5",
+      "edition": "维基文库公开文本",
+      "authors": "李白",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E9%81%8A%E5%A4%A9%E5%A7%A5%E5%90%9F%E7%95%99%E5%88%A5",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "id": "ver_lit6",
+      "source_id": "src_lit6",
+      "edition": "维基文库公开文本",
+      "authors": "杜甫",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E6%9D%8E%E7%99%BD%E4%BA%8C%E9%A6%96",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "id": "ver_lit7",
+      "source_id": "src_lit7",
+      "edition": "维基文库公开文本",
+      "authors": "汤显祖",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E7%89%A1%E4%B8%B9%E4%BA%AD/%E9%A9%9A%E5%A4%A2",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "id": "ver_lit8",
+      "source_id": "src_lit8",
+      "edition": "维基文库公开文本",
+      "authors": "苏轼",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E6%B1%9F%E6%9C%88_%28%E8%98%87%E8%BB%BE%29",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "id": "ver_sky0",
+      "source_id": "src_sky0",
+      "edition": "文化与天文资料",
+      "authors": "大都会艺术博物馆",
+      "language": "en",
+      "url": "https://resources.metmuseum.org/resources/metpublications/pdf/The_World_between_Empires_Art_and_Identity_in_the_Ancient_Middle_East.pdf#page=265",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "id": "ver_sky1",
+      "source_id": "src_sky1",
+      "edition": "文化与天文资料",
+      "authors": "美国国会图书馆",
+      "language": "en",
+      "url": "https://www.loc.gov/visit/paths/",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14"
+    },
+    {
+      "id": "ver_sky2",
+      "source_id": "src_sky2",
+      "edition": "文化与天文资料",
+      "authors": "Sky & Telescope",
+      "language": "en",
+      "url": "https://skyandtelescope.org/astronomy-resources/what-is-the-ecliptic/",
+      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
+      "verified_at": "2026-12-14"
+    }
+  ],
+  "passages": [
+    {
+      "id": "pas_freud_stairs",
+      "source_version_id": "ver_freud_brill_1913",
+      "locator": "段落 #579",
+      "public_level": "excerpt",
+      "quote": "But the stairs which I go up are not those of my house; at first I do not recognise them; only the person coming toward me reveals to me the location which they are intended to signify. This woman is the maid of the old lady whom I visit twice daily to give hypodermic injections; the stairs, too, are quite similar to those which I must mount there twice daily.",
+      "summary": "弗洛伊德认为楼梯或攀爬楼梯在梦中几乎固定地象征性交；他把具体某段楼梯与梦中人的住所、日常路径联系起来的解读，依赖梦者本人的联想，不能当作通用含义。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_freud_falling",
+      "source_version_id": "ver_freud_brill_1913",
+      "locator": "段落 #664",
+      "public_level": "excerpt",
+      "quote": "Dreams in which one is flying or hovering, falling, swimming, or the like, belong to the second group of typical dreams. What do these dreams signify? A general statement on this point cannot be made. They signify something different in each case, as we shall hear: only the sensational material which they contain always comes from the same source.",
+      "summary": "弗洛伊德把飞行、悬浮、坠落、游泳一类归为「典型梦」的第二组，并指出它们在各例中的意义并不相同；他只能确认这些梦共享同一类运动感觉材料。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_freud_flying",
+      "source_version_id": "ver_freud_brill_1913",
+      "locator": "段落 #667",
+      "public_level": "excerpt",
+      "quote": "This material, similar in its character and origin consisting of sensations of motion, is now used for the representation of the most manifold dream thoughts. Dreams of flying, for the most part characterised by delight, require the most widely different interpretations—altogether special interpretations in the case of some persons, and even interpretations of a typical nature in that of others. One of my patients was in the habit of dreaming very often that she was suspended above the street at a certain height, without touching the ground. She had grown only to a very small stature, and shunned every kind of contamination which accompanies intercourse with human beings. Her dream of suspension fulfilled both of her wishes, by raising her feet from the ground and by allowing her head to tower in the upper regions. In the case of other female dreamers the dream of flying had the significance of a longing: If I were a little bird; others thus become angels at night because they have missed being called that by day. The intimate connection between flying and the idea of a bird makes it comprehensible that the dream of flying in the case of men usually has a significance of coarse sen",
+      "summary": "弗洛伊德记述飞行梦大多带有愉悦感，需要相当不同的解释；他把这类梦与运动感觉材料联系起来，也提到某些个体中的特殊解释。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_freud_water",
+      "source_version_id": "ver_freud_brill_1913",
+      "locator": "段落 #684",
+      "public_level": "excerpt",
+      "quote": "Another dream of parturition, with its interpretation, I take from the work of E. Jones.[95] “_She stood at the seashore watching a small boy, who seemed to be hers, wading into the water. This he did till the water covered him, and she could only see his head bobbing up and down near the surface. The scene then changed to the crowded hall of a hotel. Her husband left her, and she ‘entered into conversation with’ a stranger._” The second half of the dream was discovered in the analysis to represent a flight from her husband, and the entering into intimate relations with a third person, behind whom was plainly indicated Mr. X.’s brother mentioned in a former dream. The first part of the dream was a fairly evident birth phantasy. In dreams as in mythology, the delivery of a child _from_ the uterine waters is commonly presented by distortion as the entry of the child _into_ water; among many others, the births of Adonis, Osiris, Moses, and Bacchus are well-known illustrations of this. The bobbing up and down of the head in the water at once recalled to the patient the sensation of quickening she had experienced in her only pregnancy. Thinking of the boy going into the water induced a ",
+      "summary": "弗洛伊德把水的梦与出生过程和童年遗尿联系起来，引用了琼斯（E. Jones）记录的临产梦例：梦中看着孩子走进水里被水淹没。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_freud_death",
+      "source_version_id": "ver_freud_brill_1913",
+      "locator": "段落 #419",
+      "public_level": "excerpt",
+      "quote": "In the same way another dream of a more gloomy character was offered me by a female patient as a contradiction to my theory of the wish-dream. The patient, a young girl, began as follows: “You remember that my sister has now only one boy, Charles: she lost the elder one, Otto, while I was still at her house. Otto was my favourite; it was I who really brought him up. I like the other little fellow, too, but of course not nearly as much as the dead one. Now I dreamt last night that _I saw Charles lying dead before me_. _He was lying in his little coffin, his hands folded: there were candles all about, and, in short, it was just like the time of little Otto’s death, which shocked me so profoundly._ Now tell me, what does this mean? You know me: am I really bad enough to wish my sister to lose the only child she has left? Or does the dream mean that I wish Charles to be dead rather than Otto, whom I like so much better?”",
+      "summary": "弗洛伊德记述一位女病人用亲人死亡的梦来反驳他的「愿望满足」理论，并借这例讨论死亡梦与敌对愿望、自责之间的关系。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_freud_exam",
+      "source_version_id": "ver_freud_brill_1913",
+      "locator": "段落 #647",
+      "public_level": "excerpt",
+      "quote": "Every one who has received his degree after having passed the final college examination, complains of the ruthlessness with which he is pursued by the anxiety dream that he will fail, that he must repeat his work, &c. For the holder of the university degree this typical dream is replaced by another, which represents to him that he has to pass the examination for the doctor’s degree, and against which he vainly raises the objection in his sleep that he has already been practising for years—that he is already a university instructor or the head of a law firm. These are the ineradicable memories of the punishments which we suffered when we were children for misdeeds which we had committed—memories which were revived in us on that _dies irae, dies illa_ of the severe examination at the two critical junctures in our studies. The “examination-phobia” of neurotics is also strengthened by this childish fear. After we have ceased to be schoolboys it is no longer our parents and guardians as at first, or our teachers as later on, who see to our punishment; the inexorable chain of causes and effects in life has taken over our further education. Now we dream of examinations for graduation or f",
+      "summary": "弗洛伊德指出，通过毕业考试的人反而常被「考不及格、要重读」的焦虑梦困扰；他注意到这类典型考试梦往往出现于需要为次日某事负责的时刻。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_freud_house",
+      "source_version_id": "ver_freud_brill_1913",
+      "locator": "段落 #719",
+      "public_level": "excerpt",
+      "quote": "These experiences of the day, which are quite prominent in the dream content, were readily reproduced by the dreamer. But he just as readily reproduced an old fragment of infantile recollection which was also utilised by the dream. The stair-house was the house in which he had spent the greatest part of his childhood, and in which he had first become acquainted with sexual problems. In this house he used, among other things, to slide down the banister astride which caused him to become sexually excited. In the dream he also comes down the stairs very rapidly—so rapidly that, according to his own distinct assertions, he hardly touched the individual stairs, but rather “flew” or “slid down,” as we used to say. Upon reference to this infantile experience, the beginning of the dream seems to represent the factor of sexual excitement. In the same house and in the adjacent residence the dreamer used to play pugnacious games with the neighbouring children, in which he satisfied himself just as he did in the dream.",
+      "summary": "弗洛伊德记述一例中，梦里的「楼梯房屋」正是做梦者度过大部分童年的房子，他把房屋细节与童年记忆的再利用联系起来。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_freud_teeth",
+      "source_version_id": "ver_freud_brill_1913",
+      "locator": "段落 #2534",
+      "public_level": "excerpt",
+      "quote": "II. On the afternoon of the same day I was obliged to excuse myself to a lady for my irritable disposition on account of the toothache, upon which she told me that she was afraid to have one of her roots pulled, though the crown was almost completely gone. She thought that the pulling out of eye teeth was especially painful and dangerous, although some acquaintance had told her that this was much easier when it was a tooth of the lower jaw. It was such a tooth in her case. The same acquaintance also told her that while under an anæsthetic one of her false teeth had been pulled—a statement which increased her fear of the necessary operation. She then asked me whether by eye teeth one was to understand molars or canines, and what was known about them. I then called her attention to the vein of superstitions in all these meanings, without however, emphasising the real significance of some of the popular views. She knew from her own experience, a very old and general popular belief, according to which _if a pregnant woman has toothache she will give birth to a boy_.",
+      "summary": "弗洛伊德记述牙痛当天的梦例，讨论身体不适如何进入梦内容，并提到拔牙、牙根等具体细节与梦者当时处境的关系。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_freud_fire",
+      "source_version_id": "ver_freud_brill_1913",
+      "locator": "段落 #671",
+      "public_level": "excerpt",
+      "quote": "The interpretation of dreams about fire justifies a prohibition of the nursery which forbids children to burn matches in order that they may not wet the bed at night. They too are based on the reminiscence of _enuresis nocturnus_ of childhood. In the _Bruchstück einer Hysterieanalyse_, 1905,[CL] I have given the complete analysis and synthesis of such a fire-dream in connection with the infantile history of the dreamer, and have shown to the representation of what emotions this infantile material has been utilised in maturer years.",
+      "summary": "弗洛伊德认为关于火的梦以童年夜间遗尿的记忆为基础，并由此解释了禁止儿童玩火与尿床之间的联系。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_catalog_ver_pelliot_3908",
+      "source_version_id": "ver_pelliot_3908",
+      "locator": "Pelliot chinois 3908（叶码待核）",
+      "public_level": "summary",
+      "quote": null,
+      "summary": "敦煌出土的唐代梦书残卷，按梦象分类记述吉凶判断。本条目仅登记馆藏与书名，未取得可核验的叶面原文，因此不作为解读依据。",
+      "evidence_state": "category"
+    },
+    {
+      "id": "pas_catalog_ver_ea10683_3",
+      "source_version_id": "ver_ea10683_3",
+      "locator": "EA10683,3（栏次待核）",
+      "public_level": "summary",
+      "quote": null,
+      "summary": "古埃及梦书纸草，按「若梦见……则……」的条件句式记录吉凶。本条目仅登记馆藏号，未取得可核验的栏次原文，因此不作为解读依据。",
+      "evidence_state": "category"
+    },
+    {
+      "id": "pas_catalog_ver_or_14221",
+      "source_version_id": "ver_or_14221",
+      "locator": "Or 14221, f.18v（待核）",
+      "public_level": "summary",
+      "quote": null,
+      "summary": "阿拉伯语解梦写本。本条目仅登记馆藏号与叶面，未取得可核验的叶面原文，因此不作为解读依据。",
+      "evidence_state": "category"
+    },
+    {
+      "id": "pas_pmid_15612605",
+      "source_version_id": "ver_pmid_15612605",
+      "locator": "Abstract（PMID 15612605）",
+      "public_level": "excerpt",
+      "quote": "Although the variability of dream content is large, typical dream themes that occur quite often and are reported by many people can be identified (e.g., being chased, falling, flying, failing an examination, being unable to find a toilet or restroom). The present study is an investigation of the stability of the rank order of the dream themes and of gender differences in the content of dreams. The authors administered A. L. Zadra and T. A. Nielsen's (1997) Typical Dream Questionnaire to 444 participants. The findings indicated that most of the 55 dream themes occurred at least once in most of ",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_pmid_42937088",
+      "source_version_id": "ver_pmid_42937088",
+      "locator": "Abstract（PMID 42937088）",
+      "public_level": "excerpt",
+      "quote": "Typical content themes in dreams still defy clear explanation. While a series of studies administering typical dream theme questionnaires mainly to college students point to a surprising consistency in the prevalence of such themes over gender, age, culture, and time, it is still unclear how generalizable such findings are to the larger population. We used a validated online questionnaire, the Typical Dreams Questionnaire (TDQ), to assess the responses of 30,686 individuals who varied in age (10-85 years), gender, and student status. Results replicated several findings from an earlier study wi",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_pmid_27337287",
+      "source_version_id": "ver_pmid_27337287",
+      "locator": "Abstract（PMID 27337287）",
+      "public_level": "excerpt",
+      "quote": "We report a quality effects meta-analysis on studies from the period 1966-2016 measuring either (a) lucid dreaming prevalence (one or more lucid dreams in a lifetime); (b) frequent lucid dreaming (one or more lucid dreams in a month) or both. A quality effects meta-analysis allows for the minimisation of the influence of study methodological quality on overall model estimates. Following sensitivity analysis, a heterogeneous lucid dreaming prevalence data set of 34 studies yielded a mean estimate of 55%, 95% C. I. [49%, 62%] for which moderator analysis showed no systematic bias for suspected s",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_pmid_29868897",
+      "source_version_id": "ver_pmid_29868897",
+      "locator": "Abstract（PMID 29868897）",
+      "public_level": "excerpt",
+      "quote": "Rapid eye movement (REM) sleep and its main oscillatory feature, frontal theta, have been related to the processing of recent emotional memories. As memories constitute much of the source material for our dreams, we explored the link between REM frontal theta and the memory sources of dreaming, so as to elucidate the brain activities behind the formation of dream content. Twenty participants were woken for dream reports in REM and slow wave sleep (SWS) while monitored using electroencephalography. Eighteen participants reported at least one REM dream and 14 at least one SWS dream, and they, an",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_pmid_41570642",
+      "source_version_id": "ver_pmid_41570642",
+      "locator": "Abstract（PMID 41570642）",
+      "public_level": "excerpt",
+      "quote": "This systematic scoping review (ScR) and mixed-methods systematic review (MMSR) investigates dreams of the deceased (DoD), i.e., experiences where individuals dream of deceased loved ones. We examined prevalence, characteristics of dreamers and the deceased, functions of these dreams, and cultural interpretations. A comprehensive search across five academic databases resulted in 4030 reports initially found, yielding 110 publications for the ScR and 76 for the MMSR. The ScR identified that 60.9 % of the reports were published after 2010, with 51.8 % originating from the USA. The MMSR revealed ",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_pmid_42603389",
+      "source_version_id": "ver_pmid_42603389",
+      "locator": "Abstract（PMID 42603389）",
+      "public_level": "excerpt",
+      "quote": "Adversities in childhood and adolescence (ACA) can disrupt biological, developmental, and behavioral processes, potentially contributing to poorer sleep in adulthood. However, the certainty of the evidence of this association remains unclear. To synthesize and evaluate evidence of associations between ACA and adult sleep health (≥18 years) across World Health Organization regions while considering benevolent and risk factors, we conducted an overview of systematic reviews/meta-analyses. Using a predefined protocol, we systematically reviewed records published from database (n = 5) inception to",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_journal_train",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 列车",
+      "public_level": "summary",
+      "summary": "车开走了，还是你临时决定不走？记下目的地、同行者，以及车门关上那一刻的感受。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_phone",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 手机",
+      "public_level": "summary",
+      "summary": "是屏幕变化、信号消失，还是找不到联系人？把想说的那句话和实际发出的内容分开记。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_lift",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 电梯",
+      "public_level": "summary",
+      "summary": "按下的是几楼，显示的又是几楼？门开时先出现了什么？与楼梯梦比较，你能自己决定方向吗？",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_bridge",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 桥",
+      "public_level": "summary",
+      "summary": "写下两岸的差别。桥身、桥下和对岸，哪一处最吸引你？如果中途折返，转身前发生了什么？",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_ocean",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 大海",
+      "public_level": "summary",
+      "summary": "你在岸上、船里还是水下？先记录海浪的声音与身体的感觉，再描述海面是否改变。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_boat",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 船",
+      "public_level": "summary",
+      "summary": "船有没有目的地？尝试从掌舵者和乘客两个位置各描述一句，只保留梦中实际看见的部分。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_rain",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 雨",
+      "public_level": "summary",
+      "summary": "先记下梦中的雨声、触感和躲雨地点。醒来后若有现实中的声音，把它写在另一栏，保留两种可能。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_snow",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 雪",
+      "public_level": "summary",
+      "summary": "下雪前后，哪些熟悉的路标消失了？身体觉得冷，还是只看见白色？记不清时可以留空。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_forest",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 森林",
+      "public_level": "summary",
+      "summary": "最清楚的线索是光、声音还是走过的痕迹？描述一次决定方向的过程，再看看之后的场景。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_mountain",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 山",
+      "public_level": "summary",
+      "summary": "你记得攀爬的过程，还是突然就站在高处？把到达前后的视线和情绪各写一句。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_school",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 校园",
+      "public_level": "summary",
+      "summary": "校舍、同学和你自己的年龄分别属于哪个时期？梦里若把几段经历拼在一起，可以逐项标出。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_dorm",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 宿舍",
+      "public_level": "summary",
+      "summary": "床位、门和窗与记忆中的位置一致吗？记下第一个让你发现不对劲的细节。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_office",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 办公室",
+      "public_level": "summary",
+      "summary": "任务是谁交代的，期限由谁决定？把白天确实发生过的细节和梦里增加的困难分别写下。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_stage",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 舞台",
+      "public_level": "summary",
+      "summary": "你记得观众还是更记得稿纸？开口之前和之后，身体的紧张程度有什么变化？",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_friend",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 朋友",
+      "public_level": "summary",
+      "summary": "对方的年龄、习惯或称呼有什么变化？写下见面的第一句和告别的最后一句。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_pet",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 宠物",
+      "public_level": "summary",
+      "summary": "你靠近时，它有何反应？把叫声、动作和你对动作的理解分成两部分。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_mirror",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 镜子",
+      "public_level": "summary",
+      "summary": "镜面里最先看见什么？是当时就发现差异，还是醒来后才想起来？写清两者的时间顺序。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_key",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 钥匙",
+      "public_level": "summary",
+      "summary": "门是打不开，还是你不确定要不要开？描述钥匙的来源和门后实际见到的东西。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_clock",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 时钟",
+      "public_level": "summary",
+      "summary": "把钟面读数、事件顺序和自己感觉经过的时间分开记录，留意三者是否一致。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_sound",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 声音",
+      "public_level": "summary",
+      "summary": "记下声音来自哪个方向，是否有人回应，以及画面消失后它还在不在。若只有旋律，可以用录音哼下。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_smell",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 气味",
+      "public_level": "summary",
+      "summary": "先描述气味本身，再写它让你想到哪次经历。把回忆与梦中真正出现的人或地点分开。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_color",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 颜色",
+      "public_level": "summary",
+      "summary": "是整场梦有同一种色调，还是某一件物品格外明亮？回想颜色出现前后的动作变化。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_running",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 跑不动",
+      "public_level": "summary",
+      "summary": "回想鞋底、地面、身后声音与目的地的距离。即使有些细节不清楚，也不必补齐追赶者的身份。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_voice",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 说不出话",
+      "public_level": "summary",
+      "summary": "梦里是发不出声音，还是对方没有回应？记下希望对方听见的话，再标出醒来后的感受。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_loop",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 重复梦",
+      "public_level": "summary",
+      "summary": "挑两次梦，分别写出开头、转折和结尾。先圈出完全相同的部分，再记录一个发生变化的细节。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_wake",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 假醒",
+      "public_level": "summary",
+      "summary": "把第一次醒来的房间和最后睁眼时的房间各写一句。哪些差异是回忆时才发现的？",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_recall",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 梦的回忆",
+      "public_level": "summary",
+      "summary": "从最后一个片段开始，记下最确定的动作、地点或身体感受。没有印象的地方留空，稍后补充时注明时间。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_butterfly",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 蝴蝶",
+      "public_level": "summary",
+      "summary": "回忆视线从哪里出发。有无一刻从旁观变成亲历？如果能找到转折，记下转折前后各一个画面。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_garden",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 花园",
+      "public_level": "summary",
+      "summary": "门内和门外的光线、花期与气温是否相同？哪一个细节让你知道这里曾经来过？",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_tree",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 树",
+      "public_level": "summary",
+      "summary": "先画出树根、枝干和入口的位置。穿过入口时，你与周围物品的大小关系是否变了？",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_stars",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 星空",
+      "public_level": "summary",
+      "summary": "梦里看见的星点有连线吗？给它取的名字来自梦中，还是醒后查到的？把看到的形状和联想分开。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_moon",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 月亮",
+      "public_level": "summary",
+      "summary": "月亮升起时谁在身边？记下它在天空、水面或窗前的位置，以及光照到的第一样东西。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_pillow",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 枕头",
+      "public_level": "summary",
+      "summary": "用三个短句写下梦里跨过的年龄或阶段。梦中实际经历的场景和你直接知道的背景有何差别？",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_car",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 汽车",
+      "public_level": "summary",
+      "summary": "你坐在哪个位置，谁在选路？有无一刻你想让车停下来，之后发生了什么？",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_letter",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 信",
+      "public_level": "summary",
+      "summary": "哪些字在梦里确实看清了？先记下原句，再写你猜测的意思，给不确定的字留个空位。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_room",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 密室",
+      "public_level": "summary",
+      "summary": "你是推门进去的，还是场景自己切换了？记下入口、出口和最突出的家具。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_bag",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 背包",
+      "public_level": "summary",
+      "summary": "记下最后一次看见物品的地方。是发现东西不见时更着急，还是想到里面某样东西时更着急？",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_crowd",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 人群",
+      "public_level": "summary",
+      "summary": "是你在寻找某个人，还是别人试图找到你？记下你们之间出现过的一个动作。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_food",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 食物",
+      "public_level": "summary",
+      "summary": "你是做饭、等待还是已经吃到？记下一个味道、一件餐具和一个座位，留意哪些来自熟悉的家。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_library",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 图书馆",
+      "public_level": "summary",
+      "summary": "你是在找一本特定的书，还是随手翻开？记下能认出的字、插画或页码，不必补写其余内容。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_lost",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 迷路",
+      "public_level": "summary",
+      "summary": "把出发点、原先的目的地和后来到达的位置连在一起。在哪个路口第一次察觉自己迷路了？",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_door",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 门",
+      "public_level": "summary",
+      "summary": "先记下站在门哪边，门里有没有声音。门开之后，眼前景象与你预想的一样吗？",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_late",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 迟到",
+      "public_level": "summary",
+      "summary": "是看见时钟才开始着急，还是听见有人催促？如果没有具体的时间，把这种不确定也记下来。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_classroom",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 教室",
+      "public_level": "summary",
+      "summary": "先回想讲台上的人，再看看身边坐着谁。教室、老师与同学属于同一个学习阶段吗？",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_stranger",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 陌生人",
+      "public_level": "summary",
+      "summary": "你能看清对方的脸，还是只记得衣服或声音？把可以观察的特征和自己的猜测分开。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_family",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 家人",
+      "public_level": "summary",
+      "summary": "谁在做平常经常做的事，谁有了不同的习惯？若要分享，请把真实称呼换成代号。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_naked",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 裸体",
+      "public_level": "summary",
+      "summary": "可以只记下所在的场合、旁人的反应和自己当时的感受。不愿回忆的细节可以略过。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_paralysis",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 无法移动",
+      "public_level": "summary",
+      "summary": "身体无法移动的感受发生在梦里、刚醒时还是难以判断？先记下感到不适的时刻，不必给它定性。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_reunion",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 重逢",
+      "public_level": "summary",
+      "summary": "是一下子认出了对方，还是某个动作让你确定了身份？如果愿意，记下相见和分别时情绪的差别。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_keysong",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 旋律",
+      "public_level": "summary",
+      "summary": "节奏还记得吗？可以先哼几秒，再写下声音是从远处传来，还是来自自己。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_journal_camera",
+      "source_version_id": "ver_journal",
+      "locator": "自我提问 · 相机",
+      "public_level": "summary",
+      "summary": "按下快门前看到的画面和照片里一样吗？回想自己是在相框里面，还是站在相机后面。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_20417102_memory",
+      "source_version_id": "ver_20417102",
+      "locator": "Abstract · PMID 20417102",
+      "public_level": "summary",
+      "summary": "完成虚拟迷宫任务后，午睡时报告梦到任务的人，随后表现的改善幅度更大。可把学习内容与梦里的动作分别记下。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_28394322_recall",
+      "source_version_id": "ver_28394322",
+      "locator": "Abstract · PMID 28394322",
+      "public_level": "summary",
+      "summary": "研究者在不同睡眠阶段唤醒参与者并收集报告。在快速眼动和非快速眼动睡眠中，参与者都报告过梦中体验。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_29682834_memory",
+      "source_version_id": "ver_29682834",
+      "locator": "Abstract · PMID 29682834",
+      "public_level": "summary",
+      "summary": "研究把日记中的日常活动、重要事件与担忧分开比较。只有部分参与者在个人重要事件上出现近期和延迟两类对应。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_9817817_recall",
+      "source_version_id": "ver_9817817",
+      "locator": "Abstract · PMID 9817817",
+      "public_level": "summary",
+      "summary": "日记研究报告，梦中情绪强度与回忆梦的频率正相关。查看情绪分布时，可以先问自己是否更常记下情绪强烈的梦。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_33607035_lucid",
+      "source_version_id": "ver_33607035",
+      "locator": "Abstract · PMID 33607035",
+      "public_level": "summary",
+      "summary": "四个实验团队在睡眠监测下测试双向交流。部分做清醒梦的参与者能听懂外部提问，并用预先约定的眼动或面部动作给出答案。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_37891763_sound",
+      "source_version_id": "ver_37891763",
+      "locator": "Abstract · PMID 37891763",
+      "public_level": "summary",
+      "summary": "研究分析了七名先天盲人留下的 180 份梦报告。与对照材料相比，这些报告中听觉、触觉、嗅觉和味觉描述更多。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_15739850_clock",
+      "source_version_id": "ver_15739850",
+      "locator": "Abstract · PMID 15739850",
+      "public_level": "summary",
+      "summary": "五位熟练的清醒梦者完成计数和深蹲任务。计数用时接近清醒时，动作任务则花了更长时间。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_lit0_butterfly",
+      "source_version_id": "ver_lit0",
+      "locator": "篇末梦蝶一节",
+      "public_level": "summary",
+      "summary": "故事从庄周梦见自己是蝴蝶，转向醒后对两种身份的追问。重读时可以注意，叙述的确定感在哪一刻发生了变化。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_lit1_pillow",
+      "source_version_id": "ver_lit1",
+      "locator": "卢生入梦至梦醒",
+      "public_level": "summary",
+      "summary": "卢生借枕入睡，在梦中经历仕途、荣辱与衰老。醒后，旅店的饭还没熟。故事用微小的日常细节提醒读者，梦内外的时间可以形成反差。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_lit2_tree",
+      "source_version_id": "ver_lit2",
+      "locator": "槐树下入梦与醒后寻穴",
+      "public_level": "summary",
+      "summary": "淳于棼在梦中进入槐安国，醒来后又在树下寻找梦中地理的对应。可以比较作者怎样利用近在身边的景物构造一个遥远世界。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_lit3_loss",
+      "source_version_id": "ver_lit3",
+      "locator": "下片小窗重逢",
+      "public_level": "summary",
+      "summary": "词人在梦中回到故乡，见到妻子在窗前梳妆。一个寻常动作代替了大段对话。回想自己的梦时，也可以只保留最清楚的动作。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_lit4_rain",
+      "source_version_id": "ver_lit4",
+      "locator": "第二首末两句",
+      "public_level": "summary",
+      "summary": "诗的视角从卧听风雨转到梦中的冰河与铁骑。声音让两幅相距很远的画面接在一起，适合用来观察梦境叙事怎样换景。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_lit5_mountain",
+      "source_version_id": "ver_lit5",
+      "locator": "入梦、登山与惊醒",
+      "public_level": "summary",
+      "summary": "诗人在梦里跨过湖面、登山、进入奇景，随后惊醒。把每次转场前的声音或光线标出来，能看清这段梦游的节奏。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_lit6_friend",
+      "source_version_id": "ver_lit6",
+      "locator": "两首诗中故人来去的段落",
+      "public_level": "summary",
+      "summary": "杜甫在组诗中写梦见友人，从盼望相见写到担心归途。把相同人物在不同场景的动作并排读，比孤立地看一个名字更有意思。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_lit7_garden",
+      "source_version_id": "ver_lit7",
+      "locator": "游园至梦中相会",
+      "public_level": "summary",
+      "summary": "杜丽娘游园所见的春色延伸到梦中相会。阅读时可以把游园前、游园时和梦中的感受分开，看一处园景如何连接三段体验。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_lit8_moon",
+      "source_version_id": "ver_lit8",
+      "locator": "起句与中秋月色",
+      "public_level": "summary",
+      "summary": "词中以梦比人生，又写到中秋独处与月色。整理梦境素材时，可区分睡着时经历的场景与醒后用来形容它的比喻。",
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_sky0_stars",
+      "source_version_id": "ver_sky0",
+      "locator": "图录第 173 项",
+      "public_level": "summary",
+      "summary": "一件古代天文历书用八角星、带蛇身的图像和狮子描绘木星、长蛇座和狮子座。相同的动物形象也可能是天体的图像标记。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_sky1_stars",
+      "source_version_id": "ver_sky1",
+      "locator": "大厅地面黄道图案",
+      "public_level": "summary",
+      "summary": "图书馆大厅地面的环形图案排列十二个黄道星座。若梦中出现一圈动物，可以先回想是否见过相似的地砖、钟面或插画。",
+      "evidence_state": "description"
+    },
+    {
+      "id": "pas_sky2_stars",
+      "source_version_id": "ver_sky2",
+      "locator": "Ecliptic 与 zodiac",
+      "public_level": "summary",
+      "summary": "黄道描述太阳一年中在天球上的视路径。传统黄道十二星座与现代天文学划定的星座边界并不完全吻合，因此应先区分图像传统与观测概念。",
+      "evidence_state": "description"
+    }
+  ],
+  "cards": [
+    {
+      "id": "card_freud_stairs",
+      "concept_id": "stairs",
+      "kind": "psych_history",
+      "status": "published",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初"
+    },
+    {
+      "id": "card_freud_falling",
+      "concept_id": "falling",
+      "kind": "psych_history",
+      "status": "published",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初"
+    },
+    {
+      "id": "card_freud_flying",
+      "concept_id": "flying",
+      "kind": "psych_history",
+      "status": "published",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初"
+    },
+    {
+      "id": "card_freud_water",
+      "concept_id": "water",
+      "kind": "psych_history",
+      "status": "published",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初"
+    },
+    {
+      "id": "card_freud_death",
+      "concept_id": "death",
+      "kind": "psych_history",
+      "status": "published",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初"
+    },
+    {
+      "id": "card_freud_exam",
+      "concept_id": "exam",
+      "kind": "psych_history",
+      "status": "published",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初"
+    },
+    {
+      "id": "card_freud_house",
+      "concept_id": "house",
+      "kind": "psych_history",
+      "status": "published",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初"
+    },
+    {
+      "id": "card_freud_teeth",
+      "concept_id": "teeth",
+      "kind": "psych_history",
+      "status": "published",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初"
+    },
+    {
+      "id": "card_freud_fire",
+      "concept_id": "fire",
+      "kind": "psych_history",
+      "status": "published",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初"
+    },
+    {
+      "id": "card_catalog_pelliot_3908_water",
+      "concept_id": "water",
+      "kind": "dream_book",
+      "status": "published",
+      "view_type": "textual",
+      "region": "敦煌",
+      "era": "唐代"
+    },
+    {
+      "id": "card_catalog_pelliot_3908_snake",
+      "concept_id": "snake",
+      "kind": "dream_book",
+      "status": "published",
+      "view_type": "textual",
+      "region": "敦煌",
+      "era": "唐代"
+    },
+    {
+      "id": "card_catalog_pelliot_3908_death",
+      "concept_id": "death",
+      "kind": "dream_book",
+      "status": "published",
+      "view_type": "textual",
+      "region": "敦煌",
+      "era": "唐代"
+    },
+    {
+      "id": "card_catalog_pelliot_3908_house",
+      "concept_id": "house",
+      "kind": "dream_book",
+      "status": "published",
+      "view_type": "textual",
+      "region": "敦煌",
+      "era": "唐代"
+    },
+    {
+      "id": "card_catalog_chester_beatty_water",
+      "concept_id": "water",
+      "kind": "dream_book",
+      "status": "published",
+      "view_type": "textual",
+      "region": "埃及",
+      "era": "古埃及（新王国时期）"
+    },
+    {
+      "id": "card_catalog_chester_beatty_snake",
+      "concept_id": "snake",
+      "kind": "dream_book",
+      "status": "published",
+      "view_type": "textual",
+      "region": "埃及",
+      "era": "古埃及（新王国时期）"
+    },
+    {
+      "id": "card_catalog_chester_beatty_death",
+      "concept_id": "death",
+      "kind": "dream_book",
+      "status": "published",
+      "view_type": "textual",
+      "region": "埃及",
+      "era": "古埃及（新王国时期）"
+    },
+    {
+      "id": "card_catalog_chester_beatty_animal",
+      "concept_id": "animal",
+      "kind": "dream_book",
+      "status": "published",
+      "view_type": "textual",
+      "region": "埃及",
+      "era": "古埃及（新王国时期）"
+    },
+    {
+      "id": "card_catalog_or_14221_water",
+      "concept_id": "water",
+      "kind": "dream_book",
+      "status": "published",
+      "view_type": "textual",
+      "region": "中东",
+      "era": "伊斯兰中世纪"
+    },
+    {
+      "id": "card_catalog_or_14221_flying",
+      "concept_id": "flying",
+      "kind": "dream_book",
+      "status": "published",
+      "view_type": "textual",
+      "region": "中东",
+      "era": "伊斯兰中世纪"
+    },
+    {
+      "id": "card_catalog_or_14221_house",
+      "concept_id": "house",
+      "kind": "dream_book",
+      "status": "published",
+      "view_type": "textual",
+      "region": "中东",
+      "era": "伊斯兰中世纪"
+    },
+    {
+      "id": "card_sci_chase_15612605",
+      "concept_id": "chase",
+      "kind": "science",
+      "status": "published",
+      "view_type": "background",
+      "region": null,
+      "era": "2004"
+    },
+    {
+      "id": "card_sci_falling_15612605",
+      "concept_id": "falling",
+      "kind": "science",
+      "status": "published",
+      "view_type": "background",
+      "region": null,
+      "era": "2004"
+    },
+    {
+      "id": "card_sci_exam_15612605",
+      "concept_id": "exam",
+      "kind": "science",
+      "status": "published",
+      "view_type": "background",
+      "region": null,
+      "era": "2004"
+    },
+    {
+      "id": "card_sci_flying_42937088",
+      "concept_id": "flying",
+      "kind": "science",
+      "status": "published",
+      "view_type": "background",
+      "region": null,
+      "era": "2026"
+    },
+    {
+      "id": "card_sci_water_42937088",
+      "concept_id": "water",
+      "kind": "science",
+      "status": "published",
+      "view_type": "background",
+      "region": null,
+      "era": "2026"
+    },
+    {
+      "id": "card_sci_lucid_27337287",
+      "concept_id": "lucid",
+      "kind": "science",
+      "status": "published",
+      "view_type": "background",
+      "region": null,
+      "era": "2016"
+    },
+    {
+      "id": "card_sci_memory_29868897",
+      "concept_id": "memory",
+      "kind": "science",
+      "status": "published",
+      "view_type": "research",
+      "region": null,
+      "era": "2018"
+    },
+    {
+      "id": "card_sci_loss_41570642",
+      "concept_id": "loss",
+      "kind": "science",
+      "status": "published",
+      "view_type": "background",
+      "region": null,
+      "era": "2026"
+    },
+    {
+      "id": "card_sci_death_41570642",
+      "concept_id": "death",
+      "kind": "science",
+      "status": "published",
+      "view_type": "background",
+      "region": null,
+      "era": "2026"
+    },
+    {
+      "id": "card_sci_nightmare_42603389",
+      "concept_id": "nightmare",
+      "kind": "science",
+      "status": "published",
+      "view_type": "background",
+      "region": null,
+      "era": "2026"
+    },
+    {
+      "id": "card_journal_train",
+      "concept_id": "train",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_phone",
+      "concept_id": "phone",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_lift",
+      "concept_id": "lift",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_bridge",
+      "concept_id": "bridge",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_ocean",
+      "concept_id": "ocean",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_boat",
+      "concept_id": "boat",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_rain",
+      "concept_id": "rain",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_snow",
+      "concept_id": "snow",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_forest",
+      "concept_id": "forest",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_mountain",
+      "concept_id": "mountain",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_school",
+      "concept_id": "school",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_dorm",
+      "concept_id": "dorm",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_office",
+      "concept_id": "office",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_stage",
+      "concept_id": "stage",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_friend",
+      "concept_id": "friend",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_pet",
+      "concept_id": "pet",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_mirror",
+      "concept_id": "mirror",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_key",
+      "concept_id": "key",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_clock",
+      "concept_id": "clock",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_sound",
+      "concept_id": "sound",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_smell",
+      "concept_id": "smell",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_color",
+      "concept_id": "color",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_running",
+      "concept_id": "running",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_voice",
+      "concept_id": "voice",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_loop",
+      "concept_id": "loop",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_wake",
+      "concept_id": "wake",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_recall",
+      "concept_id": "recall",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_butterfly",
+      "concept_id": "butterfly",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_garden",
+      "concept_id": "garden",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_tree",
+      "concept_id": "tree",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_stars",
+      "concept_id": "stars",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_moon",
+      "concept_id": "moon",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_pillow",
+      "concept_id": "pillow",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_car",
+      "concept_id": "car",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_letter",
+      "concept_id": "letter",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_room",
+      "concept_id": "room",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_bag",
+      "concept_id": "bag",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_crowd",
+      "concept_id": "crowd",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_food",
+      "concept_id": "food",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_library",
+      "concept_id": "library",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_lost",
+      "concept_id": "lost",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_door",
+      "concept_id": "door",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_late",
+      "concept_id": "late",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_classroom",
+      "concept_id": "classroom",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_stranger",
+      "concept_id": "stranger",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_family",
+      "concept_id": "family",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_naked",
+      "concept_id": "naked",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_paralysis",
+      "concept_id": "paralysis",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_reunion",
+      "concept_id": "reunion",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_keysong",
+      "concept_id": "keysong",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_journal_camera",
+      "concept_id": "camera",
+      "kind": "reflection",
+      "status": "published",
+      "view_type": "background"
+    },
+    {
+      "id": "card_20417102_memory",
+      "concept_id": "memory",
+      "kind": "science",
+      "status": "published",
+      "view_type": "research"
+    },
+    {
+      "id": "card_28394322_recall",
+      "concept_id": "recall",
+      "kind": "science",
+      "status": "published",
+      "view_type": "research"
+    },
+    {
+      "id": "card_29682834_memory",
+      "concept_id": "memory",
+      "kind": "science",
+      "status": "published",
+      "view_type": "research"
+    },
+    {
+      "id": "card_9817817_recall",
+      "concept_id": "recall",
+      "kind": "science",
+      "status": "published",
+      "view_type": "research"
+    },
+    {
+      "id": "card_33607035_lucid",
+      "concept_id": "lucid",
+      "kind": "science",
+      "status": "published",
+      "view_type": "research"
+    },
+    {
+      "id": "card_37891763_sound",
+      "concept_id": "sound",
+      "kind": "science",
+      "status": "published",
+      "view_type": "research"
+    },
+    {
+      "id": "card_15739850_clock",
+      "concept_id": "clock",
+      "kind": "science",
+      "status": "published",
+      "view_type": "research"
+    },
+    {
+      "id": "card_lit0_butterfly",
+      "concept_id": "butterfly",
+      "kind": "religion_lit",
+      "status": "published",
+      "view_type": "textual"
+    },
+    {
+      "id": "card_lit1_pillow",
+      "concept_id": "pillow",
+      "kind": "religion_lit",
+      "status": "published",
+      "view_type": "textual"
+    },
+    {
+      "id": "card_lit2_tree",
+      "concept_id": "tree",
+      "kind": "religion_lit",
+      "status": "published",
+      "view_type": "textual"
+    },
+    {
+      "id": "card_lit3_loss",
+      "concept_id": "loss",
+      "kind": "religion_lit",
+      "status": "published",
+      "view_type": "textual"
+    },
+    {
+      "id": "card_lit4_rain",
+      "concept_id": "rain",
+      "kind": "religion_lit",
+      "status": "published",
+      "view_type": "textual"
+    },
+    {
+      "id": "card_lit5_mountain",
+      "concept_id": "mountain",
+      "kind": "religion_lit",
+      "status": "published",
+      "view_type": "textual"
+    },
+    {
+      "id": "card_lit6_friend",
+      "concept_id": "friend",
+      "kind": "religion_lit",
+      "status": "published",
+      "view_type": "textual"
+    },
+    {
+      "id": "card_lit7_garden",
+      "concept_id": "garden",
+      "kind": "religion_lit",
+      "status": "published",
+      "view_type": "textual"
+    },
+    {
+      "id": "card_lit8_moon",
+      "concept_id": "moon",
+      "kind": "religion_lit",
+      "status": "published",
+      "view_type": "textual"
+    },
+    {
+      "id": "card_sky0_stars",
+      "concept_id": "stars",
+      "kind": "astrology",
+      "status": "published",
+      "view_type": "cultural"
+    },
+    {
+      "id": "card_sky1_stars",
+      "concept_id": "stars",
+      "kind": "astrology",
+      "status": "published",
+      "view_type": "cultural"
+    },
+    {
+      "id": "card_sky2_stars",
+      "concept_id": "stars",
+      "kind": "astrology",
+      "status": "published",
+      "view_type": "cultural"
+    }
+  ],
+  "card_revisions": [
+    {
+      "card_id": "card_freud_stairs",
+      "revision": 1,
+      "title": "楼梯与攀爬在梦中的象征用法",
+      "statement": "弗洛伊德认为楼梯或攀爬楼梯在梦中几乎固定地象征性交；他把具体某段楼梯与梦中人的住所、日常路径联系起来的解读，依赖梦者本人的联想，不能当作通用含义。",
+      "applies": "该意象出现在梦中，且想了解精神分析视角的说法时",
+      "limits": "适用于精神分析视角下的象征解读。研究对象是弗洛伊德的个案与同时代材料，不是可重复实验；现代睡眠研究不支持把楼梯当作固定的性象征。",
+      "scope": "精神分析理论的一手文本，属历史理论而非现代经验研究",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初",
+      "reviewed_at": "2026-12-05",
+      "review_note": "原文已从 Project Gutenberg 下载核对"
+    },
+    {
+      "card_id": "card_freud_falling",
+      "revision": 1,
+      "title": "坠落、飞行、游泳同属「典型梦」",
+      "statement": "弗洛伊德把飞行、悬浮、坠落、游泳一类归为「典型梦」的第二组，并指出它们在各例中的意义并不相同；他只能确认这些梦共享同一类运动感觉材料。",
+      "applies": "该意象出现在梦中，且想了解精神分析视角的说法时",
+      "limits": "这是对典型梦的分类观察，不是对坠落含义的定论。弗洛伊德本人明确说这类梦「不能给出统一说法」。",
+      "scope": "精神分析理论的一手文本，属历史理论而非现代经验研究",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初",
+      "reviewed_at": "2026-12-05",
+      "review_note": "原文已从 Project Gutenberg 下载核对"
+    },
+    {
+      "card_id": "card_freud_flying",
+      "revision": 1,
+      "title": "飞行梦多伴随愉悦，但解释各不相同",
+      "statement": "弗洛伊德记述飞行梦大多带有愉悦感，需要相当不同的解释；他把这类梦与运动感觉材料联系起来，也提到某些个体中的特殊解释。",
+      "applies": "该意象出现在梦中，且想了解精神分析视角的说法时",
+      "limits": "属于历史理论视角。样本是弗洛伊德的临床个案，不能推广到所有人。",
+      "scope": "精神分析理论的一手文本，属历史理论而非现代经验研究",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初",
+      "reviewed_at": "2026-12-05",
+      "review_note": "原文已从 Project Gutenberg 下载核对"
+    },
+    {
+      "card_id": "card_freud_water",
+      "revision": 1,
+      "title": "水的梦与出生、排尿的联想",
+      "statement": "弗洛伊德把水的梦与出生过程和童年遗尿联系起来，引用了琼斯（E. Jones）记录的临产梦例：梦中看着孩子走进水里被水淹没。",
+      "applies": "该意象出现在梦中，且想了解精神分析视角的说法时",
+      "limits": "这是精神分析的象征假设，属历史理论；作为个人解读线索可以参考，但不具备经验研究意义上的证据效力。",
+      "scope": "精神分析理论的一手文本，属历史理论而非现代经验研究",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初",
+      "reviewed_at": "2026-12-05",
+      "review_note": "原文已从 Project Gutenberg 下载核对"
+    },
+    {
+      "card_id": "card_freud_death",
+      "revision": 1,
+      "title": "死亡梦与被压抑愿望的对立",
+      "statement": "弗洛伊德记述一位女病人用亲人死亡的梦来反驳他的「愿望满足」理论，并借这例讨论死亡梦与敌对愿望、自责之间的关系。",
+      "applies": "该意象出现在梦中，且想了解精神分析视角的说法时",
+      "limits": "单个临床个案，不能推出「梦到某人死去意味着希望他死」这类结论。",
+      "scope": "精神分析理论的一手文本，属历史理论而非现代经验研究",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初",
+      "reviewed_at": "2026-12-05",
+      "review_note": "原文已从 Project Gutenberg 下载核对"
+    },
+    {
+      "card_id": "card_freud_exam",
+      "revision": 1,
+      "title": "考试焦虑梦：毕业多年后仍反复出现",
+      "statement": "弗洛伊德指出，通过毕业考试的人反而常被「考不及格、要重读」的焦虑梦困扰；他注意到这类典型考试梦往往出现于需要为次日某事负责的时刻。",
+      "applies": "该意象出现在梦中，且想了解精神分析视角的说法时",
+      "limits": "这是对考试梦现象的描述性观察，可作背景知识；不代表对个人考试梦的确定解释。",
+      "scope": "精神分析理论的一手文本，属历史理论而非现代经验研究",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初",
+      "reviewed_at": "2026-12-05",
+      "review_note": "原文已从 Project Gutenberg 下载核对"
+    },
+    {
+      "card_id": "card_freud_house",
+      "revision": 1,
+      "title": "房屋与童年住处的联系",
+      "statement": "弗洛伊德记述一例中，梦里的「楼梯房屋」正是做梦者度过大部分童年的房子，他把房屋细节与童年记忆的再利用联系起来。",
+      "applies": "该意象出现在梦中，且想了解精神分析视角的说法时",
+      "limits": "单个案例中的联想，说明梦会调用个人童年场景，不能当作房屋的固定象征。",
+      "scope": "精神分析理论的一手文本，属历史理论而非现代经验研究",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初",
+      "reviewed_at": "2026-12-05",
+      "review_note": "原文已从 Project Gutenberg 下载核对"
+    },
+    {
+      "card_id": "card_freud_teeth",
+      "revision": 1,
+      "title": "牙痛的梦与身体刺激",
+      "statement": "弗洛伊德记述牙痛当天的梦例，讨论身体不适如何进入梦内容，并提到拔牙、牙根等具体细节与梦者当时处境的关系。",
+      "applies": "该意象出现在梦中，且想了解精神分析视角的说法时",
+      "limits": "属个案记述。现代研究对「掉牙梦」的解释更多与焦虑、身体关注相关，不能等同。",
+      "scope": "精神分析理论的一手文本，属历史理论而非现代经验研究",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初",
+      "reviewed_at": "2026-12-05",
+      "review_note": "原文已从 Project Gutenberg 下载核对"
+    },
+    {
+      "card_id": "card_freud_fire",
+      "revision": 1,
+      "title": "火的梦与童年遗尿的回忆",
+      "statement": "弗洛伊德认为关于火的梦以童年夜间遗尿的记忆为基础，并由此解释了禁止儿童玩火与尿床之间的联系。",
+      "applies": "该意象出现在梦中，且想了解精神分析视角的说法时",
+      "limits": "这是精神分析的象征假设，属历史理论。可作为文化/理论背景，不能当作经验结论。",
+      "scope": "精神分析理论的一手文本，属历史理论而非现代经验研究",
+      "view_type": "cultural",
+      "region": "欧洲（维也纳）",
+      "era": "20 世纪初",
+      "reviewed_at": "2026-12-05",
+      "review_note": "原文已从 Project Gutenberg 下载核对"
+    },
+    {
+      "card_id": "card_catalog_pelliot_3908_water",
+      "revision": 1,
+      "title": "《新集周公解梦书》（敦煌写本）中的「水」条目",
+      "statement": "敦煌出土的唐代梦书残卷，按梦象分类记述吉凶判断。本条目仅登记馆藏与书名，未取得可核验的叶面原文，因此不作为解读依据。",
+      "applies": null,
+      "limits": "本卡仅登记馆藏目录信息，尚未取得可核验的原文叶面/栏次，内容暂不作为解读依据。",
+      "scope": "目录级信息",
+      "view_type": "textual",
+      "region": "敦煌",
+      "era": "唐代",
+      "reviewed_at": "2026-12-05",
+      "review_note": "馆藏页返回 403，仅目录信息可核"
+    },
+    {
+      "card_id": "card_catalog_pelliot_3908_snake",
+      "revision": 1,
+      "title": "《新集周公解梦书》（敦煌写本）中的「蛇」条目",
+      "statement": "敦煌出土的唐代梦书残卷，按梦象分类记述吉凶判断。本条目仅登记馆藏与书名，未取得可核验的叶面原文，因此不作为解读依据。",
+      "applies": null,
+      "limits": "本卡仅登记馆藏目录信息，尚未取得可核验的原文叶面/栏次，内容暂不作为解读依据。",
+      "scope": "目录级信息",
+      "view_type": "textual",
+      "region": "敦煌",
+      "era": "唐代",
+      "reviewed_at": "2026-12-05",
+      "review_note": "馆藏页返回 403，仅目录信息可核"
+    },
+    {
+      "card_id": "card_catalog_pelliot_3908_death",
+      "revision": 1,
+      "title": "《新集周公解梦书》（敦煌写本）中的「死亡」条目",
+      "statement": "敦煌出土的唐代梦书残卷，按梦象分类记述吉凶判断。本条目仅登记馆藏与书名，未取得可核验的叶面原文，因此不作为解读依据。",
+      "applies": null,
+      "limits": "本卡仅登记馆藏目录信息，尚未取得可核验的原文叶面/栏次，内容暂不作为解读依据。",
+      "scope": "目录级信息",
+      "view_type": "textual",
+      "region": "敦煌",
+      "era": "唐代",
+      "reviewed_at": "2026-12-05",
+      "review_note": "馆藏页返回 403，仅目录信息可核"
+    },
+    {
+      "card_id": "card_catalog_pelliot_3908_house",
+      "revision": 1,
+      "title": "《新集周公解梦书》（敦煌写本）中的「房屋」条目",
+      "statement": "敦煌出土的唐代梦书残卷，按梦象分类记述吉凶判断。本条目仅登记馆藏与书名，未取得可核验的叶面原文，因此不作为解读依据。",
+      "applies": null,
+      "limits": "本卡仅登记馆藏目录信息，尚未取得可核验的原文叶面/栏次，内容暂不作为解读依据。",
+      "scope": "目录级信息",
+      "view_type": "textual",
+      "region": "敦煌",
+      "era": "唐代",
+      "reviewed_at": "2026-12-05",
+      "review_note": "馆藏页返回 403，仅目录信息可核"
+    },
+    {
+      "card_id": "card_catalog_chester_beatty_water",
+      "revision": 1,
+      "title": "Chester Beatty III 梦书（古埃及）中的「水」条目",
+      "statement": "古埃及梦书纸草，按「若梦见……则……」的条件句式记录吉凶。本条目仅登记馆藏号，未取得可核验的栏次原文，因此不作为解读依据。",
+      "applies": null,
+      "limits": "本卡仅登记馆藏目录信息，尚未取得可核验的原文叶面/栏次，内容暂不作为解读依据。",
+      "scope": "目录级信息",
+      "view_type": "textual",
+      "region": "埃及",
+      "era": "古埃及（新王国时期）",
+      "reviewed_at": "2026-12-05",
+      "review_note": "馆藏页返回 403，仅目录信息可核"
+    },
+    {
+      "card_id": "card_catalog_chester_beatty_snake",
+      "revision": 1,
+      "title": "Chester Beatty III 梦书（古埃及）中的「蛇」条目",
+      "statement": "古埃及梦书纸草，按「若梦见……则……」的条件句式记录吉凶。本条目仅登记馆藏号，未取得可核验的栏次原文，因此不作为解读依据。",
+      "applies": null,
+      "limits": "本卡仅登记馆藏目录信息，尚未取得可核验的原文叶面/栏次，内容暂不作为解读依据。",
+      "scope": "目录级信息",
+      "view_type": "textual",
+      "region": "埃及",
+      "era": "古埃及（新王国时期）",
+      "reviewed_at": "2026-12-05",
+      "review_note": "馆藏页返回 403，仅目录信息可核"
+    },
+    {
+      "card_id": "card_catalog_chester_beatty_death",
+      "revision": 1,
+      "title": "Chester Beatty III 梦书（古埃及）中的「死亡」条目",
+      "statement": "古埃及梦书纸草，按「若梦见……则……」的条件句式记录吉凶。本条目仅登记馆藏号，未取得可核验的栏次原文，因此不作为解读依据。",
+      "applies": null,
+      "limits": "本卡仅登记馆藏目录信息，尚未取得可核验的原文叶面/栏次，内容暂不作为解读依据。",
+      "scope": "目录级信息",
+      "view_type": "textual",
+      "region": "埃及",
+      "era": "古埃及（新王国时期）",
+      "reviewed_at": "2026-12-05",
+      "review_note": "馆藏页返回 403，仅目录信息可核"
+    },
+    {
+      "card_id": "card_catalog_chester_beatty_animal",
+      "revision": 1,
+      "title": "Chester Beatty III 梦书（古埃及）中的「动物」条目",
+      "statement": "古埃及梦书纸草，按「若梦见……则……」的条件句式记录吉凶。本条目仅登记馆藏号，未取得可核验的栏次原文，因此不作为解读依据。",
+      "applies": null,
+      "limits": "本卡仅登记馆藏目录信息，尚未取得可核验的原文叶面/栏次，内容暂不作为解读依据。",
+      "scope": "目录级信息",
+      "view_type": "textual",
+      "region": "埃及",
+      "era": "古埃及（新王国时期）",
+      "reviewed_at": "2026-12-05",
+      "review_note": "馆藏页返回 403，仅目录信息可核"
+    },
+    {
+      "card_id": "card_catalog_or_14221_water",
+      "revision": 1,
+      "title": "匿名解梦写本（Or 14221）中的「水」条目",
+      "statement": "阿拉伯语解梦写本。本条目仅登记馆藏号与叶面，未取得可核验的叶面原文，因此不作为解读依据。",
+      "applies": null,
+      "limits": "本卡仅登记馆藏目录信息，尚未取得可核验的原文叶面/栏次，内容暂不作为解读依据。",
+      "scope": "目录级信息",
+      "view_type": "textual",
+      "region": "中东",
+      "era": "伊斯兰中世纪",
+      "reviewed_at": "2026-12-05",
+      "review_note": "馆藏页返回 403，仅目录信息可核"
+    },
+    {
+      "card_id": "card_catalog_or_14221_flying",
+      "revision": 1,
+      "title": "匿名解梦写本（Or 14221）中的「飞行」条目",
+      "statement": "阿拉伯语解梦写本。本条目仅登记馆藏号与叶面，未取得可核验的叶面原文，因此不作为解读依据。",
+      "applies": null,
+      "limits": "本卡仅登记馆藏目录信息，尚未取得可核验的原文叶面/栏次，内容暂不作为解读依据。",
+      "scope": "目录级信息",
+      "view_type": "textual",
+      "region": "中东",
+      "era": "伊斯兰中世纪",
+      "reviewed_at": "2026-12-05",
+      "review_note": "馆藏页返回 403，仅目录信息可核"
+    },
+    {
+      "card_id": "card_catalog_or_14221_house",
+      "revision": 1,
+      "title": "匿名解梦写本（Or 14221）中的「房屋」条目",
+      "statement": "阿拉伯语解梦写本。本条目仅登记馆藏号与叶面，未取得可核验的叶面原文，因此不作为解读依据。",
+      "applies": null,
+      "limits": "本卡仅登记馆藏目录信息，尚未取得可核验的原文叶面/栏次，内容暂不作为解读依据。",
+      "scope": "目录级信息",
+      "view_type": "textual",
+      "region": "中东",
+      "era": "伊斯兰中世纪",
+      "reviewed_at": "2026-12-05",
+      "review_note": "馆藏页返回 403，仅目录信息可核"
+    },
+    {
+      "card_id": "card_sci_chase_15612605",
+      "revision": 1,
+      "title": "被追是跨文化最常见的典型梦主题之一",
+      "statement": "多项使用典型梦主题问卷的研究发现，「被追」在多数人群中报告率最高，与坠落、飞行、考试不及格、找不到厕所等并列常见主题；这类主题在不同性别、年龄与文化之间表现出相当的一致性。",
+      "applies": "想了解某个意象是否常见时，作为流行度背景。",
+      "limits": "以问卷自评为主，反映的是「是否做过」而非梦境内容的逐字编码；样本多为大学生，不能代表全部人群。",
+      "scope": "研究背景 · The Journal of psychology (2004)",
+      "view_type": "background",
+      "region": null,
+      "era": "2004",
+      "reviewed_at": "2026-12-05",
+      "review_note": "结论依据 PubMed 摘要；DOI 已用 Crossref 反查标题核验"
+    },
+    {
+      "card_id": "card_sci_falling_15612605",
+      "revision": 1,
+      "title": "坠落属于稳定的典型梦主题",
+      "statement": "坠落与飞行、被追、考试不及格等一起，构成在多种人群中反复出现且报告率较稳定的典型梦主题集合。",
+      "applies": "判断某类梦是否常见，而不是解释它的含义。",
+      "limits": "同上：问卷自评，无法区分坠落的具体情境与感受。",
+      "scope": "研究背景 · The Journal of psychology (2004)",
+      "view_type": "background",
+      "region": null,
+      "era": "2004",
+      "reviewed_at": "2026-12-05",
+      "review_note": "结论依据 PubMed 摘要；DOI 已用 Crossref 反查标题核验"
+    },
+    {
+      "card_id": "card_sci_exam_15612605",
+      "revision": 1,
+      "title": "考试不及格是典型梦主题之一",
+      "statement": "「考试不及格」被列为报告率稳定靠前的典型梦主题之一，许多人即使在离开学校多年后仍会梦到。",
+      "applies": "作为「考试梦很常见」这一点的背景。",
+      "limits": "问卷方式统计「做过没有」，没有记录考试梦出现的时机与压力水平。",
+      "scope": "研究背景 · The Journal of psychology (2004)",
+      "view_type": "background",
+      "region": null,
+      "era": "2004",
+      "reviewed_at": "2026-12-05",
+      "review_note": "结论依据 PubMed 摘要；DOI 已用 Crossref 反查标题核验"
+    },
+    {
+      "card_id": "card_sci_flying_42937088",
+      "revision": 1,
+      "title": "典型梦主题在大样本中可复现",
+      "statement": "一项针对大型网络样本的研究对既有典型梦主题问卷的结果做复现与扩展，确认这些主题的流行度在更大、更多样的样本中仍可重复观察到。",
+      "applies": "用于确认「某主题确实常见」，不用于解释个体梦境。",
+      "limits": "网络自愿样本存在自selection偏倚；不同文化背景的覆盖仍不均衡。",
+      "scope": "研究背景 · Journal of sleep research (2026)",
+      "view_type": "background",
+      "region": null,
+      "era": "2026",
+      "reviewed_at": "2026-12-05",
+      "review_note": "结论依据 PubMed 摘要；DOI 已用 Crossref 反查标题核验"
+    },
+    {
+      "card_id": "card_sci_water_42937088",
+      "revision": 1,
+      "title": "水是常见的梦意象之一",
+      "statement": "大型网络样本的典型梦主题测量显示，与自然元素相关的梦象（水、动物等）在人群中报告率较高，属于可重复观察到的常见主题。",
+      "applies": "作为「水的梦很常见」的背景。",
+      "limits": "问卷形式，未对「水」的具体形态（海、河、落水）细分。",
+      "scope": "研究背景 · Journal of sleep research (2026)",
+      "view_type": "background",
+      "region": null,
+      "era": "2026",
+      "reviewed_at": "2026-12-05",
+      "review_note": "结论依据 PubMed 摘要；DOI 已用 Crossref 反查标题核验"
+    },
+    {
+      "card_id": "card_sci_lucid_27337287",
+      "revision": 1,
+      "title": "清醒梦发生率：50 年研究的质量效应 meta 分析",
+      "statement": "对 1966–2016 年间测量清醒梦发生率的研究做质量效应 meta 分析，分别估计了「一生中至少一次清醒梦」与「每月至少一次」两类指标的人群比例。",
+      "applies": "想了解清醒梦有多普遍时的参考。",
+      "limits": "各研究的清醒梦操作定义、样本来源与测量方法差异较大，异质性高。",
+      "scope": "研究背景 · Consciousness and cognition (2016)",
+      "view_type": "background",
+      "region": null,
+      "era": "2016",
+      "reviewed_at": "2026-12-05",
+      "review_note": "结论依据 PubMed 摘要；DOI 已用 Crossref 反查标题核验"
+    },
+    {
+      "card_id": "card_sci_memory_29868897",
+      "revision": 1,
+      "title": "近期生活经历进入梦境与 REM 期额叶 theta 活动相关",
+      "statement": "研究发现，近期清醒生活经历被纳入梦境的程度，与 REM 睡眠期间额叶 theta 活动的强度相关，提示该振荡可能与情绪记忆的加工有关。",
+      "applies": "解释「为什么白天的经历会出现在梦里」这类问题的研究背景。",
+      "limits": "样本量有限，相关性不等于因果；脑电指标与梦报告都存在测量局限。",
+      "scope": "研究背景 · Social cognitive and affective neuroscience (2018)",
+      "view_type": "research",
+      "region": null,
+      "era": "2018",
+      "reviewed_at": "2026-12-05",
+      "review_note": "结论依据 PubMed 摘要；DOI 已用 Crossref 反查标题核验"
+    },
+    {
+      "card_id": "card_sci_loss_41570642",
+      "revision": 1,
+      "title": "梦见逝者：系统综述",
+      "statement": "一项范围综述与混合方法系统综述考察了「梦见逝去的亲人」这一现象，汇总了其发生率、做梦者与逝者的特征，以及这类梦被报告的感受与意义。",
+      "applies": "当用户记录梦见逝者时，作为有据可查的背景而不是解释。",
+      "limits": "纳入研究异质性大；多数基于回顾性自评，缺乏纵向随访。",
+      "scope": "研究背景 · Sleep medicine (2026)",
+      "view_type": "background",
+      "region": null,
+      "era": "2026",
+      "reviewed_at": "2026-12-05",
+      "review_note": "结论依据 PubMed 摘要；DOI 已用 Crossref 反查标题核验"
+    },
+    {
+      "card_id": "card_sci_death_41570642",
+      "revision": 1,
+      "title": "梦见逝者是相对普遍的经历",
+      "statement": "系统综述显示，梦到已故亲人并非罕见现象，且有相当比例的做梦者报告这类梦带来安慰感。",
+      "applies": "为「梦见逝者」提供背景知识。",
+      "limits": "样本以西方与部分亚洲人群为主；安慰感或困扰感的比例因研究而异。",
+      "scope": "研究背景 · Sleep medicine (2026)",
+      "view_type": "background",
+      "region": null,
+      "era": "2026",
+      "reviewed_at": "2026-12-05",
+      "review_note": "结论依据 PubMed 摘要；DOI 已用 Crossref 反查标题核验"
+    },
+    {
+      "card_id": "card_sci_nightmare_42603389",
+      "revision": 1,
+      "title": "童年逆境与成年睡眠健康：综述",
+      "statement": "对儿童青少年期不良经历与成年后睡眠健康关系的系统综述发现，早期逆境与成年后较差的睡眠指标相关，但整体证据确定性有限。",
+      "applies": "当用户记录到长期噩梦或睡眠困扰时的背景信息；不构成诊断。",
+      "limits": "研究多为横断面或回顾性设计，因果方向难以确立。",
+      "scope": "研究背景 · Sleep medicine reviews (2026)",
+      "view_type": "background",
+      "region": null,
+      "era": "2026",
+      "reviewed_at": "2026-12-05",
+      "review_note": "结论依据 PubMed 摘要；DOI 已用 Crossref 反查标题核验"
+    },
+    {
+      "card_id": "card_journal_train",
+      "revision": 1,
+      "title": "错过的是哪一班车？",
+      "statement": "车开走了，还是你临时决定不走？记下目的地、同行者，以及车门关上那一刻的感受。",
+      "applies": "梦里出现列车，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_phone",
+      "revision": 1,
+      "title": "那条消息发出去了吗？",
+      "statement": "是屏幕变化、信号消失，还是找不到联系人？把想说的那句话和实际发出的内容分开记。",
+      "applies": "梦里出现手机，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_lift",
+      "revision": 1,
+      "title": "电梯去了意料之外的楼层",
+      "statement": "按下的是几楼，显示的又是几楼？门开时先出现了什么？与楼梯梦比较，你能自己决定方向吗？",
+      "applies": "梦里出现电梯，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_bridge",
+      "revision": 1,
+      "title": "走过桥的哪一段？",
+      "statement": "写下两岸的差别。桥身、桥下和对岸，哪一处最吸引你？如果中途折返，转身前发生了什么？",
+      "applies": "梦里出现桥，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_ocean",
+      "revision": 1,
+      "title": "海水离身体有多远？",
+      "statement": "你在岸上、船里还是水下？先记录海浪的声音与身体的感觉，再描述海面是否改变。",
+      "applies": "梦里出现大海，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_boat",
+      "revision": 1,
+      "title": "谁在掌舵？",
+      "statement": "船有没有目的地？尝试从掌舵者和乘客两个位置各描述一句，只保留梦中实际看见的部分。",
+      "applies": "梦里出现船，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_rain",
+      "revision": 1,
+      "title": "雨声来自哪里？",
+      "statement": "先记下梦中的雨声、触感和躲雨地点。醒来后若有现实中的声音，把它写在另一栏，保留两种可能。",
+      "applies": "梦里出现雨，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_snow",
+      "revision": 1,
+      "title": "白色覆盖了什么？",
+      "statement": "下雪前后，哪些熟悉的路标消失了？身体觉得冷，还是只看见白色？记不清时可以留空。",
+      "applies": "梦里出现雪，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_forest",
+      "revision": 1,
+      "title": "林中有没有路标？",
+      "statement": "最清楚的线索是光、声音还是走过的痕迹？描述一次决定方向的过程，再看看之后的场景。",
+      "applies": "梦里出现森林，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_mountain",
+      "revision": 1,
+      "title": "从山脚到山顶",
+      "statement": "你记得攀爬的过程，还是突然就站在高处？把到达前后的视线和情绪各写一句。",
+      "applies": "梦里出现山，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_school",
+      "revision": 1,
+      "title": "这是哪一年的学校？",
+      "statement": "校舍、同学和你自己的年龄分别属于哪个时期？梦里若把几段经历拼在一起，可以逐项标出。",
+      "applies": "梦里出现校园，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_dorm",
+      "revision": 1,
+      "title": "熟悉房间里的变化",
+      "statement": "床位、门和窗与记忆中的位置一致吗？记下第一个让你发现不对劲的细节。",
+      "applies": "梦里出现宿舍，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_office",
+      "revision": 1,
+      "title": "梦里真正要完成的事",
+      "statement": "任务是谁交代的，期限由谁决定？把白天确实发生过的细节和梦里增加的困难分别写下。",
+      "applies": "梦里出现办公室，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_stage",
+      "revision": 1,
+      "title": "站在众人面前",
+      "statement": "你记得观众还是更记得稿纸？开口之前和之后，身体的紧张程度有什么变化？",
+      "applies": "梦里出现舞台，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_friend",
+      "revision": 1,
+      "title": "故友在梦里以什么模样出现？",
+      "statement": "对方的年龄、习惯或称呼有什么变化？写下见面的第一句和告别的最后一句。",
+      "applies": "梦里出现朋友，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_pet",
+      "revision": 1,
+      "title": "它认识你吗？",
+      "statement": "你靠近时，它有何反应？把叫声、动作和你对动作的理解分成两部分。",
+      "applies": "梦里出现宠物，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_mirror",
+      "revision": 1,
+      "title": "镜中的人与我",
+      "statement": "镜面里最先看见什么？是当时就发现差异，还是醒来后才想起来？写清两者的时间顺序。",
+      "applies": "梦里出现镜子，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_key",
+      "revision": 1,
+      "title": "手里的钥匙能打开哪扇门？",
+      "statement": "门是打不开，还是你不确定要不要开？描述钥匙的来源和门后实际见到的东西。",
+      "applies": "梦里出现钥匙，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_clock",
+      "revision": 1,
+      "title": "梦里的时间有多长？",
+      "statement": "把钟面读数、事件顺序和自己感觉经过的时间分开记录，留意三者是否一致。",
+      "applies": "梦里出现时钟，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_sound",
+      "revision": 1,
+      "title": "只记得声音也能记梦",
+      "statement": "记下声音来自哪个方向，是否有人回应，以及画面消失后它还在不在。若只有旋律，可以用录音哼下。",
+      "applies": "梦里出现声音，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_smell",
+      "revision": 1,
+      "title": "气味比画面更清晰",
+      "statement": "先描述气味本身，再写它让你想到哪次经历。把回忆与梦中真正出现的人或地点分开。",
+      "applies": "梦里出现气味，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_color",
+      "revision": 1,
+      "title": "哪一抹颜色最突出？",
+      "statement": "是整场梦有同一种色调，还是某一件物品格外明亮？回想颜色出现前后的动作变化。",
+      "applies": "梦里出现颜色，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_running",
+      "revision": 1,
+      "title": "跑得慢时，周围在怎样移动？",
+      "statement": "回想鞋底、地面、身后声音与目的地的距离。即使有些细节不清楚，也不必补齐追赶者的身份。",
+      "applies": "梦里出现跑不动，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_voice",
+      "revision": 1,
+      "title": "那句没有说出口的话",
+      "statement": "梦里是发不出声音，还是对方没有回应？记下希望对方听见的话，再标出醒来后的感受。",
+      "applies": "梦里出现说不出话，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_loop",
+      "revision": 1,
+      "title": "重复中改变的一个细节",
+      "statement": "挑两次梦，分别写出开头、转折和结尾。先圈出完全相同的部分，再记录一个发生变化的细节。",
+      "applies": "梦里出现重复梦，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_wake",
+      "revision": 1,
+      "title": "我在哪一刻以为自己醒了？",
+      "statement": "把第一次醒来的房间和最后睁眼时的房间各写一句。哪些差异是回忆时才发现的？",
+      "applies": "梦里出现假醒，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_recall",
+      "revision": 1,
+      "title": "醒来只剩一点感觉",
+      "statement": "从最后一个片段开始，记下最确定的动作、地点或身体感受。没有印象的地方留空，稍后补充时注明时间。",
+      "applies": "梦里出现梦的回忆，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_butterfly",
+      "revision": 1,
+      "title": "我是蝴蝶，还是在看蝴蝶？",
+      "statement": "回忆视线从哪里出发。有无一刻从旁观变成亲历？如果能找到转折，记下转折前后各一个画面。",
+      "applies": "梦里出现蝴蝶，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_garden",
+      "revision": 1,
+      "title": "院子里是什么季节？",
+      "statement": "门内和门外的光线、花期与气温是否相同？哪一个细节让你知道这里曾经来过？",
+      "applies": "梦里出现花园，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_tree",
+      "revision": 1,
+      "title": "树旁藏着另一个地方",
+      "statement": "先画出树根、枝干和入口的位置。穿过入口时，你与周围物品的大小关系是否变了？",
+      "applies": "梦里出现树，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_stars",
+      "revision": 1,
+      "title": "你认出了哪一组星？",
+      "statement": "梦里看见的星点有连线吗？给它取的名字来自梦中，还是醒后查到的？把看到的形状和联想分开。",
+      "applies": "梦里出现星空，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_moon",
+      "revision": 1,
+      "title": "同一轮月亮",
+      "statement": "月亮升起时谁在身边？记下它在天空、水面或窗前的位置，以及光照到的第一样东西。",
+      "applies": "梦里出现月亮，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_pillow",
+      "revision": 1,
+      "title": "一梦像是过了一生",
+      "statement": "用三个短句写下梦里跨过的年龄或阶段。梦中实际经历的场景和你直接知道的背景有何差别？",
+      "applies": "梦里出现枕头，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_car",
+      "revision": 1,
+      "title": "车往哪里开？",
+      "statement": "你坐在哪个位置，谁在选路？有无一刻你想让车停下来，之后发生了什么？",
+      "applies": "梦里出现汽车，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_letter",
+      "revision": 1,
+      "title": "能读懂的那一行字",
+      "statement": "哪些字在梦里确实看清了？先记下原句，再写你猜测的意思，给不确定的字留个空位。",
+      "applies": "梦里出现信，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_room",
+      "revision": 1,
+      "title": "一间没见过的房间",
+      "statement": "你是推门进去的，还是场景自己切换了？记下入口、出口和最突出的家具。",
+      "applies": "梦里出现密室，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_bag",
+      "revision": 1,
+      "title": "丢失的究竟是什么？",
+      "statement": "记下最后一次看见物品的地方。是发现东西不见时更着急，还是想到里面某样东西时更着急？",
+      "applies": "梦里出现背包，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_crowd",
+      "revision": 1,
+      "title": "人群里的一张脸",
+      "statement": "是你在寻找某个人，还是别人试图找到你？记下你们之间出现过的一个动作。",
+      "applies": "梦里出现人群，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_food",
+      "revision": 1,
+      "title": "饭桌上有哪些人？",
+      "statement": "你是做饭、等待还是已经吃到？记下一个味道、一件餐具和一个座位，留意哪些来自熟悉的家。",
+      "applies": "梦里出现食物，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_library",
+      "revision": 1,
+      "title": "翻开那本书之后",
+      "statement": "你是在找一本特定的书，还是随手翻开？记下能认出的字、插画或页码，不必补写其余内容。",
+      "applies": "梦里出现图书馆，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_lost",
+      "revision": 1,
+      "title": "起初想去哪里？",
+      "statement": "把出发点、原先的目的地和后来到达的位置连在一起。在哪个路口第一次察觉自己迷路了？",
+      "applies": "梦里出现迷路，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_door",
+      "revision": 1,
+      "title": "谁打开了这扇门？",
+      "statement": "先记下站在门哪边，门里有没有声音。门开之后，眼前景象与你预想的一样吗？",
+      "applies": "梦里出现门，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_late",
+      "revision": 1,
+      "title": "谁规定了抵达时间？",
+      "statement": "是看见时钟才开始着急，还是听见有人催促？如果没有具体的时间，把这种不确定也记下来。",
+      "applies": "梦里出现迟到，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_classroom",
+      "revision": 1,
+      "title": "你坐在第几排？",
+      "statement": "先回想讲台上的人，再看看身边坐着谁。教室、老师与同学属于同一个学习阶段吗？",
+      "applies": "梦里出现教室，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_stranger",
+      "revision": 1,
+      "title": "哪些细节让你认出是陌生人？",
+      "statement": "你能看清对方的脸，还是只记得衣服或声音？把可以观察的特征和自己的猜测分开。",
+      "applies": "梦里出现陌生人，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_family",
+      "revision": 1,
+      "title": "梦里的家人多大年纪？",
+      "statement": "谁在做平常经常做的事，谁有了不同的习惯？若要分享，请把真实称呼换成代号。",
+      "applies": "梦里出现家人，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_naked",
+      "revision": 1,
+      "title": "是自己先察觉还是旁人提醒？",
+      "statement": "可以只记下所在的场合、旁人的反应和自己当时的感受。不愿回忆的细节可以略过。",
+      "applies": "梦里出现裸体，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_paralysis",
+      "revision": 1,
+      "title": "当时是醒着还是仍在梦里？",
+      "statement": "身体无法移动的感受发生在梦里、刚醒时还是难以判断？先记下感到不适的时刻，不必给它定性。",
+      "applies": "梦里出现无法移动，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_reunion",
+      "revision": 1,
+      "title": "重逢是怎样开始的？",
+      "statement": "是一下子认出了对方，还是某个动作让你确定了身份？如果愿意，记下相见和分别时情绪的差别。",
+      "applies": "梦里出现重逢，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_keysong",
+      "revision": 1,
+      "title": "谁先唱起了这首歌？",
+      "statement": "节奏还记得吗？可以先哼几秒，再写下声音是从远处传来，还是来自自己。",
+      "applies": "梦里出现旋律，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_journal_camera",
+      "revision": 1,
+      "title": "照片里多了谁？",
+      "statement": "按下快门前看到的画面和照片里一样吗？回想自己是在相框里面，还是站在相机后面。",
+      "applies": "梦里出现相机，想补充细节时",
+      "limits": "可以跳过任何问题。问题中的情节仅供回想，请勿当成已发生的事实。",
+      "scope": "个人记录练习",
+      "view_type": "background",
+      "lang": "zh",
+      "review_note": "应用内原创问题，不作为研究依据。"
+    },
+    {
+      "card_id": "card_20417102_memory",
+      "revision": 1,
+      "title": "梦见刚练过的迷宫",
+      "statement": "完成虚拟迷宫任务后，午睡时报告梦到任务的人，随后表现的改善幅度更大。可把学习内容与梦里的动作分别记下。",
+      "applies": "想比较自己的梦与实验或研究记录时",
+      "limits": "实验中的相关性不能证明只要梦到学习材料就能提高成绩。",
+      "scope": "研究摘要导读",
+      "view_type": "research",
+      "lang": "zh",
+      "review_note": "按 PubMed 摘要整理，未核全文"
+    },
+    {
+      "card_id": "card_28394322_recall",
+      "revision": 1,
+      "title": "只有快速眼动期才有梦吗？",
+      "statement": "研究者在不同睡眠阶段唤醒参与者并收集报告。在快速眼动和非快速眼动睡眠中，参与者都报告过梦中体验。",
+      "applies": "想比较自己的梦与实验或研究记录时",
+      "limits": "不能根据一段文字或一场梦判断自己的睡眠阶段。",
+      "scope": "研究摘要导读",
+      "view_type": "research",
+      "lang": "zh",
+      "review_note": "按 PubMed 摘要整理，未核全文"
+    },
+    {
+      "card_id": "card_29682834_memory",
+      "revision": 1,
+      "title": "为什么可以回看几天前的经历",
+      "statement": "研究把日记中的日常活动、重要事件与担忧分开比较。只有部分参与者在个人重要事件上出现近期和延迟两类对应。",
+      "applies": "想比较自己的梦与实验或研究记录时",
+      "limits": "结果有分组限制。若未发现对应，不要为了凑出解释而补造关联。",
+      "scope": "研究摘要导读",
+      "view_type": "research",
+      "lang": "zh",
+      "review_note": "按 PubMed 摘要整理，未核全文"
+    },
+    {
+      "card_id": "card_9817817_recall",
+      "revision": 1,
+      "title": "记得更清楚的梦，会改变情绪统计吗？",
+      "statement": "日记研究报告，梦中情绪强度与回忆梦的频率正相关。查看情绪分布时，可以先问自己是否更常记下情绪强烈的梦。",
+      "applies": "想比较自己的梦与实验或研究记录时",
+      "limits": "日记反映能回忆并写下的部分，不能代表整夜所有体验。",
+      "scope": "研究摘要导读",
+      "view_type": "research",
+      "lang": "zh",
+      "review_note": "按 PubMed 摘要整理，未核全文"
+    },
+    {
+      "card_id": "card_33607035_lucid",
+      "revision": 1,
+      "title": "清醒梦里能回答问题吗？",
+      "statement": "四个实验团队在睡眠监测下测试双向交流。部分做清醒梦的参与者能听懂外部提问，并用预先约定的眼动或面部动作给出答案。",
+      "applies": "想比较自己的梦与实验或研究记录时",
+      "limits": "并非每次尝试都有回应。实验室的信号验证无法由手机日记替代。",
+      "scope": "研究摘要导读",
+      "view_type": "research",
+      "lang": "zh",
+      "review_note": "按 PubMed 摘要整理，未核全文"
+    },
+    {
+      "card_id": "card_37891763_sound",
+      "revision": 1,
+      "title": "梦境记录也可以从听觉开始",
+      "statement": "研究分析了七名先天盲人留下的 180 份梦报告。与对照材料相比，这些报告中听觉、触觉、嗅觉和味觉描述更多。",
+      "applies": "想比较自己的梦与实验或研究记录时",
+      "limits": "样本较小，材料来自既有档案，不能推断每位盲人的感知体验。",
+      "scope": "研究摘要导读",
+      "view_type": "research",
+      "lang": "zh",
+      "review_note": "按 PubMed 摘要整理，未核全文"
+    },
+    {
+      "card_id": "card_15739850_clock",
+      "revision": 1,
+      "title": "梦里的时间是否一定过得更快？",
+      "statement": "五位熟练的清醒梦者完成计数和深蹲任务。计数用时接近清醒时，动作任务则花了更长时间。",
+      "applies": "想比较自己的梦与实验或研究记录时",
+      "limits": "小规模实验只测了两种任务，不存在据此换算整场梦时长的比例。",
+      "scope": "研究摘要导读",
+      "view_type": "research",
+      "lang": "zh",
+      "review_note": "按 PubMed 摘要整理，未核全文"
+    },
+    {
+      "card_id": "card_lit0_butterfly",
+      "revision": 1,
+      "title": "梦里究竟是谁在看？",
+      "statement": "故事从庄周梦见自己是蝴蝶，转向醒后对两种身份的追问。重读时可以注意，叙述的确定感在哪一刻发生了变化。",
+      "applies": "想比较梦中场景与古典作品的叙事时",
+      "limits": "此处讨论作品的写法，不据此推断个人遭遇或未来。",
+      "scope": "中国古典文学与思想",
+      "view_type": "textual",
+      "lang": "zh",
+      "review_note": "依公开文学文本概述。只供比较叙事，不推断梦者的经历。"
+    },
+    {
+      "card_id": "card_lit1_pillow",
+      "revision": 1,
+      "title": "一顿饭与一生",
+      "statement": "卢生借枕入睡，在梦中经历仕途、荣辱与衰老。醒后，旅店的饭还没熟。故事用微小的日常细节提醒读者，梦内外的时间可以形成反差。",
+      "applies": "想比较梦中场景与古典作品的叙事时",
+      "limits": "此处讨论作品的写法，不据此推断个人遭遇或未来。",
+      "scope": "中国古典文学与思想",
+      "view_type": "textual",
+      "lang": "zh",
+      "review_note": "依公开文学文本概述。只供比较叙事，不推断梦者的经历。"
+    },
+    {
+      "card_id": "card_lit2_tree",
+      "revision": 1,
+      "title": "槐树下的另一座城",
+      "statement": "淳于棼在梦中进入槐安国，醒来后又在树下寻找梦中地理的对应。可以比较作者怎样利用近在身边的景物构造一个遥远世界。",
+      "applies": "想比较梦中场景与古典作品的叙事时",
+      "limits": "此处讨论作品的写法，不据此推断个人遭遇或未来。",
+      "scope": "中国古典文学与思想",
+      "view_type": "textual",
+      "lang": "zh",
+      "review_note": "依公开文学文本概述。只供比较叙事，不推断梦者的经历。"
+    },
+    {
+      "card_id": "card_lit3_loss",
+      "revision": 1,
+      "title": "梦里的重逢没有对白",
+      "statement": "词人在梦中回到故乡，见到妻子在窗前梳妆。一个寻常动作代替了大段对话。回想自己的梦时，也可以只保留最清楚的动作。",
+      "applies": "想比较梦中场景与古典作品的叙事时",
+      "limits": "此处讨论作品的写法，不据此推断个人遭遇或未来。",
+      "scope": "中国古典文学与思想",
+      "view_type": "textual",
+      "lang": "zh",
+      "review_note": "依公开文学文本概述。只供比较叙事，不推断梦者的经历。"
+    },
+    {
+      "card_id": "card_lit4_rain",
+      "revision": 1,
+      "title": "从夜雨到梦中景象",
+      "statement": "诗的视角从卧听风雨转到梦中的冰河与铁骑。声音让两幅相距很远的画面接在一起，适合用来观察梦境叙事怎样换景。",
+      "applies": "想比较梦中场景与古典作品的叙事时",
+      "limits": "此处讨论作品的写法，不据此推断个人遭遇或未来。",
+      "scope": "中国古典文学与思想",
+      "view_type": "textual",
+      "lang": "zh",
+      "review_note": "依公开文学文本概述。只供比较叙事，不推断梦者的经历。"
+    },
+    {
+      "card_id": "card_lit5_mountain",
+      "revision": 1,
+      "title": "一夜翻越千里",
+      "statement": "诗人在梦里跨过湖面、登山、进入奇景，随后惊醒。把每次转场前的声音或光线标出来，能看清这段梦游的节奏。",
+      "applies": "想比较梦中场景与古典作品的叙事时",
+      "limits": "此处讨论作品的写法，不据此推断个人遭遇或未来。",
+      "scope": "中国古典文学与思想",
+      "view_type": "textual",
+      "lang": "zh",
+      "review_note": "依公开文学文本概述。只供比较叙事，不推断梦者的经历。"
+    },
+    {
+      "card_id": "card_lit6_friend",
+      "revision": 1,
+      "title": "两次写到同一个人",
+      "statement": "杜甫在组诗中写梦见友人，从盼望相见写到担心归途。把相同人物在不同场景的动作并排读，比孤立地看一个名字更有意思。",
+      "applies": "想比较梦中场景与古典作品的叙事时",
+      "limits": "此处讨论作品的写法，不据此推断个人遭遇或未来。",
+      "scope": "中国古典文学与思想",
+      "view_type": "textual",
+      "lang": "zh",
+      "review_note": "依公开文学文本概述。只供比较叙事，不推断梦者的经历。"
+    },
+    {
+      "card_id": "card_lit7_garden",
+      "revision": 1,
+      "title": "园中的景物怎样进入梦里？",
+      "statement": "杜丽娘游园所见的春色延伸到梦中相会。阅读时可以把游园前、游园时和梦中的感受分开，看一处园景如何连接三段体验。",
+      "applies": "想比较梦中场景与古典作品的叙事时",
+      "limits": "此处讨论作品的写法，不据此推断个人遭遇或未来。",
+      "scope": "中国古典文学与思想",
+      "view_type": "textual",
+      "lang": "zh",
+      "review_note": "依公开文学文本概述。只供比较叙事，不推断梦者的经历。"
+    },
+    {
+      "card_id": "card_lit8_moon",
+      "revision": 1,
+      "title": "比喻里的梦与真正的梦",
+      "statement": "词中以梦比人生，又写到中秋独处与月色。整理梦境素材时，可区分睡着时经历的场景与醒后用来形容它的比喻。",
+      "applies": "想比较梦中场景与古典作品的叙事时",
+      "limits": "此处讨论作品的写法，不据此推断个人遭遇或未来。",
+      "scope": "中国古典文学与思想",
+      "view_type": "textual",
+      "lang": "zh",
+      "review_note": "依公开文学文本概述。只供比较叙事，不推断梦者的经历。"
+    },
+    {
+      "card_id": "card_sky0_stars",
+      "revision": 1,
+      "title": "星图上的狮子与长蛇",
+      "statement": "一件古代天文历书用八角星、带蛇身的图像和狮子描绘木星、长蛇座和狮子座。相同的动物形象也可能是天体的图像标记。",
+      "applies": "梦中有星图、星座、钟面或动物图案时",
+      "limits": "只供辨认文化图案，不能推断人格、感情或运势。",
+      "scope": "图像史与天文背景",
+      "view_type": "cultural",
+      "lang": "zh",
+      "review_note": "只讨论图像和文化背景，不推断运势。"
+    },
+    {
+      "card_id": "card_sky1_stars",
+      "revision": 1,
+      "title": "星座如何成为建筑装饰",
+      "statement": "图书馆大厅地面的环形图案排列十二个黄道星座。若梦中出现一圈动物，可以先回想是否见过相似的地砖、钟面或插画。",
+      "applies": "梦中有星图、星座、钟面或动物图案时",
+      "limits": "只供辨认文化图案，不能推断人格、感情或运势。",
+      "scope": "图像史与天文背景",
+      "view_type": "cultural",
+      "lang": "zh",
+      "review_note": "只讨论图像和文化背景，不推断运势。"
+    },
+    {
+      "card_id": "card_sky2_stars",
+      "revision": 1,
+      "title": "黄道和十二星座的区别",
+      "statement": "黄道描述太阳一年中在天球上的视路径。传统黄道十二星座与现代天文学划定的星座边界并不完全吻合，因此应先区分图像传统与观测概念。",
+      "applies": "梦中有星图、星座、钟面或动物图案时",
+      "limits": "只供辨认文化图案，不能推断人格、感情或运势。",
+      "scope": "图像史与天文背景",
+      "view_type": "cultural",
+      "lang": "zh",
+      "review_note": "只讨论图像和文化背景，不推断运势。"
+    }
+  ],
+  "card_evidence": [
+    {
+      "card_id": "card_freud_stairs",
+      "revision": 1,
+      "passage_id": "pas_freud_stairs",
+      "evidence_role": "support",
+      "editor_note": "原文段落直接讨论该意象；陈述为编者概括"
+    },
+    {
+      "card_id": "card_freud_falling",
+      "revision": 1,
+      "passage_id": "pas_freud_falling",
+      "evidence_role": "support",
+      "editor_note": "原文段落直接讨论该意象；陈述为编者概括"
+    },
+    {
+      "card_id": "card_freud_flying",
+      "revision": 1,
+      "passage_id": "pas_freud_flying",
+      "evidence_role": "support",
+      "editor_note": "原文段落直接讨论该意象；陈述为编者概括"
+    },
+    {
+      "card_id": "card_freud_water",
+      "revision": 1,
+      "passage_id": "pas_freud_water",
+      "evidence_role": "support",
+      "editor_note": "原文段落直接讨论该意象；陈述为编者概括"
+    },
+    {
+      "card_id": "card_freud_death",
+      "revision": 1,
+      "passage_id": "pas_freud_death",
+      "evidence_role": "support",
+      "editor_note": "原文段落直接讨论该意象；陈述为编者概括"
+    },
+    {
+      "card_id": "card_freud_exam",
+      "revision": 1,
+      "passage_id": "pas_freud_exam",
+      "evidence_role": "support",
+      "editor_note": "原文段落直接讨论该意象；陈述为编者概括"
+    },
+    {
+      "card_id": "card_freud_house",
+      "revision": 1,
+      "passage_id": "pas_freud_house",
+      "evidence_role": "support",
+      "editor_note": "原文段落直接讨论该意象；陈述为编者概括"
+    },
+    {
+      "card_id": "card_freud_teeth",
+      "revision": 1,
+      "passage_id": "pas_freud_teeth",
+      "evidence_role": "support",
+      "editor_note": "原文段落直接讨论该意象；陈述为编者概括"
+    },
+    {
+      "card_id": "card_freud_fire",
+      "revision": 1,
+      "passage_id": "pas_freud_fire",
+      "evidence_role": "support",
+      "editor_note": "原文段落直接讨论该意象；陈述为编者概括"
+    },
+    {
+      "card_id": "card_catalog_pelliot_3908_water",
+      "revision": 1,
+      "passage_id": "pas_catalog_ver_pelliot_3908",
+      "evidence_role": "background",
+      "editor_note": "仅登记馆藏，未取得可核验原文"
+    },
+    {
+      "card_id": "card_catalog_pelliot_3908_snake",
+      "revision": 1,
+      "passage_id": "pas_catalog_ver_pelliot_3908",
+      "evidence_role": "background",
+      "editor_note": "仅登记馆藏，未取得可核验原文"
+    },
+    {
+      "card_id": "card_catalog_pelliot_3908_death",
+      "revision": 1,
+      "passage_id": "pas_catalog_ver_pelliot_3908",
+      "evidence_role": "background",
+      "editor_note": "仅登记馆藏，未取得可核验原文"
+    },
+    {
+      "card_id": "card_catalog_pelliot_3908_house",
+      "revision": 1,
+      "passage_id": "pas_catalog_ver_pelliot_3908",
+      "evidence_role": "background",
+      "editor_note": "仅登记馆藏，未取得可核验原文"
+    },
+    {
+      "card_id": "card_catalog_chester_beatty_water",
+      "revision": 1,
+      "passage_id": "pas_catalog_ver_ea10683_3",
+      "evidence_role": "background",
+      "editor_note": "仅登记馆藏，未取得可核验原文"
+    },
+    {
+      "card_id": "card_catalog_chester_beatty_snake",
+      "revision": 1,
+      "passage_id": "pas_catalog_ver_ea10683_3",
+      "evidence_role": "background",
+      "editor_note": "仅登记馆藏，未取得可核验原文"
+    },
+    {
+      "card_id": "card_catalog_chester_beatty_death",
+      "revision": 1,
+      "passage_id": "pas_catalog_ver_ea10683_3",
+      "evidence_role": "background",
+      "editor_note": "仅登记馆藏，未取得可核验原文"
+    },
+    {
+      "card_id": "card_catalog_chester_beatty_animal",
+      "revision": 1,
+      "passage_id": "pas_catalog_ver_ea10683_3",
+      "evidence_role": "background",
+      "editor_note": "仅登记馆藏，未取得可核验原文"
+    },
+    {
+      "card_id": "card_catalog_or_14221_water",
+      "revision": 1,
+      "passage_id": "pas_catalog_ver_or_14221",
+      "evidence_role": "background",
+      "editor_note": "仅登记馆藏，未取得可核验原文"
+    },
+    {
+      "card_id": "card_catalog_or_14221_flying",
+      "revision": 1,
+      "passage_id": "pas_catalog_ver_or_14221",
+      "evidence_role": "background",
+      "editor_note": "仅登记馆藏，未取得可核验原文"
+    },
+    {
+      "card_id": "card_catalog_or_14221_house",
+      "revision": 1,
+      "passage_id": "pas_catalog_ver_or_14221",
+      "evidence_role": "background",
+      "editor_note": "仅登记馆藏，未取得可核验原文"
+    },
+    {
+      "card_id": "card_sci_chase_15612605",
+      "revision": 1,
+      "passage_id": "pas_pmid_15612605",
+      "evidence_role": "support",
+      "editor_note": "陈述概括自摘要，未超出摘要支持范围"
+    },
+    {
+      "card_id": "card_sci_falling_15612605",
+      "revision": 1,
+      "passage_id": "pas_pmid_15612605",
+      "evidence_role": "support",
+      "editor_note": "陈述概括自摘要，未超出摘要支持范围"
+    },
+    {
+      "card_id": "card_sci_exam_15612605",
+      "revision": 1,
+      "passage_id": "pas_pmid_15612605",
+      "evidence_role": "support",
+      "editor_note": "陈述概括自摘要，未超出摘要支持范围"
+    },
+    {
+      "card_id": "card_sci_flying_42937088",
+      "revision": 1,
+      "passage_id": "pas_pmid_42937088",
+      "evidence_role": "support",
+      "editor_note": "陈述概括自摘要，未超出摘要支持范围"
+    },
+    {
+      "card_id": "card_sci_water_42937088",
+      "revision": 1,
+      "passage_id": "pas_pmid_42937088",
+      "evidence_role": "support",
+      "editor_note": "陈述概括自摘要，未超出摘要支持范围"
+    },
+    {
+      "card_id": "card_sci_lucid_27337287",
+      "revision": 1,
+      "passage_id": "pas_pmid_27337287",
+      "evidence_role": "support",
+      "editor_note": "陈述概括自摘要，未超出摘要支持范围"
+    },
+    {
+      "card_id": "card_sci_memory_29868897",
+      "revision": 1,
+      "passage_id": "pas_pmid_29868897",
+      "evidence_role": "support",
+      "editor_note": "陈述概括自摘要，未超出摘要支持范围"
+    },
+    {
+      "card_id": "card_sci_loss_41570642",
+      "revision": 1,
+      "passage_id": "pas_pmid_41570642",
+      "evidence_role": "support",
+      "editor_note": "陈述概括自摘要，未超出摘要支持范围"
+    },
+    {
+      "card_id": "card_sci_death_41570642",
+      "revision": 1,
+      "passage_id": "pas_pmid_41570642",
+      "evidence_role": "support",
+      "editor_note": "陈述概括自摘要，未超出摘要支持范围"
+    },
+    {
+      "card_id": "card_sci_nightmare_42603389",
+      "revision": 1,
+      "passage_id": "pas_pmid_42603389",
+      "evidence_role": "support",
+      "editor_note": "陈述概括自摘要，未超出摘要支持范围"
+    },
+    {
+      "card_id": "card_journal_train",
+      "revision": 1,
+      "passage_id": "pas_journal_train",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_phone",
+      "revision": 1,
+      "passage_id": "pas_journal_phone",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_lift",
+      "revision": 1,
+      "passage_id": "pas_journal_lift",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_bridge",
+      "revision": 1,
+      "passage_id": "pas_journal_bridge",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_ocean",
+      "revision": 1,
+      "passage_id": "pas_journal_ocean",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_boat",
+      "revision": 1,
+      "passage_id": "pas_journal_boat",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_rain",
+      "revision": 1,
+      "passage_id": "pas_journal_rain",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_snow",
+      "revision": 1,
+      "passage_id": "pas_journal_snow",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_forest",
+      "revision": 1,
+      "passage_id": "pas_journal_forest",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_mountain",
+      "revision": 1,
+      "passage_id": "pas_journal_mountain",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_school",
+      "revision": 1,
+      "passage_id": "pas_journal_school",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_dorm",
+      "revision": 1,
+      "passage_id": "pas_journal_dorm",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_office",
+      "revision": 1,
+      "passage_id": "pas_journal_office",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_stage",
+      "revision": 1,
+      "passage_id": "pas_journal_stage",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_friend",
+      "revision": 1,
+      "passage_id": "pas_journal_friend",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_pet",
+      "revision": 1,
+      "passage_id": "pas_journal_pet",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_mirror",
+      "revision": 1,
+      "passage_id": "pas_journal_mirror",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_key",
+      "revision": 1,
+      "passage_id": "pas_journal_key",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_clock",
+      "revision": 1,
+      "passage_id": "pas_journal_clock",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_sound",
+      "revision": 1,
+      "passage_id": "pas_journal_sound",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_smell",
+      "revision": 1,
+      "passage_id": "pas_journal_smell",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_color",
+      "revision": 1,
+      "passage_id": "pas_journal_color",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_running",
+      "revision": 1,
+      "passage_id": "pas_journal_running",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_voice",
+      "revision": 1,
+      "passage_id": "pas_journal_voice",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_loop",
+      "revision": 1,
+      "passage_id": "pas_journal_loop",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_wake",
+      "revision": 1,
+      "passage_id": "pas_journal_wake",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_recall",
+      "revision": 1,
+      "passage_id": "pas_journal_recall",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_butterfly",
+      "revision": 1,
+      "passage_id": "pas_journal_butterfly",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_garden",
+      "revision": 1,
+      "passage_id": "pas_journal_garden",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_tree",
+      "revision": 1,
+      "passage_id": "pas_journal_tree",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_stars",
+      "revision": 1,
+      "passage_id": "pas_journal_stars",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_moon",
+      "revision": 1,
+      "passage_id": "pas_journal_moon",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_pillow",
+      "revision": 1,
+      "passage_id": "pas_journal_pillow",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_car",
+      "revision": 1,
+      "passage_id": "pas_journal_car",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_letter",
+      "revision": 1,
+      "passage_id": "pas_journal_letter",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_room",
+      "revision": 1,
+      "passage_id": "pas_journal_room",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_bag",
+      "revision": 1,
+      "passage_id": "pas_journal_bag",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_crowd",
+      "revision": 1,
+      "passage_id": "pas_journal_crowd",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_food",
+      "revision": 1,
+      "passage_id": "pas_journal_food",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_library",
+      "revision": 1,
+      "passage_id": "pas_journal_library",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_lost",
+      "revision": 1,
+      "passage_id": "pas_journal_lost",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_door",
+      "revision": 1,
+      "passage_id": "pas_journal_door",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_late",
+      "revision": 1,
+      "passage_id": "pas_journal_late",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_classroom",
+      "revision": 1,
+      "passage_id": "pas_journal_classroom",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_stranger",
+      "revision": 1,
+      "passage_id": "pas_journal_stranger",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_family",
+      "revision": 1,
+      "passage_id": "pas_journal_family",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_naked",
+      "revision": 1,
+      "passage_id": "pas_journal_naked",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_paralysis",
+      "revision": 1,
+      "passage_id": "pas_journal_paralysis",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_reunion",
+      "revision": 1,
+      "passage_id": "pas_journal_reunion",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_keysong",
+      "revision": 1,
+      "passage_id": "pas_journal_keysong",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_journal_camera",
+      "revision": 1,
+      "passage_id": "pas_journal_camera",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_20417102_memory",
+      "revision": 1,
+      "passage_id": "pas_20417102_memory",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_28394322_recall",
+      "revision": 1,
+      "passage_id": "pas_28394322_recall",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_29682834_memory",
+      "revision": 1,
+      "passage_id": "pas_29682834_memory",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_9817817_recall",
+      "revision": 1,
+      "passage_id": "pas_9817817_recall",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_33607035_lucid",
+      "revision": 1,
+      "passage_id": "pas_33607035_lucid",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_37891763_sound",
+      "revision": 1,
+      "passage_id": "pas_37891763_sound",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_15739850_clock",
+      "revision": 1,
+      "passage_id": "pas_15739850_clock",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_lit0_butterfly",
+      "revision": 1,
+      "passage_id": "pas_lit0_butterfly",
+      "evidence_role": "support"
+    },
+    {
+      "card_id": "card_lit1_pillow",
+      "revision": 1,
+      "passage_id": "pas_lit1_pillow",
+      "evidence_role": "support"
+    },
+    {
+      "card_id": "card_lit2_tree",
+      "revision": 1,
+      "passage_id": "pas_lit2_tree",
+      "evidence_role": "support"
+    },
+    {
+      "card_id": "card_lit3_loss",
+      "revision": 1,
+      "passage_id": "pas_lit3_loss",
+      "evidence_role": "support"
+    },
+    {
+      "card_id": "card_lit4_rain",
+      "revision": 1,
+      "passage_id": "pas_lit4_rain",
+      "evidence_role": "support"
+    },
+    {
+      "card_id": "card_lit5_mountain",
+      "revision": 1,
+      "passage_id": "pas_lit5_mountain",
+      "evidence_role": "support"
+    },
+    {
+      "card_id": "card_lit6_friend",
+      "revision": 1,
+      "passage_id": "pas_lit6_friend",
+      "evidence_role": "support"
+    },
+    {
+      "card_id": "card_lit7_garden",
+      "revision": 1,
+      "passage_id": "pas_lit7_garden",
+      "evidence_role": "support"
+    },
+    {
+      "card_id": "card_lit8_moon",
+      "revision": 1,
+      "passage_id": "pas_lit8_moon",
+      "evidence_role": "support"
+    },
+    {
+      "card_id": "card_sky0_stars",
+      "revision": 1,
+      "passage_id": "pas_sky0_stars",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_sky1_stars",
+      "revision": 1,
+      "passage_id": "pas_sky1_stars",
+      "evidence_role": "background"
+    },
+    {
+      "card_id": "card_sky2_stars",
+      "revision": 1,
+      "passage_id": "pas_sky2_stars",
+      "evidence_role": "background"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_000",
+      "from_id": "late",
+      "to_id": "exam",
+      "relation": "broader",
+      "rationale": "考试迟到属于考试场景"
+    },
+    {
+      "id": "edge_001",
+      "from_id": "classroom",
+      "to_id": "exam",
+      "relation": "broader",
+      "rationale": "教室是考试场景的地点"
+    },
+    {
+      "id": "edge_002",
+      "from_id": "stairs",
+      "to_id": "house",
+      "relation": "broader",
+      "rationale": "楼梯常出现在房屋/楼道场景中"
+    },
+    {
+      "id": "edge_003",
+      "from_id": "lost",
+      "to_id": "house",
+      "relation": "broader",
+      "rationale": "迷路常发生在建筑内部"
+    },
+    {
+      "id": "edge_004",
+      "from_id": "door",
+      "to_id": "house",
+      "relation": "appears_in",
+      "rationale": "门是房屋的组成部分"
+    },
+    {
+      "id": "edge_005",
+      "from_id": "falling",
+      "to_id": "flying",
+      "relation": "contrasts",
+      "rationale": "同属运动感觉类典型梦"
+    },
+    {
+      "id": "edge_006",
+      "from_id": "snake",
+      "to_id": "animal",
+      "relation": "broader",
+      "rationale": "蛇属于动物意象"
+    },
+    {
+      "id": "edge_007",
+      "from_id": "chase",
+      "to_id": "stranger",
+      "relation": "broader",
+      "rationale": "被追常涉及陌生人"
+    },
+    {
+      "id": "edge_008",
+      "from_id": "paralysis",
+      "to_id": "chase",
+      "relation": "broader",
+      "rationale": "无法移动常与被追情节同时出现"
+    },
+    {
+      "id": "edge_009",
+      "from_id": "death",
+      "to_id": "family",
+      "relation": "broader",
+      "rationale": "死亡梦常涉及家人"
+    },
+    {
+      "id": "edge_010",
+      "from_id": "reunion",
+      "to_id": "family",
+      "relation": "broader",
+      "rationale": "重逢常涉及家人"
+    },
+    {
+      "id": "edge_011",
+      "from_id": "naked",
+      "to_id": "stranger",
+      "relation": "broader",
+      "rationale": "裸体梦常涉及被陌生人看到"
+    },
+    {
+      "id": "r_train_late",
+      "from_id": "train",
+      "to_id": "late",
+      "relation": "discusses",
+      "rationale": "对照「列车」与「迟到」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_phone_reunion",
+      "from_id": "phone",
+      "to_id": "reunion",
+      "relation": "discusses",
+      "rationale": "对照「手机」与「重逢」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_lift_stairs",
+      "from_id": "lift",
+      "to_id": "stairs",
+      "relation": "discusses",
+      "rationale": "对照「电梯」与「楼梯」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_bridge_water",
+      "from_id": "bridge",
+      "to_id": "water",
+      "relation": "discusses",
+      "rationale": "对照「桥」与「水」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_ocean_water",
+      "from_id": "ocean",
+      "to_id": "water",
+      "relation": "discusses",
+      "rationale": "对照「大海」与「水」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_boat_ocean",
+      "from_id": "boat",
+      "to_id": "ocean",
+      "relation": "discusses",
+      "rationale": "对照「船」与「大海」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_rain_water",
+      "from_id": "rain",
+      "to_id": "water",
+      "relation": "discusses",
+      "rationale": "对照「雨」与「水」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_snow_rain",
+      "from_id": "snow",
+      "to_id": "rain",
+      "relation": "discusses",
+      "rationale": "对照「雪」与「雨」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_forest_lost",
+      "from_id": "forest",
+      "to_id": "lost",
+      "relation": "discusses",
+      "rationale": "对照「森林」与「迷路」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_mountain_falling",
+      "from_id": "mountain",
+      "to_id": "falling",
+      "relation": "discusses",
+      "rationale": "对照「山」与「坠落」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_school_classroom",
+      "from_id": "school",
+      "to_id": "classroom",
+      "relation": "discusses",
+      "rationale": "对照「校园」与「教室」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_dorm_school",
+      "from_id": "dorm",
+      "to_id": "school",
+      "relation": "discusses",
+      "rationale": "对照「宿舍」与「校园」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_office_late",
+      "from_id": "office",
+      "to_id": "late",
+      "relation": "discusses",
+      "rationale": "对照「办公室」与「迟到」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_stage_exam",
+      "from_id": "stage",
+      "to_id": "exam",
+      "relation": "discusses",
+      "rationale": "对照「舞台」与「考试」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_friend_reunion",
+      "from_id": "friend",
+      "to_id": "reunion",
+      "relation": "discusses",
+      "rationale": "对照「朋友」与「重逢」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_pet_animal",
+      "from_id": "pet",
+      "to_id": "animal",
+      "relation": "discusses",
+      "rationale": "对照「宠物」与「动物」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_mirror_lucid",
+      "from_id": "mirror",
+      "to_id": "lucid",
+      "relation": "discusses",
+      "rationale": "对照「镜子」与「清醒梦」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_key_door",
+      "from_id": "key",
+      "to_id": "door",
+      "relation": "discusses",
+      "rationale": "对照「钥匙」与「门」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_clock_late",
+      "from_id": "clock",
+      "to_id": "late",
+      "relation": "discusses",
+      "rationale": "对照「时钟」与「迟到」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_sound_memory",
+      "from_id": "sound",
+      "to_id": "memory",
+      "relation": "discusses",
+      "rationale": "对照「声音」与「白天经历入梦」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_smell_memory",
+      "from_id": "smell",
+      "to_id": "memory",
+      "relation": "discusses",
+      "rationale": "对照「气味」与「白天经历入梦」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_color_memory",
+      "from_id": "color",
+      "to_id": "memory",
+      "relation": "discusses",
+      "rationale": "对照「颜色」与「白天经历入梦」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_running_chase",
+      "from_id": "running",
+      "to_id": "chase",
+      "relation": "discusses",
+      "rationale": "对照「跑不动」与「被追」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_voice_paralysis",
+      "from_id": "voice",
+      "to_id": "paralysis",
+      "relation": "discusses",
+      "rationale": "对照「说不出话」与「无法移动」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_loop_nightmare",
+      "from_id": "loop",
+      "to_id": "nightmare",
+      "relation": "discusses",
+      "rationale": "对照「重复梦」与「噩梦」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_wake_lucid",
+      "from_id": "wake",
+      "to_id": "lucid",
+      "relation": "discusses",
+      "rationale": "对照「假醒」与「清醒梦」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_recall_memory",
+      "from_id": "recall",
+      "to_id": "memory",
+      "relation": "discusses",
+      "rationale": "对照「梦的回忆」与「白天经历入梦」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_butterfly_flying",
+      "from_id": "butterfly",
+      "to_id": "flying",
+      "relation": "discusses",
+      "rationale": "对照「蝴蝶」与「飞行」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_garden_house",
+      "from_id": "garden",
+      "to_id": "house",
+      "relation": "discusses",
+      "rationale": "对照「花园」与「房屋」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_tree_forest",
+      "from_id": "tree",
+      "to_id": "forest",
+      "relation": "discusses",
+      "rationale": "对照「树」与「森林」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_stars_moon",
+      "from_id": "stars",
+      "to_id": "moon",
+      "relation": "discusses",
+      "rationale": "对照「星空」与「月亮」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_moon_ocean",
+      "from_id": "moon",
+      "to_id": "ocean",
+      "relation": "discusses",
+      "rationale": "对照「月亮」与「大海」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_pillow_clock",
+      "from_id": "pillow",
+      "to_id": "clock",
+      "relation": "discusses",
+      "rationale": "对照「枕头」与「时钟」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_car_lost",
+      "from_id": "car",
+      "to_id": "lost",
+      "relation": "discusses",
+      "rationale": "对照「汽车」与「迷路」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_letter_phone",
+      "from_id": "letter",
+      "to_id": "phone",
+      "relation": "discusses",
+      "rationale": "对照「信」与「手机」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_room_door",
+      "from_id": "room",
+      "to_id": "door",
+      "relation": "discusses",
+      "rationale": "对照「密室」与「门」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_bag_train",
+      "from_id": "bag",
+      "to_id": "train",
+      "relation": "discusses",
+      "rationale": "对照「背包」与「列车」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_crowd_stranger",
+      "from_id": "crowd",
+      "to_id": "stranger",
+      "relation": "discusses",
+      "rationale": "对照「人群」与「陌生人」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_food_family",
+      "from_id": "food",
+      "to_id": "family",
+      "relation": "discusses",
+      "rationale": "对照「食物」与「家人」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_library_school",
+      "from_id": "library",
+      "to_id": "school",
+      "relation": "discusses",
+      "rationale": "对照「图书馆」与「校园」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_family_house",
+      "from_id": "family",
+      "to_id": "house",
+      "relation": "discusses",
+      "rationale": "对照「家人」与「房屋」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_naked_stage",
+      "from_id": "naked",
+      "to_id": "stage",
+      "relation": "discusses",
+      "rationale": "对照「裸体」与「舞台」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_keysong_sound",
+      "from_id": "keysong",
+      "to_id": "sound",
+      "relation": "discusses",
+      "rationale": "对照「旋律」与「声音」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_camera_mirror",
+      "from_id": "camera",
+      "to_id": "mirror",
+      "relation": "discusses",
+      "rationale": "对照「相机」与「镜子」两个记录主题，检视场景或感受的变化。"
+    },
+    {
+      "id": "r_stars_snake",
+      "from_id": "stars",
+      "to_id": "snake",
+      "relation": "discusses",
+      "rationale": "古代星图把长蛇座画作蛇形。"
+    },
+    {
+      "id": "r_tree_clock",
+      "from_id": "tree",
+      "to_id": "clock",
+      "relation": "discusses",
+      "rationale": "南柯故事把一生的经历收束在槐树下一觉。"
+    },
+    {
+      "id": "r_rain_sound",
+      "from_id": "rain",
+      "to_id": "sound",
+      "relation": "discusses",
+      "rationale": "陆游把风雨声与梦中画面相连。"
+    },
+    {
+      "id": "r_mountain_moon",
+      "from_id": "mountain",
+      "to_id": "moon",
+      "relation": "discusses",
+      "rationale": "天姥梦游以月夜湖景衔接登山。"
+    },
+    {
+      "id": "r_friend_loss",
+      "from_id": "friend",
+      "to_id": "loss",
+      "relation": "discusses",
+      "rationale": "比较离别与悼亡两类重逢叙事。"
+    },
+    {
+      "id": "r_mirror_butterfly",
+      "from_id": "mirror",
+      "to_id": "butterfly",
+      "relation": "discusses",
+      "rationale": "对照旁观、亲历和身份变化。"
+    },
+    {
+      "id": "r_wake_recall",
+      "from_id": "wake",
+      "to_id": "recall",
+      "relation": "discusses",
+      "rationale": "比较两次醒来时留下的不同细节。"
+    },
+    {
+      "id": "r_school_exam",
+      "from_id": "school",
+      "to_id": "exam",
+      "relation": "discusses",
+      "rationale": "同一地点可以对应上课和考试的不同体验。"
+    },
+    {
+      "id": "r_smell_food",
+      "from_id": "smell",
+      "to_id": "food",
+      "relation": "discusses",
+      "rationale": "回忆同一场景中的气味和味觉。"
+    },
+    {
+      "id": "r_sound_voice",
+      "from_id": "sound",
+      "to_id": "voice",
+      "relation": "discusses",
+      "rationale": "对照听到的声音与发出的声音。"
+    }
+  ]
+}

@@ -1,0 +1,655 @@
+import '../sculpture.dart';
+
+import 'package:flutter/material.dart';
+
+import '../../ai/client.dart';
+import '../../ai/connectivity.dart';
+import '../../core/theme.dart';
+import '../../platform/credentials.dart';
+import '../../services/app_scope.dart';
+import '../common.dart';
+import '../widgets.dart';
+
+/// S03 AI 服务设置：填写服务、验证密钥、管理授权（F7.1）。
+///
+/// 凭据只写入系统安全存储；界面只显示脱敏后的片段。
+class AiSettingsPage extends StatefulWidget {
+  const AiSettingsPage({super.key, required this.slf});
+  final AppScope slf;
+
+  @override
+  State<AiSettingsPage> createState() => _AiSettingsPageState();
+}
+
+/// 测试的是哪个端点（U01 要求分别测试）。
+enum _TestKind { text, asr }
+
+class _AiSettingsPageState extends State<AiSettingsPage> {
+  AppScope get slf => widget.slf;
+
+  final _baseUrl = TextEditingController();
+  final _chatModel = TextEditingController();
+  final _embeddingModel = TextEditingController();
+  final _asrModel = TextEditingController();
+  final _asrBaseUrl = TextEditingController();
+  final _asrKeyCtrl = TextEditingController();
+  final _keyCtrl = TextEditingController();
+
+  String _provider = 'mock';
+  String? _savedKey;
+  String? _savedAsrKey;
+  ServiceConfig? _savedConfig;
+  Map<String, bool> _consents = const {};
+  List<String> _history = const [];
+  List<Map<String, Object?>> _calls = const [];
+  bool _loading = true;
+  bool _saving = false;
+  bool _testing = false;
+  ConnectivityResult? _textResult;
+  ConnectivityResult? _asrResult;
+
+  static const _providers = {
+    'mock': '离线模拟服务（本机）',
+    'deepseek': 'DeepSeek',
+    'openai-compatible': 'OpenAI 兼容服务',
+    'none': '不使用云端服务',
+  };
+
+  /// 各服务商的默认地址与模型，选中后自动填入，减少手输错误。
+  ///
+  /// DeepSeek 目前只提供对话接口（/audio/transcriptions 返回 404），
+  /// 因此语音模型留空，界面会提示"未配置转写模型"。
+  static const _providerPresets = <String, Map<String, String>>{
+    'deepseek': {
+      'base': 'https://api.deepseek.com/v1',
+      'chat': 'deepseek-flash',
+      'asr': '',
+    },
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _baseUrl.dispose();
+    _chatModel.dispose();
+    _embeddingModel.dispose();
+    _asrModel.dispose();
+    _asrBaseUrl.dispose();
+    _asrKeyCtrl.dispose();
+    _keyCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load({bool refreshConfig = true}) async {
+    final cfg = await slf.jobs.config();
+    final textKey = await slf.credentials.read(CredentialStore.apiKeyKey);
+    final asrKey = await slf.credentials.read(CredentialStore.asrKeyKey);
+    final consents = await slf.settings.consents();
+    final history = await slf.settings.consentHistory();
+    final calls = await slf.settings.recentCalls(limit: 12);
+    if (!mounted) return;
+    setState(() {
+      if (refreshConfig) {
+        _savedConfig = cfg;
+        _savedKey = textKey;
+        _savedAsrKey = asrKey;
+        _provider = _providers.containsKey(cfg.provider)
+            ? cfg.provider
+            : 'openai-compatible';
+        _baseUrl.text = cfg.baseUrl;
+        _chatModel.text = cfg.chatModel;
+        _embeddingModel.text = cfg.embeddingModel;
+        _asrModel.text = cfg.asrModel;
+        _asrBaseUrl.text = cfg.asrBaseUrl ?? '';
+      }
+      _consents = consents;
+      _history = history;
+      _calls = calls;
+      _loading = false;
+    });
+  }
+
+  ServiceConfig get _cfg => ServiceConfig(
+    provider: _provider,
+    baseUrl: _baseUrl.text.trim(),
+    chatModel: _chatModel.text.trim().isEmpty
+        ? 'deepseek-chat'
+        : _chatModel.text.trim(),
+    embeddingModel: _embeddingModel.text.trim().isEmpty
+        ? 'dream-embed-v1'
+        : _embeddingModel.text.trim(),
+    asrModel: _asrModel.text.trim(),
+    asrBaseUrl: _asrBaseUrl.text.trim(),
+  );
+
+  String? _textKey(ServiceConfig cfg) => _keyCtrl.text.trim().isNotEmpty
+      ? _keyCtrl.text.trim()
+      : ServiceConfig.sameOrigin(_savedConfig?.baseUrl ?? '', cfg.baseUrl)
+      ? _savedKey
+      : null;
+
+  String? _audioKey(ServiceConfig cfg) => _asrKeyCtrl.text.trim().isNotEmpty
+      ? _asrKeyCtrl.text.trim()
+      : ServiceConfig.sameOrigin(
+          _savedConfig?.effectiveAsrBaseUrl ?? '',
+          cfg.effectiveAsrBaseUrl,
+        )
+      ? _savedAsrKey
+      : null;
+
+  Future<void> _save() async {
+    final cfg = _cfg;
+    final suppliedAsrUrl = cfg.asrBaseUrl ?? '';
+    if ((cfg.baseUrl.isNotEmpty && !ServiceConfig.isServiceUrl(cfg.baseUrl)) ||
+        (suppliedAsrUrl.isNotEmpty &&
+            !ServiceConfig.isServiceUrl(suppliedAsrUrl))) {
+      Crumbs.show(context, '请填写 HTTPS 服务地址，本机调试可使用 HTTP', error: true);
+      return;
+    }
+    final textKey = _textKey(cfg);
+    final asrKey = _audioKey(cfg);
+    final previous = _savedConfig;
+    final changedService =
+        previous == null ||
+        cfg.provider != previous.provider ||
+        cfg.baseUrl != previous.baseUrl ||
+        cfg.effectiveAsrBaseUrl != previous.effectiveAsrBaseUrl;
+    setState(() => _saving = true);
+    try {
+      await slf.db.transaction(() async {
+        if (changedService) {
+          for (final scope in const ['asr', 'text', 'image', 'background']) {
+            await slf.settings.revoke(scope);
+          }
+        }
+        for (final entry in cfg.toJson().entries) {
+          await slf.settings.set(
+            'service_${entry.key}',
+            entry.value as String?,
+          );
+        }
+        await _saveCredential(CredentialStore.apiKeyKey, textKey);
+        await _saveCredential(CredentialStore.asrKeyKey, asrKey);
+      });
+      if (!mounted) return;
+      _keyCtrl.clear();
+      _asrKeyCtrl.clear();
+      await _load();
+      if (mounted) {
+        Crumbs.show(context, changedService ? '已保存，请重新确认服务授权' : '已保存');
+      }
+    } catch (_) {
+      if (mounted) Crumbs.show(context, '保存失败，请重试', error: true);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _saveCredential(String name, String? key) => key == null
+      ? slf.credentials.delete(name)
+      : slf.credentials.write(name, key);
+
+  /// U01：分别测试文本端点与转写端点。
+  Future<void> _test({required _TestKind kind}) async {
+    if (_provider == 'none') {
+      if (!mounted) return;
+      Crumbs.show(context, '当前设置为不使用云端服务');
+      return;
+    }
+    setState(() {
+      _testing = true;
+      if (kind == _TestKind.text) {
+        _textResult = null;
+      } else {
+        _asrResult = null;
+      }
+    });
+    final cfg = _cfg;
+    final key = _textKey(cfg);
+    final result = kind == _TestKind.text
+        ? await slf.client.testText(cfg: cfg, apiKey: key)
+        : await slf.client.testTranscription(
+            cfg: cfg,
+            apiKey: cfg.resolveAsrKey(_audioKey(cfg), key),
+          );
+    if (!mounted) return;
+    setState(() {
+      _testing = false;
+      if (kind == _TestKind.text) {
+        _textResult = result;
+      } else {
+        _asrResult = result;
+      }
+    });
+  }
+
+  Future<void> _toggleConsent(String scope, bool value) async {
+    if (value) {
+      await slf.settings.grant(scope);
+    } else {
+      await slf.settings.revoke(scope);
+    }
+    if (!mounted) return;
+    setState(() => _consents = {..._consents, scope: value});
+    await _load(refreshConfig: false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (slf.isDemo) {
+      return Scaffold(
+        appBar: StudioBar(Relic.lamp, title: const Text('演示服务')),
+        body: const Padding(
+          padding: EdgeInsets.all(24),
+          child: Text(
+            '演示账号使用本地脚本。语音转写展示固定文稿，整理、问答与续写用于演示交互。不会读取个人密钥或调用云端模型。请切回个人档案配置真实服务。',
+            style: DreamType.body,
+          ),
+        ),
+      );
+    }
+    return Scaffold(
+      appBar: StudioBar(
+        Relic.lamp,
+        title: const Text('AI 服务设置', style: DreamType.pageTitle),
+      ),
+      body: _loading
+          ? const LoadingBox(height: 300)
+          : ListView(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+              children: [
+                _providerSection(),
+                const SizedBox(height: 20),
+                _keySection(),
+                const SizedBox(height: 20),
+                _consentSection(),
+                const SizedBox(height: 20),
+                _outboundSection(),
+                const SizedBox(height: 20),
+                _historySection(),
+                const SizedBox(height: 20),
+                _callsSection(),
+              ],
+            ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: FilledButton(
+            onPressed: _loading || _saving || _testing ? null : _save,
+            child: Text(_saving ? '保存中…' : '保存设置'),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _providerSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('服务商与模型', style: DreamType.label),
+        const SizedBox(height: 8),
+        DCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              DropdownButtonFormField<String>(
+                initialValue: _provider,
+                decoration: const InputDecoration(labelText: '服务商'),
+                items: [
+                  for (final e in _providers.entries)
+                    DropdownMenuItem(value: e.key, child: Text(e.value)),
+                ],
+                onChanged: (v) {
+                  final next = v ?? 'mock';
+                  final preset = _providerPresets[next];
+                  setState(() {
+                    _provider = next;
+                    if (preset != null) {
+                      _baseUrl.text = preset['base'] ?? '';
+                      _chatModel.text = preset['chat'] ?? '';
+                    }
+                  });
+                },
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _baseUrl,
+                keyboardType: TextInputType.url,
+                autocorrect: false,
+                decoration: const InputDecoration(
+                  labelText: '服务地址（OpenAI 兼容，含 /v1）',
+                  hintText: 'http://10.0.2.2:8787/v1',
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _chatModel,
+                autocorrect: false,
+                decoration: const InputDecoration(labelText: '文本模型'),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _asrModel,
+                autocorrect: false,
+                decoration: const InputDecoration(labelText: '语音转写模型'),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _asrBaseUrl,
+                keyboardType: TextInputType.url,
+                autocorrect: false,
+                decoration: const InputDecoration(
+                  labelText: '语音服务地址',
+                  helperText: '留空时将使用文本服务地址',
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _embeddingModel,
+                autocorrect: false,
+                decoration: const InputDecoration(
+                  labelText: '向量模型（语义检索，R2 起使用）',
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _keySection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('密钥', style: DreamType.label),
+        const SizedBox(height: 8),
+        DCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(
+                    Icons.lock_outline,
+                    size: 16,
+                    color: DreamColors.textDim,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    '已保存：${CredentialStore.mask(_savedKey)}',
+                    style: DreamType.small,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _keyCtrl,
+                obscureText: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                decoration: const InputDecoration(
+                  labelText: '文本服务密钥',
+                  helperText: '更换服务站点时需要重新填写',
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _asrKeyCtrl,
+                obscureText: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                decoration: InputDecoration(
+                  labelText: '语音服务密钥',
+                  helperText: '已保存 ${CredentialStore.mask(_savedAsrKey)}',
+                ),
+              ),
+              const SizedBox(height: 12),
+              // U01：转写与文本是两个端点，必须分别测试。
+              // 很多兼容接口的聊天能用，但根本没有语音转写端点。
+              Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: _testing || _saving
+                        ? null
+                        : () => _test(kind: _TestKind.text),
+                    icon: const Icon(Icons.chat_bubble_outline, size: 18),
+                    label: const Text('测试文本'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: _testing || _saving
+                        ? null
+                        : () => _test(kind: _TestKind.asr),
+                    icon: const Icon(Icons.mic_none, size: 18),
+                    label: const Text('测试转写'),
+                  ),
+                ],
+              ),
+              if (_testing)
+                const Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: TaskProgress(label: '正在测试端点'),
+                )
+              else if (_textResult != null || _asrResult != null) ...[
+                const SizedBox(height: 10),
+                if (_textResult != null) _resultRow('文本', _textResult!),
+                if (_asrResult != null) _resultRow('转写', _asrResult!),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// 单行测试结果：端点、模型、耗时、错误类型与建议操作。
+  Widget _resultRow(String label, ConnectivityResult r) {
+    final color = r.ok ? DreamColors.success : DreamColors.error;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: DreamColors.raised,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  r.ok ? Icons.check_circle_outline : Icons.error_outline,
+                  size: 16,
+                  color: color,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  '$label端点${r.ok ? '可用' : '不可用'}',
+                  style: DreamType.small.copyWith(color: color),
+                ),
+                const Spacer(),
+                Text('${r.elapsedMs} ms', style: DreamType.small),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text('端点：${r.endpoint}', style: DreamType.small),
+            Text('模型：${r.model}', style: DreamType.small),
+            if (!r.ok) ...[
+              Text('错误：${r.errorLabel}', style: DreamType.small),
+              Text('建议：${r.actionHint}', style: DreamType.small),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _consentSection() {
+    const scopes = [
+      ('asr', '音频转写', '整段录音会发送到服务做语音识别，音频可能包含说出口的姓名。'),
+      ('text', '文本处理', '校订后的梦文本会发送到服务做整理、观察与续写。'),
+      ('image', '配图生成', '可选增强；只发送通过复核的画面描述。'),
+      ('background', '自动续跑', '应用打开时自动重试，重新打开后恢复队列。'),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('分阶段授权', style: DreamType.label),
+        const SizedBox(height: 8),
+        DCard(
+          child: Column(
+            children: [
+              for (final (scope, title, desc) in scopes)
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: _consents[scope] ?? false,
+                  title: Text(title),
+                  subtitle: Text(desc, style: DreamType.small),
+                  onChanged: (v) => _toggleConsent(scope, v),
+                ),
+              const Divider(),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    '切换服务或修改服务地址后，所有授权会被撤销，需要重新确认。',
+                    style: DreamType.small,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _outboundSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('出站提示：每次只发送下列内容', style: DreamType.label),
+        const SizedBox(height: 8),
+        DCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: const [
+              KeyValueRow(label: '语音转写', value: '本次录音音频（需“音频转写”授权）'),
+              KeyValueRow(label: '结构化整理', value: '校对后的文本（需“文本处理”授权）'),
+              KeyValueRow(label: '个人观察', value: '编号后的证据片段（最多 5 条）'),
+              KeyValueRow(label: '内容分类', value: '最小必要片段（不使用分类时跳过）'),
+              KeyValueRow(label: '续写与卡片', value: '当前这场梦的原文'),
+              Divider(),
+              SizedBox(height: 8),
+              InlineHint(
+                '示例梦、未确认草稿、密钥、原始服务响应与日志原文都不会外发；'
+                '模型看不到你的其他梦。',
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _historySection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('授权记录', style: DreamType.label),
+        const SizedBox(height: 8),
+        DCard(
+          child: _history.isEmpty
+              ? const Text('还没有授权记录', style: DreamType.small)
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final h in _history.take(8))
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Text(_formatHistory(h), style: DreamType.small),
+                      ),
+                  ],
+                ),
+        ),
+      ],
+    );
+  }
+
+  Widget _callsSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('最近的调用（只记录技术元数据）', style: DreamType.label),
+        const SizedBox(height: 8),
+        DCard(
+          child: _calls.isEmpty
+              ? const Text('还没有调用记录', style: DreamType.small)
+              : Column(
+                  children: [
+                    for (final c in _calls)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: Row(
+                          children: [
+                            Icon(
+                              (c['status'] as String?) == 'ok'
+                                  ? Icons.check_circle_outline
+                                  : Icons.error_outline,
+                              size: 14,
+                              color: (c['status'] as String?) == 'ok'
+                                  ? DreamColors.success
+                                  : DreamColors.error,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                '${c['feature']} · ${c['model'] ?? '—'}',
+                                style: DreamType.small,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            Text(
+                              '${c['duration_ms'] ?? 0}ms'
+                              '${(c['error_code'] ?? '') == '' ? '' : ' · ${c['error_code']}'}',
+                              style: DreamType.small.copyWith(fontSize: 12),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+        ),
+      ],
+    );
+  }
+
+  static String _formatHistory(String raw) {
+    final parts = raw.split('|');
+    if (parts.length < 3) return raw;
+    final at = DateTime.tryParse(parts[0])?.toLocal();
+    final stamp = at == null
+        ? parts[0]
+        : '${at.month}月${at.day}日 ${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
+    final scope = switch (parts[1]) {
+      'asr' => '音频转写',
+      'text' => '文本处理',
+      'image' => '配图生成',
+      'background' => '自动续跑',
+      _ => parts[1],
+    };
+    final action = parts[2] == 'granted' ? '授权' : '撤销';
+    return '$stamp  $scope $action';
+  }
+}
