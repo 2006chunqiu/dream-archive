@@ -1,4 +1,7 @@
 import '../sculpture.dart';
+import '../../data/retrieval.dart';
+import 'knowledge_page.dart';
+import '../library/dream_detail.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -28,7 +31,24 @@ class _ReadWithKnowledgePageState extends State<ReadWithKnowledgePage> {
   List<KbCard> _cards = const [];
   List<PersonalEvidence> _personal = const [];
   final Set<int> _selectedPersonal = {};
+  bool _matched = false;
+  Map<int, int> _revisions = {};
   bool _loading = true;
+  Future<bool> _fresh(AppScope scope, List<PersonalEvidence> items) async {
+    final logs = await scope.misc.recentPreSleep(limit: 5);
+    for (final e in items) {
+      if (e.id.startsWith('dream_')) {
+        final id = int.parse(e.id.substring(6));
+        final d = await scope.dreams.byId(id);
+        if (d == null || d.isSample || d.revision != _revisions[id])
+          return false;
+      } else if (!logs.any((l) => l.highlight?.trim() == e.text)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   bool _running = false;
   String? _error;
   KnowledgeInterpretation? _result;
@@ -47,8 +67,15 @@ class _ReadWithKnowledgePageState extends State<ReadWithKnowledgePage> {
       final c = await kb.card(id);
       if (c != null) cards.add(c);
     }
-    // 个人记录：最近几场梦 + 最近的白天经历
-    final dreams = await archive.dreams.list(limit: 5, readyOnly: true);
+    final pool = await archive.dreams.list(limit: 1500, readyOnly: true);
+    final index = await Retrieval.load(kb);
+    final topics = cards.map((c) => c.conceptName ?? c.title).toSet();
+    final ranked = index.rank(topics.join(' '), pool);
+    final dreams = ranked.isEmpty
+        ? pool.take(5).toList()
+        : ranked.map((m) => m.dream).take(5).toList();
+    _matched = ranked.isNotEmpty;
+    _revisions = {for (final d in dreams) d.id: d.revision};
     final recent = await archive.misc.recentPreSleep(limit: 5);
     final highlights = recent
         .map((r) => r.highlight ?? '')
@@ -154,6 +181,8 @@ class _ReadWithKnowledgePageState extends State<ReadWithKnowledgePage> {
         personalIds: chosen.map((entry) => entry.id).toList(),
       );
       for (var attempt = 0; attempt < 2; attempt++) {
+        if (!mounted || !await _fresh(scope, chosen))
+          throw StateError('stale evidence');
         final raw = await scope.client.chat(
           cfg: cfg,
           apiKey: apiKey,
@@ -164,6 +193,7 @@ class _ReadWithKnowledgePageState extends State<ReadWithKnowledgePage> {
           maxTokens: 1400,
         );
         try {
+          if (!await _fresh(scope, chosen)) throw StateError('stale evidence');
           final result = await validator.validate(raw);
           if (mounted) {
             setState(() {
@@ -236,6 +266,12 @@ class _ReadWithKnowledgePageState extends State<ReadWithKnowledgePage> {
                 ],
                 const SizedBox(height: 12),
                 SectionTitle('选你的记录'),
+                Text(
+                  _matched
+                      ? '从你的梦中按意象和近义词检索，最多展示五场相关梦。'
+                      : '没有匹配的意象，以下是最近的梦，可自行选择。',
+                  style: DreamType.small,
+                ),
                 const InlineHint('只有你勾选的记录会发给你配置的模型服务；未勾选的内容不会离开本机。'),
                 if (_personal.isEmpty)
                   const Padding(
@@ -294,6 +330,27 @@ class _ReadWithKnowledgePageState extends State<ReadWithKnowledgePage> {
                 if (_result != null) ...[
                   const SizedBox(height: 20),
                   const SectionTitle('个人记录'),
+                  Wrap(
+                    children: [
+                      for (final p in _personal)
+                        if (p.id.startsWith('dream_') &&
+                            _result!.observations.any(
+                              (o) => o.personalRefs.contains(p.id),
+                            ))
+                          TextButton.icon(
+                            icon: const Icon(Icons.launch, size: 16),
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => DreamDetailPage(
+                                  dreamId: int.parse(p.id.substring(6)),
+                                ),
+                              ),
+                            ),
+                            label: Text(p.label),
+                          ),
+                    ],
+                  ),
                   for (final o in _result!.observations)
                     _Block(
                       text: o.text,
@@ -304,6 +361,27 @@ class _ReadWithKnowledgePageState extends State<ReadWithKnowledgePage> {
                     ),
                   const SizedBox(height: 16),
                   const SectionTitle('外部参考'),
+                  for (final c in _cards)
+                    if (_result!.knowledgeViews.any(
+                      (v) => v.cardRefs.contains(c.id),
+                    ))
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(c.title),
+                        subtitle: Text(
+                          '修订 ${c.revision} · ${c.evidences.where((e) => e.role == "support" && e.evidenceState == "verbatim").map((e) => [e.sourceTitle, e.locator].whereType<String>().join(" ")).join("、")}',
+                        ),
+                        trailing: const Icon(Icons.open_in_new),
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => KnowledgeCardPage(
+                              cardId: c.id,
+                              revision: c.revision,
+                            ),
+                          ),
+                        ),
+                      ),
                   for (final v in _result!.knowledgeViews)
                     _Block(
                       text: v.text,

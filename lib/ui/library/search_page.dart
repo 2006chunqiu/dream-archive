@@ -1,3 +1,7 @@
+import '../../data/retrieval.dart' as retrieval;
+import '../read/knowledge_page.dart';
+import '../read/concept_page.dart';
+import '../../ai/safety.dart';
 import '../sculpture.dart';
 
 import 'dart:async';
@@ -42,31 +46,143 @@ class _SearchPageState extends State<SearchPage> {
 
   void _onChanged(String _) {
     _debounce?.cancel();
+    _request++;
     _debounce = Timer(const Duration(milliseconds: 250), _run);
     setState(() {});
   }
 
+  int _request = 0;
+  List<retrieval.Match> _hits = [];
+  List<Dream> _pool = [];
+  String _message = '';
+  String? _concept;
+  String? _name;
+  String _last = '';
   Future<void> _run() async {
+    if (!mounted) return;
+    _debounce?.cancel();
+    final token = ++_request;
+    _message = '';
+    _concept = null;
+    _hits = [];
+    _pool = [];
+    _last = _ctrl.text.trim();
     final kw = _ctrl.text.trim();
     if (kw.isEmpty) {
       setState(() {
         _items = const [];
         _searched = false;
+        _loading = false;
       });
       return;
     }
     setState(() => _loading = true);
-    final result = await slf.dreams.search(
-      kw,
-      includeSample: slf.state.sampleMode,
-      mood: _mood?.code,
+    try {
+      final exact = await slf.dreams.search(
+        kw,
+        includeSample: slf.state.sampleMode,
+        mood: _mood?.code,
+      );
+      if (!mounted || token != _request) return;
+      _items = exact;
+      try {
+        await KnowledgeBootstrap.forScope(slf).ensureLoaded();
+        final index = await retrieval.Retrieval.load(slf.kb);
+        final pool = await slf.dreams.list(
+          readyOnly: true,
+          limit: 1500,
+          includeSample: slf.state.sampleMode,
+          mood: _mood?.code,
+        );
+        final hits = index.rank(
+          kw,
+          {
+            for (final d in [...exact, ...pool]) d.id: d,
+          }.values.toList(),
+          exact: exact.map((d) => d.id).toSet(),
+        );
+        final terms = index.terms(kw);
+        final cards = await slf.kb.search(terms.firstOrNull ?? kw, limit: 4);
+        if (!mounted || token != _request) return;
+        _pool = pool;
+        _hits = hits;
+        _items = hits.map((h) => h.dream).toList();
+        _concept = cards.firstOrNull?.card.conceptId;
+        _name = cards.firstOrNull?.card.conceptName;
+      } catch (_) {
+        if (token == _request) _message = '暂时无法关联意象，保留关键词匹配';
+      }
+    } catch (_) {
+      if (token == _request) {
+        _items = [];
+        _message = '检索未完成，重新输入可重试';
+      }
+    } finally {
+      if (mounted && token == _request)
+        setState(() {
+          _searched = true;
+          _loading = false;
+        });
+    }
+  }
+
+  Future<void> _refine() async {
+    final token = _request;
+    final kw = _last;
+    final (cfg, key) = await slf.configAndKey();
+    if (!mounted || token != _request) return;
+    if (!await slf.settings.allows('embedding', cfg) ||
+        cfg.embeddingModel.isEmpty) {
+      if (mounted) setState(() => _message = '请先在 AI 服务设置里填写向量模型，并开启文本与向量授权。');
+      return;
+    }
+    bool safe(Dream d) =>
+        !d.isSample &&
+        d.text.isNotEmpty &&
+        SafetyGateway.evaluateLocal(d.text).level.allowsGeneration;
+    final candidates = _hits.isEmpty
+        ? [
+            for (final d in _pool.where(safe).take(8))
+              (dream: d, score: 0.0, reason: '近期原梦'),
+          ]
+        : _hits.where((e) => safe(e.dream)).take(8).toList();
+    if (!mounted || token != _request) return;
+    if (candidates.isEmpty ||
+        !SafetyGateway.evaluateLocal(kw).level.allowsGeneration) {
+      setState(() => _message = '暂时没有适合云端处理的片段。');
+      return;
+    }
+    final ok = await confirmDialog(
+      context,
+      title: '本次云端精排',
+      body:
+          '向 ${Uri.parse(cfg.baseUrl).host} 发送搜索词和 ${candidates.length} 场已归档梦的开头（各最多 180 字）。已知姓名和联系方式会尽量替换，仍可能含隐私。共 ${candidates.length + 1} 次请求。',
+      confirmLabel: '确认精排',
     );
-    if (!mounted) return;
+    if (!mounted || token != _request || ok != true) return;
     setState(() {
-      _items = result;
-      _searched = true;
-      _loading = false;
+      _loading = true;
+      _message = '计算向量中…';
     });
+    try {
+      final ranked = await retrieval.Retrieval.rerank(kw, candidates, (
+        t,
+      ) async {
+        if (!mounted || token != _request) throw StateError('cancelled');
+        return slf.client.embed(cfg: cfg, apiKey: key, text: t);
+      });
+      if (!mounted || token != _request) return;
+      final keep = ranked
+          .where((h) => h.score > 0.12 || _hits.isNotEmpty)
+          .toList();
+      _hits = [...keep, ..._hits.where((h) => !candidates.contains(h))];
+      _items = _hits.map((h) => h.dream).toList();
+      _message = '按向量与本地匹配综合排序 · 仅本次有效';
+    } catch (_) {
+      if (token == _request) _message = '精排未完成，保留本地结果。可检查模型与额度后重试。';
+    } finally {
+      if (mounted && token == _request) setState(() => _loading = false);
+    }
   }
 
   Future<void> _open(Dream d) async {
@@ -126,7 +242,9 @@ class _SearchPageState extends State<SearchPage> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    kw.isEmpty ? '中文关键词直接检索原文、整理结果与人物' : '两字以内用包含匹配，三字及以上用索引',
+                    kw.isEmpty
+                        ? '输入原文或近义词，例如“火车”'
+                        : '关键词与本地意象关联 · 最近 1500 场参与扩展',
                     style: DreamType.small.copyWith(fontSize: 12),
                   ),
                 ),
@@ -154,14 +272,40 @@ class _SearchPageState extends State<SearchPage> {
             ),
           ),
           const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: InlineHint(
-              '语义检索（F2.3，R2）未在本版启用；关键词结果始终可用。',
-              icon: Icons.info_outline,
+          if (kw.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (_concept != null)
+                    TextButton.icon(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ConceptPage(
+                            conceptId: _concept!,
+                            conceptName: _name,
+                          ),
+                        ),
+                      ),
+                      icon: const Icon(Icons.hub_outlined),
+                      label: Text('资料 · ${_name ?? kw}'),
+                    ),
+                  if (!slf.isDemo &&
+                      !slf.state.sampleMode &&
+                      _pool.isNotEmpty &&
+                      kw == _last)
+                    TextButton.icon(
+                      onPressed: _loading ? null : _refine,
+                      icon: const Icon(Icons.auto_awesome_outlined),
+                      label: const Text('云端精排'),
+                    ),
+                  if (_message.isNotEmpty)
+                    Text(_message, style: DreamType.small),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
           const Divider(),
           Expanded(child: _results(kw)),
         ],
@@ -234,6 +378,11 @@ class _SearchPageState extends State<SearchPage> {
               ),
               const SizedBox(height: 6),
               _snippet(d, kw),
+              if (index < _hits.length)
+                Text(
+                  _hits[index].reason,
+                  style: DreamType.small.copyWith(color: DreamColors.moon),
+                ),
             ],
           ),
         );

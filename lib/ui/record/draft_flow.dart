@@ -1,4 +1,5 @@
 import '../sculpture.dart';
+import '../../data/motif_words.dart';
 
 import 'dart:async';
 
@@ -261,9 +262,26 @@ class _ReviewPageState extends State<ReviewPage> {
       return;
     }
     setState(() => _saving = true);
-    final symbols = _proposal.symbols
-        .map((s) => ProposedSymbol(name: s.name, kind: s.kind, quote: s.quote))
-        .toList();
+    final symbols =
+        (_symbols.isEmpty
+                ? _proposal.symbols
+                : _symbols.map(
+                    (s) => ProposedSymbol(
+                      name: s.name,
+                      kind: s.kind,
+                      quote: s.evidenceQuote,
+                    ),
+                  ))
+            .map(
+              (s) => ProposedSymbol(
+                name: s.name,
+                kind: s.kind,
+                quote: s.quote != null && text.contains(s.quote!)
+                    ? s.quote
+                    : null,
+              ),
+            )
+            .toList();
     final proposal = DreamProposal(
       title: _titleCtrl.text.trim().isEmpty ? null : _titleCtrl.text.trim(),
       summary: _summaryCtrl.text.trim().isEmpty
@@ -841,7 +859,29 @@ class _SymbolEditorState extends State<_SymbolEditor> {
           ],
         ),
         const SizedBox(height: 6),
-        for (final s in _items.where((s) => s.quote != null).take(3))
+        if (_items.length < 6 &&
+            MotifWords.tags(widget.text)
+                .any((s) => !_items.any((v) => v.name == s.name))) ...[
+          const Text('从原文补充 · 点按添加', style: DreamType.small),
+          Wrap(
+            spacing: 6,
+            children: [
+              for (final s in MotifWords.tags(widget.text))
+                if (!_items.any((v) => v.name == s.name))
+                  ActionChip(
+                    label: Text('+ ${s.name}'),
+                    onPressed: () {
+                      setState(() => _items.add(s));
+                      _notify();
+                    },
+                  ),
+            ],
+          ),
+        ],
+        for (final s
+            in _items
+                .where((s) => s.quote != null && widget.text.contains(s.quote!))
+                .take(3))
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(

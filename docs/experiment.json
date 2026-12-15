@@ -1,0 +1,141 @@
+[
+  {
+    "sample": 0,
+    "asrMs": 1552,
+    "aiMs": 3076,
+    "text": "小河和我把圖書館的窗推開窗外就是海一本書長開成藝搜船我們快畫到增塔的時候海面上想起翻夜的聲音",
+    "literal": [
+      "海",
+      "船",
+      "窗"
+    ],
+    "extraction": {
+      "title": "小河和我把圖書館的窗推開窗外就是",
+      "summary": "小河和我把圖書館的窗推開窗外就是海一本書長開成藝搜船我們快畫到增塔的時候海面上想起翻夜的聲音",
+      "mood": "longing",
+      "mood_intensity": 5,
+      "symbols": [
+        {
+          "name": "窗",
+          "kind": "place",
+          "quote": null
+        }
+      ],
+      "people": [
+        {
+          "alias": "小河",
+          "quote": "把圖書館的窗推開窗外就是海一本書"
+        }
+      ],
+      "is_interrupted": false,
+      "validated": true,
+      "warnings": [
+        "V-EXTRACT-2 标题过长，已截断"
+      ]
+    }
+  },
+  {
+    "sample": 1,
+    "asrMs": 1272,
+    "aiMs": 1493,
+    "text": "车站的中在道这走我和阿车挫着模型沿楼梯奔跑刚要上列车广播说直到的人要再等一年",
+    "literal": [
+      "车站",
+      "楼梯",
+      "列车",
+      "奔跑"
+    ],
+    "extraction": {
+      "title": "车站",
+      "summary": "我和阿车在奔跑，刚要上列车，广播说要再等一年。",
+      "mood": "longing",
+      "mood_intensity": 5,
+      "symbols": [
+        {
+          "name": "模型",
+          "kind": "place",
+          "quote": null
+        }
+      ],
+      "people": [
+        {
+          "alias": "我",
+          "quote": null
+        }
+      ],
+      "is_interrupted": false,
+      "validated": true,
+      "warnings": []
+    }
+  },
+  {
+    "sample": 2,
+    "asrMs": 1157,
+    "aiMs": 3693,
+    "text": "我坐在燈塔頂端外婆從海邊進來的性被一頭經與送上來他在半空翻了個身天九亮了",
+    "literal": [
+      "海"
+    ],
+    "extraction": {
+      "title": "我坐在燈塔頂端外婆從海邊進來的性",
+      "summary": "我坐在灯塔頂端外婆從海邊進來的性被一頭經與送上來他在半空翻了個身天九亮了",
+      "mood": "joy",
+      "mood_intensity": 5,
+      "symbols": [
+        {
+          "name": "灯塔",
+          "kind": "object",
+          "quote": null
+        },
+        {
+          "name": "外婆",
+          "kind": "person",
+          "quote": "外婆從海邊進來的性被"
+        },
+        {
+          "name": "性被",
+          "kind": "action",
+          "quote": "一頭經與送上來"
+        },
+        {
+          "name": "半空翻",
+          "kind": "action",
+          "quote": "他在半空翻了個身"
+        },
+        {
+          "name": "天九",
+          "kind": "other",
+          "quote": "天九亮了"
+        }
+      ],
+      "people": [
+        {
+          "alias": "我",
+          "quote": "我"
+        },
+        {
+          "alias": "外婆",
+          "quote": "外婆"
+        },
+        {
+          "alias": "性被",
+          "quote": "性被"
+        },
+        {
+          "alias": "半空翻",
+          "quote": "半空翻了個身"
+        },
+        {
+          "alias": "天九",
+          "quote": "天九"
+        }
+      ],
+      "is_interrupted": false,
+      "validated": true,
+      "warnings": [
+        "V-EXTRACT-2 标题过长，已截断",
+        "V-EXTRACT-6 意象“灯塔”的原话未在原文找到，已丢弃"
+      ]
+    }
+  }
+]

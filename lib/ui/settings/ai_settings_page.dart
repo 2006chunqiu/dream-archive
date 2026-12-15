@@ -461,8 +461,8 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
                 obscureText: true,
                 autocorrect: false,
                 enableSuggestions: false,
-                decoration: const InputDecoration(
-                  labelText: '文本服务密钥',
+                decoration: InputDecoration(
+                  labelText: _provider == 'trial' ? '短期体验码' : '文本服务密钥',
                   helperText: '更换服务站点时需要重新填写',
                 ),
               ),
