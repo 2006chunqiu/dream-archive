@@ -1,3 +1,4 @@
+import '../record/draft_flow.dart' show ensureConsent;
 import '../sculpture.dart';
 
 import 'package:flutter/material.dart';
@@ -68,6 +69,8 @@ class _MultiLensPageState extends State<MultiLensPage> {
   Future<void> _generate() async {
     final d = _dream;
     if (d == null) return;
+    if (!slf.isDemo && (!await ensureConsent(context, 'text') || !mounted))
+      return;
     setState(() {
       _generating = true;
       _error = null;

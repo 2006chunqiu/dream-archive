@@ -1,3 +1,4 @@
+import '../record/draft_flow.dart' show ensureConsent;
 import '../sculpture.dart';
 
 import 'package:flutter/material.dart';
@@ -78,6 +79,8 @@ class _ReflectionPageState extends State<ReflectionPage> {
   Future<void> _ask() async {
     final d = _dream;
     if (d == null) return;
+    if (!slf.isDemo && (!await ensureConsent(context, 'text') || !mounted))
+      return;
     setState(() {
       _asking = true;
       _error = null;

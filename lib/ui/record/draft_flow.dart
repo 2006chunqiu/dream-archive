@@ -45,10 +45,12 @@ Future<bool> ensureConsent(BuildContext context, String scope) async {
     return ok == true;
   }
   if (await slf.settings.consented(scope)) return true;
-  final (cfg, key) = await slf.configAndKey();
+  final (cfg, key) = scope == 'asr'
+      ? await slf.configAndAsrKey()
+      : await slf.configAndKey();
   final titles = {
     'asr': ('授权音频转写', '麦克风录下的整段音频会发送到 ${cfg.label} 做语音识别。'),
-    'text': ('授权文本处理', '校订后的梦文本会发送到 ${cfg.label} 做整理。'),
+    'text': ('授权文本处理', '你选择的文本会发给 ${cfg.label} 整理、分类或续写。首次整理可能含姓名和地点。'),
     'image': ('授权配图生成', '通过复核的画面描述会发送到服务生成配图。'),
     'background': ('允许自动续跑', '应用打开时自动重试，重新打开后恢复排队的任务。'),
   };
@@ -65,7 +67,7 @@ Future<bool> ensureConsent(BuildContext context, String scope) async {
           Text(t.$2),
           const SizedBox(height: 10),
           Text(
-            '服务：${cfg.label}  密钥：${key == null ? '未填写' : '已配置'}',
+            '服务：${cfg.label} · ${scope == 'asr' ? cfg.effectiveAsrBaseUrl : cfg.baseUrl}  密钥：${key == null ? '未填写' : '已配置'}',
             style: DreamType.small,
           ),
           const SizedBox(height: 6),
@@ -92,6 +94,11 @@ Future<bool> ensureConsent(BuildContext context, String scope) async {
     ),
   );
   if (ok != true) return false;
+  final fresh = await slf.jobs.config();
+  if (fresh.provider != cfg.provider ||
+      fresh.baseUrl != cfg.baseUrl ||
+      fresh.effectiveAsrBaseUrl != cfg.effectiveAsrBaseUrl)
+    return false;
   await slf.settings.grant(scope);
   return true;
 }

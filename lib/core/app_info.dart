@@ -3,15 +3,15 @@ class AppInfo {
   AppInfo._();
 
   static const String name = '梦境档案员';
-  static const String version = '0.4.2';
-  static const int buildNumber = 16;
+  static const String version = '0.5.0';
+  static const int buildNumber = 17;
   static const int schemaVersion = 3;
 
   /// Public knowledge snapshot endpoint, configured independently of APK updates.
   static const kbManifestUrl = String.fromEnvironment('KB_MANIFEST_URL');
 
   /// 本轮迭代标签（§九 四轮迭代）
-  static const String round = 'R4 / v0.4.2';
+  static const String round = '专业版 / v0.5.0';
 
   /// 更新检查地址。为空字符串表示关闭检查。
   ///
@@ -23,7 +23,7 @@ class AppInfo {
   /// 可在构建时用 `--dart-define=UPDATE_URL=...` 覆盖。
   static const String updateUrl = String.fromEnvironment(
     'UPDATE_URL',
-    defaultValue: 'http://218.197.118.44:8290/dream-archive/latest.json',
+    defaultValue: '',
   );
 }
 

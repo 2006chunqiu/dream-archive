@@ -112,6 +112,11 @@ class _ReadWithKnowledgePageState extends State<ReadWithKnowledgePage> {
         setState(() => _error = '请先配置可用的文本模型服务。');
         return;
       }
+      if (!scope.isDemo && !await scope.settings.consented('text')) {
+        if (mounted) setState(() => _error = '请先在「我的 → AI 设置」开启文本处理授权。');
+        return;
+      }
+      if (!mounted) return;
       final host = Uri.tryParse(cfg.baseUrl)?.host ?? '';
       final allowed =
           scope.isDemo ||

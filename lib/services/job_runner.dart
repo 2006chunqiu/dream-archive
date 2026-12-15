@@ -74,12 +74,18 @@ class JobRunner {
     );
   }
 
-  Future<String?> apiKey() => credentials.read(CredentialStore.apiKeyKey);
+  Future<String?> apiKey() async => credentials.read(
+    await settings.get('service_provider') == 'trial'
+        ? 'trial_token'
+        : CredentialStore.apiKeyKey,
+  );
 
   Future<(ServiceConfig, String?)> asrConfigAndKey() =>
       settings.db.transaction(() async {
         final cfg = await config();
-        final own = await credentials.read(CredentialStore.asrKeyKey);
+        final own = cfg.provider == 'trial'
+            ? null
+            : await credentials.read(CredentialStore.asrKeyKey);
         return (cfg, cfg.resolveAsrKey(own, await apiKey()));
       });
 

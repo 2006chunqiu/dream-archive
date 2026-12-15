@@ -75,6 +75,7 @@ class ServiceConfig {
   }
 
   String get label => switch (provider) {
+    'trial' => '开发者体验网关',
     'mock' => '离线模拟服务（本机）',
     'deepseek' => 'DeepSeek',
     'openai-compatible' => 'OpenAI 兼容服务',
@@ -158,10 +159,17 @@ class AsrResult {
 /// 默认对接 OpenAI 兼容的 /chat/completions 与 /audio/transcriptions，
 /// 因此可与 DeepSeek、自建网关或本仓库附带的离线模拟服务配合使用。
 class AiClient {
-  AiClient({http.Client? client, this.onCall})
+  AiClient({http.Client? client, this.onCall, this.authorize, this.protect})
     : _client = client ?? http.Client();
 
   final http.Client _client;
+  final Future<bool> Function(String scope, ServiceConfig cfg)? authorize;
+  final Future<String> Function(String text)? protect;
+  Future<void> _check(String scope, ServiceConfig cfg) async {
+    if (authorize != null && !await authorize!(scope, cfg)) {
+      throw AiException(AiErrorCode.revoked);
+    }
+  }
 
   /// 每次调用的技术元数据回调（写入 ai_call_logs，不含原文）。
   final void Function({
@@ -222,13 +230,20 @@ class AiClient {
   Future<http.Response> _send(
     http.BaseRequest request,
     Duration timeout,
-  ) async {
+    ServiceConfig cfg, {
+    String scope = 'text',
+  }) async {
+    await _check(scope, cfg);
     try {
       request.followRedirects = false;
-      return await _client
+      final response = await _client
           .send(request)
           .then(http.Response.fromStream)
           .timeout(timeout);
+      await _check(scope, cfg);
+      return response;
+    } on AiException {
+      rethrow;
     } on TimeoutException {
       throw AiException(AiErrorCode.timeout);
     } catch (e) {
@@ -260,13 +275,22 @@ class AiClient {
         'max_tokens': maxTokens,
         'messages': [
           {'role': 'system', 'content': system},
-          {'role': 'user', 'content': user},
+          {
+            'role': 'user',
+            'content':
+                protect != null &&
+                    feature != 'extract' &&
+                    feature != 'verify' &&
+                    feature != 'knowledge_interpretation'
+                ? await protect!(user)
+                : user,
+          },
         ],
       });
       final req = http.Request('POST', _endpoint(cfg, '/chat/completions'))
         ..headers.addAll(_headers(apiKey))
         ..body = body;
-      final resp = await _send(req, const Duration(seconds: 60));
+      final resp = await _send(req, const Duration(seconds: 60), cfg);
       _ensureOk(resp);
       try {
         final j =
@@ -312,7 +336,12 @@ class AiClient {
       req.files.add(
         http.MultipartFile.fromBytes('file', audio, filename: filename),
       );
-      final resp = await _send(req, const Duration(seconds: 120));
+      final resp = await _send(
+        req,
+        const Duration(seconds: 120),
+        cfg,
+        scope: 'asr',
+      );
       _ensureOk(resp);
       try {
         final j = jsonDecode(utf8.decode(resp.bodyBytes));
@@ -378,8 +407,16 @@ class AiClient {
     return _track('embed', cfg.embeddingModel, () async {
       final request = http.Request('POST', _endpoint(cfg, '/embeddings'))
         ..headers.addAll(_headers(apiKey))
-        ..body = jsonEncode({'model': cfg.embeddingModel, 'input': text});
-      final resp = await _send(request, const Duration(seconds: 30));
+        ..body = jsonEncode({
+          'model': cfg.embeddingModel,
+          'input': protect == null ? text : await protect!(text),
+        });
+      final resp = await _send(
+        request,
+        const Duration(seconds: 30),
+        cfg,
+        scope: 'embedding',
+      );
       _ensureOk(resp);
       try {
         final j =

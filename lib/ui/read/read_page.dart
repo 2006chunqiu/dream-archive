@@ -1,3 +1,4 @@
+import '../record/draft_flow.dart' show ensureConsent;
 import '../demo_tour.dart';
 import 'profile_page.dart';
 import '../sculpture.dart';
@@ -309,9 +310,14 @@ class _SymbolEntryPageState extends State<SymbolEntryPage> {
   Future<bool> _preCheckSafety(List<EvidenceSpan> spans) async {
     final text = spans.map((s) => s.text).join('\n');
     final local = SafetyGateway.evaluateLocal(text);
+    if (!local.level.allowsGeneration) {
+      if (mounted) setState(() => _safety = local);
+      return false;
+    }
+    final (current, key) = await slf.configAndKey();
     final remote = await slf.observations.classify(
-      cfg: (await slf.configAndKey()).$1,
-      apiKey: (await slf.configAndKey()).$2,
+      cfg: current,
+      apiKey: key,
       text: text,
     );
     final verdict = SafetyGateway.merge(local, remote);
@@ -323,6 +329,8 @@ class _SymbolEntryPageState extends State<SymbolEntryPage> {
   Future<void> _generate() async {
     final stat = _stat;
     if (stat == null) return;
+    if (!slf.isDemo && (!await ensureConsent(context, 'text') || !mounted))
+      return;
     setState(() {
       _generating = true;
       _outcome = null;

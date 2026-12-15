@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../ai/demo_client.dart';
+import '../ai/redaction.dart';
 
 import '../ai/client.dart';
 import '../ai/evidence.dart';
@@ -110,6 +111,14 @@ class AppScope {
     final client = demo
         ? DemoClient()
         : AiClient(
+            authorize: settings.allows,
+            protect: (text) async => Redactor.apply(
+              text,
+              knownPeople: [
+                for (final p in await symbols.people())
+                  if (p.displayName case final String name) name,
+              ],
+            ).text,
             onCall:
                 ({
                   required String feature,
@@ -216,7 +225,9 @@ class AppScope {
 
   /// 当前配置与密钥
   Future<(ServiceConfig, String?)> configAndKey() async {
-    return (await jobs.config(), await jobs.apiKey());
+    return db.transaction(
+      () async => (await jobs.config(), await jobs.apiKey()),
+    );
   }
 
   /// 转写用的配置与 Key（语音可能与文本是不同的服务商）。

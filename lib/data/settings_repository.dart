@@ -1,3 +1,4 @@
+import '../ai/client.dart';
 import '../core/time.dart';
 import 'db.dart';
 
@@ -5,6 +6,22 @@ import 'db.dart';
 ///
 /// 凭据不写入数据库：只经安全存储适配层读取（见 [CredentialStore]）。
 class SettingsRepository {
+  // A grant belongs to the saved route. Reject stale clients even after
+  // permission is re-enabled for another host.
+  Future<bool> allows(String scope, ServiceConfig cfg) async {
+    final all = await allSettings();
+    bool yes(String key) => const {'true', '1'}.contains(all['consent_$key']);
+    return yes(scope) &&
+        (scope != 'embedding' || yes('text')) &&
+        cfg.provider != 'none' &&
+        cfg.provider == all['service_provider'] &&
+        cfg.baseUrl == (all['service_base_url'] ?? '') &&
+        cfg.effectiveAsrBaseUrl ==
+            ((all['service_asr_base_url'] ?? '').trim().isEmpty
+                ? cfg.baseUrl
+                : all['service_asr_base_url']!.trim());
+  }
+
   SettingsRepository(this.db);
   final DreamDb db;
 
@@ -54,6 +71,7 @@ class SettingsRepository {
   Future<Map<String, bool>> consents() async => {
     'asr': await getBool('consent_asr'),
     'text': await getBool('consent_text'),
+    'embedding': await getBool('consent_embedding'),
     'image': await getBool('consent_image'),
     'background': await getBool('consent_background'),
   };
@@ -68,6 +86,7 @@ class SettingsRepository {
 
   Future<void> revoke(String scope) async {
     await setBool('consent_$scope', false);
+    if (scope == 'text') await setBool('consent_embedding', false);
     await _logConsent(scope, 'revoked');
   }
 

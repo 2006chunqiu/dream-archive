@@ -1,3 +1,4 @@
+import '../record/draft_flow.dart' show ensureConsent;
 import '../sculpture.dart';
 
 import 'dart:convert';
@@ -167,6 +168,8 @@ class _ContinuationStartPageState extends State<ContinuationStartPage> {
   Future<void> _generate() async {
     final d = _dream;
     if (d == null) return;
+    if (!slf.isDemo && (!await ensureConsent(context, 'text') || !mounted))
+      return;
     setState(() {
       _generating = true;
       _error = null;
