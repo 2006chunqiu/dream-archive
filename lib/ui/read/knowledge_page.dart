@@ -55,8 +55,8 @@ class KnowledgeBootstrap {
         );
         _version = rows.isEmpty ? null : rows.first['value'] as String?;
         kb.releaseVersion = _version;
-        // 更新旧内置包里的论文摘要展示权限。线上版本仍按发布编号管理。
-        if ((_version == null || _version!.compareTo('2026.12.14-a') < 0) &&
+        // 内置图谱升级，同时保留原有卡片编号和个人收藏。线上版本仍按发布编号管理。
+        if ((_version == null || _version!.compareTo('2026.12.16-a') < 0) &&
             await kb.installedReleaseNumber() == 0) {
           final upgraded = await reloadFromAsset();
           if (!upgraded.ok) _error = upgraded.error;
@@ -113,7 +113,17 @@ class _KnowledgePageState extends State<KnowledgePage> {
   String? _error;
   List<KbSearchHit> _hits = const [];
   Map<String, List<String>> _facets = const {};
-  String? _kindFilter;
+  String? _kindFilter, _topic;
+  Map<String, int> _counts = {};
+  static const _topics = {
+    'image': '意象',
+    'plot': '情节',
+    'role': '人物角色',
+    'place': '地点',
+    'action': '动作',
+    'sensation': '身体感受',
+    'emotion': '情绪',
+  };
   int _conceptCount = 0;
   int _cardCount = 0;
   int _sequence = 0, _visible = 12;
@@ -143,9 +153,13 @@ class _KnowledgePageState extends State<KnowledgePage> {
     final kb = slf.kb;
     final facets = await kb.facets();
     final stats = await kb.stats();
+    final topics = await kb.query(
+      'SELECT kind,COUNT(*) AS n FROM kb_concepts GROUP BY kind',
+    );
     if (!mounted) return;
     setState(() {
       _facets = facets;
+      _counts = {for (final x in topics) x['kind'] as String: x['n'] as int};
       _conceptCount = stats['concepts'] ?? 0;
       _cardCount = stats['cards'] ?? 0;
       _loading = false;
@@ -161,6 +175,7 @@ class _KnowledgePageState extends State<KnowledgePage> {
     final hits = await kb.search(
       q.trim(),
       kind: _kindFilter,
+      topic: _topic,
       limit: _cardCount > 0 ? _cardCount : 500,
     );
     if (!mounted || id != _sequence) return;
@@ -185,26 +200,28 @@ class _KnowledgePageState extends State<KnowledgePage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
         children: [
-          Text(
-            '$_conceptCount 个概念  ·  $_cardCount 张卡片  ·  离线可读',
-            style: DreamType.small,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '$_conceptCount 个词条 · $_cardCount 张卡',
+                  style: DreamType.small,
+                ),
+              ),
+              TextButton.icon(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const Atlas()),
+                ),
+                icon: const Icon(Icons.hub_outlined, size: 17),
+                label: const Text('意象关系图'),
+              ),
+            ],
           ),
-          const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: () =>
-                Navigator.of(context)
-                    .push(MaterialPageRoute(builder: (_) => const Atlas())),
-            icon: const Icon(Icons.hub_outlined),
-            label: const Text('探索意象关系图'),
-          ),
-          const SizedBox(height: 12),
           TextField(
             controller: _query,
             onSubmitted: (v) => _search(v),
-            onChanged: (v) {
-              // 输入即搜（短词靠别名索引，能命中「水」「蛇」这类单字）
-              if (v.trim().isEmpty || v.trim().isNotEmpty) _search(v);
-            },
+            onChanged: _search,
             decoration: InputDecoration(
               hintText: '搜索意象、情节或书名',
               prefixIcon: const Icon(Icons.search),
@@ -220,25 +237,112 @@ class _KnowledgePageState extends State<KnowledgePage> {
             ),
           ),
           const SizedBox(height: 10),
-          if (_facets['kind'] != null && _facets['kind']!.isNotEmpty)
+          if (_counts.isNotEmpty) ...[
             Wrap(
-              spacing: 8,
-              runSpacing: 8,
+              spacing: 5,
+              runSpacing: 2,
               children: [
+                for (final k in <String?>[null, ..._topics.keys])
+                  if (k == null || _counts.containsKey(k))
+                    ChoiceChip(
+                      label: Text(
+                        k == null ? '全部' : '${_topics[k]} ${_counts[k]}',
+                      ),
+                      showCheckmark: false,
+                      labelStyle: const TextStyle(fontSize: 13),
+                      labelPadding: const EdgeInsets.symmetric(horizontal: 1),
+                      selected: _topic == k,
+                      onSelected: (v) {
+                        setState(() => _topic = v ? k : null);
+                        _search(_query.text);
+                      },
+                    ),
+              ],
+            ),
+            const Divider(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: PopupMenuButton<String>(
+                    tooltip: '按资料类型浏览',
+                    initialValue: _kindFilter ?? 'all',
+                    onSelected: (value) {
+                      setState(
+                        () => _kindFilter = value == 'all' ? null : value,
+                      );
+                      _search(_query.text);
+                    },
+                    itemBuilder: (_) => [
+                      for (final key in [
+                        'all',
+                        if ((_facets['kind'] ?? []).contains('reflection')) ...[
+                          'guide',
+                          'practice',
+                        ],
+                        ...?_facets['kind']?.where((k) => k != 'reflection'),
+                      ])
+                        PopupMenuItem(value: key, child: Text(_kindLabel(key))),
+                    ],
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: DreamColors.raised,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.tune_rounded,
+                            size: 17,
+                            color: DreamColors.moon,
+                          ),
+                          const SizedBox(width: 7),
+                          Expanded(
+                            child: Text(
+                              _kindLabel(_kindFilter ?? 'all'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontSize: 14),
+                            ),
+                          ),
+                          const Icon(Icons.expand_more, size: 18),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
                 FilterChip(
                   label: Text('收藏 ${_marks.length}'),
-                  avatar: const Icon(Icons.bookmark_outline, size: 17),
+                  avatar: const Icon(Icons.bookmark_outline, size: 16),
+                  showCheckmark: false,
                   selected: _saved,
                   onSelected: (v) {
                     setState(() => _saved = v);
                     _search(_query.text);
                   },
                 ),
-                _kindChip(null, '全部类型'),
-                for (final k in _facets['kind']!) _kindChip(k, _kindLabel(k)),
               ],
             ),
-          const SizedBox(height: 14),
+            if (_kindFilter != null || _topic != null || _saved)
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    setState(() {
+                      _kindFilter = null;
+                      _topic = null;
+                      _saved = false;
+                    });
+                    _search(_query.text);
+                  },
+                  child: const Text('清除筛选'),
+                ),
+              ),
+          ],
           if (_error != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -260,7 +364,7 @@ class _KnowledgePageState extends State<KnowledgePage> {
                     MaterialPageRoute(builder: (_) => const ConceptListPage()),
                   ),
                   icon: const Icon(Icons.hub_outlined, size: 16),
-                  label: const Text('按概念浏览'),
+                  label: const Text('全部词条'),
                 ),
               ],
             ),
@@ -287,7 +391,7 @@ class _KnowledgePageState extends State<KnowledgePage> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                '已收录 $_conceptCount 个概念 · $_cardCount 张资料卡',
+                '离线可读 · $_conceptCount 个词条 · $_cardCount 张资料卡',
                 style: DreamType.small.copyWith(fontSize: 11),
               ),
             ),
@@ -296,25 +400,15 @@ class _KnowledgePageState extends State<KnowledgePage> {
     );
   }
 
-  Widget _kindChip(String? kind, String label) {
-    final selected = _kindFilter == kind;
-    return ChoiceChip(
-      label: Text(label),
-      selected: selected,
-      onSelected: (_) {
-        setState(() => _kindFilter = kind);
-        _search(_query.text);
-      },
-    );
-  }
-
   static String _kindLabel(String kind) => switch (kind) {
     'science' => '睡眠研究',
     'psych_history' => '心理学',
     'dream_book' => '古籍梦书',
-    'religion_lit' => '古典文学',
+    'religion_lit' => '宗教、文学与民族志',
     'astrology' => '星座文化',
-    'reflection' => '自我提问',
+    'all' => '全部资料类型',
+    'guide' => '情境解读',
+    'practice' => '自我提问',
     'personal' => '个人记录',
     _ => kind,
   };
@@ -340,7 +434,7 @@ class _KnowledgePageState extends State<KnowledgePage> {
         title: '没有匹配的资料',
         body:
             '「${_query.text.trim()}」暂时没有收录。'
-            '可以换个说法，或在下方按类型浏览。',
+            '可以尝试更短的词，或清除筛选。',
         icon: Icons.search_off,
       );
     }
@@ -408,14 +502,7 @@ class KbCardTile extends StatelessWidget {
     final c = hit.card;
     return DCard(
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => c.conceptId == null
-              ? KnowledgeCardPage(cardId: c.id)
-              : ConceptPage(
-                  conceptId: c.conceptId!,
-                  conceptName: c.conceptName,
-                ),
-        ),
+        MaterialPageRoute(builder: (_) => KnowledgeCardPage(cardId: c.id)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -562,8 +649,31 @@ class _KnowledgeCardPageState extends State<KnowledgeCardPage> {
                   ],
                 ),
                 const SizedBox(height: 14),
-                DCard(child: Text(c.statement, style: DreamType.body)),
-                if ((c.applies ?? '').isNotEmpty) ...[
+                DCard(
+                  child: Text(
+                    c.isGuide
+                        ? c.statement.replaceFirst('。', '。\n\n')
+                        : c.statement,
+                    style: DreamType.body,
+                  ),
+                ),
+                if (c.conceptId != null) ...[
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => ConceptPage(
+                          conceptId: c.conceptId!,
+                          conceptName: c.conceptName,
+                        ),
+                      ),
+                    ),
+                    icon: const Icon(Icons.auto_stories_outlined, size: 18),
+                    label: Text('查看「${c.conceptName}」的全部视角与关联'),
+                  ),
+                ],
+                if (!c.isGuide && (c.applies ?? '').isNotEmpty) ...[
                   const SizedBox(height: 14),
                   const SectionTitle('什么时候可以看这条'),
                   Text(c.applies!, style: DreamType.small),
@@ -820,7 +930,7 @@ class _ConceptListPageState extends State<ConceptListPage> {
     return Scaffold(
       appBar: StudioBar(
         Relic.orbit,
-        title: const Text('全部概念', style: DreamType.pageTitle),
+        title: const Text('全部词条', style: DreamType.pageTitle),
         backgroundColor: DreamColors.night,
       ),
       body: _loading

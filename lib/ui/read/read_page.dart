@@ -14,6 +14,7 @@ import '../../core/notices.dart';
 import '../../core/theme.dart';
 import '../../core/time.dart';
 import '../../services/app_scope.dart';
+import '../../data/kb_database.dart';
 import '../common.dart';
 import '../library/dream_detail.dart';
 import '../library/stats_page.dart';
@@ -883,8 +884,10 @@ class _KnowledgeEntryState extends State<_KnowledgeEntry> {
     try {
       await KnowledgeBootstrap.forScope(slf).ensureLoaded();
       final kb = slf.kb;
-      final hits = await kb.search(widget.name, limit: 20);
-      final cards = hits.map((h) => h.card).toList();
+      // 入口显示目标词条自身的资料数，排除正文中偶然出现该词的卡片。
+      final hits = await kb.search(widget.name, limit: 1);
+      final id = hits.firstOrNull?.card.conceptId;
+      final cards = id == null ? <KbCard>[] : await kb.cardsOfConcept(id);
       if (!mounted) return;
       setState(() {
         _cardCount = cards.length;

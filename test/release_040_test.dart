@@ -29,9 +29,9 @@ void main() {
       await kb.close();
     });
     test('每个概念都有发布内容，每张卡都有出处', () async {
-      expect((await kb.stats())['cards'], 100);
-      final cards = await kb.search('', limit: 200);
-      expect(cards.map((v) => v.card.conceptId).toSet().length, 67);
+      expect((await kb.stats())['cards'], 332);
+      final cards = await kb.search('', limit: 400);
+      expect(cards.map((v) => v.card.conceptId).toSet().length, 160);
       for (final h in cards) {
         expect(h.card.evidences, isNotEmpty, reason: h.card.id);
       }
@@ -50,8 +50,11 @@ void main() {
       expect((await kb.search('黄粱一梦')).first.card.conceptId, 'pillow');
     });
     test('原创题、星座、目录和摘要导读不能当作已核实的 AI 证据', () async {
-      final cards = (await kb.search('', limit: 200)).map((h) => h.card);
-      final practices = cards.where((c) => c.kind == 'reflection');
+      final cards = (await kb.search('', limit: 400)).map((h) => h.card);
+      expect(cards.where((c) => c.isGuide), hasLength(160));
+      final practices = cards.where(
+        (c) => c.kind == 'reflection' && !c.isGuide,
+      );
       expect(practices.length, 51);
       expect(
         cards

@@ -45,6 +45,8 @@ class KbCard {
   final String? conceptName;
   final List<KbEvidence> evidences;
 
+  bool get isGuide => kind == 'reflection' && id.startsWith('guide_');
+
   /// 资料类型的展示名（§五 关系与卡片的版本一起发布）。
   String get kindLabel => switch (kind) {
     'science' => '睡眠与梦境科学',
@@ -52,7 +54,7 @@ class KbCard {
     'dream_book' => '民俗与历史梦书',
     'religion_lit' => '宗教、文学与民族志',
     'astrology' => '星座与象征传统',
-    'reflection' => '自我提问',
+    'reflection' => isGuide ? '情境解读' : '自我提问',
     'personal' => '个人记录',
     _ => kind,
   };
@@ -79,7 +81,9 @@ class KbCard {
     return 'category';
   }
 
-  String get evidenceLabel => kind == 'reflection'
+  String get evidenceLabel => isGuide
+      ? '个人联想'
+      : kind == 'reflection'
       ? '原创练习'
       : kind == 'science' && evidenceState == 'description'
       ? '摘要导读'
@@ -90,7 +94,9 @@ class KbCard {
         };
 
   /// 视角类型（回答时用于分组：科学背景 / 历史理论 / 文化观点）。
-  String get viewLabel => kind == 'reflection'
+  String get viewLabel => isGuide
+      ? 'AI 辅助编写'
+      : kind == 'reflection'
       ? '自我观察'
       : switch (viewType) {
           'background' => '研究背景',
@@ -158,7 +164,9 @@ class KbEvidence {
   /// 取证状态（补订版附录）：category 目录已核 / description 官方说明已核 / verbatim 原文已核。
   final String evidenceState;
 
-  String get evidenceLabel => sourceKind == 'reflection'
+  String get evidenceLabel => passageId.startsWith('pas_guide_')
+      ? '个人联想'
+      : sourceKind == 'reflection'
       ? '原创练习'
       : sourceKind == 'science' && evidenceState == 'description'
       ? '摘要导读'
@@ -208,6 +216,7 @@ class KbSearchHit {
     'alias' => '别名「${matchedAlias ?? ''}」',
     'concept' => '概念「${matchedAlias ?? ''}」',
     'fulltext' => '正文匹配',
+    'source' => '出处',
     _ => '主题',
   };
 }
@@ -305,163 +314,199 @@ class KbDatabase {
   static String normalize(String s) =>
       s.trim().toLowerCase().replaceAll(RegExp(r'\s+'), '');
 
-  /// 主检索入口。
-  ///
-  /// 处理顺序（方案 §九 检索步骤）：
-  /// 1. 精确命中别名（覆盖 1–2 字短词，绕过 FTS5 trigram 的限制）
-  /// 2. 命中概念名
-  /// 3. 长描述走全文匹配（标题/陈述/适用情节）
-  /// 4. 按 conceptId / 类型 / 地区 / 时代过滤后重排
+  /// 同时按情节、资料来源和卡片正文查找，先筛选再取前 N 项。
   Future<List<KbSearchHit>> search(
     String rawQuery, {
     String? kind,
     String? region,
     String? era,
+    String? topic,
     int limit = 40,
   }) async {
-    if (kind == '') kind = null;
-    if (region == '') region = null;
-    if (era == '') era = null;
-    final q = normalize(rawQuery);
-    final hits = <String, KbSearchHit>{};
-
-    if (q.isNotEmpty) {
-      // 1) 别名精确命中（简繁/异体/短词）
-      final aliasRows = await query(
-        'SELECT concept_id, alias FROM kb_aliases WHERE alias_norm = ? OR (length(alias_norm)>=2 AND instr(?,alias_norm)>0) ORDER BY (alias_norm=?) DESC,length(alias_norm) DESC',
-        [q, q, q],
-      );
-      for (final r in aliasRows) {
-        final cid = r['concept_id'] as String;
-        final alias = r['alias'] as String;
-        for (final card in await cardsOfConcept(cid)) {
-          hits.putIfAbsent(
-            card.id,
-            () => KbSearchHit(
-              card: card,
-              matchedBy: 'alias',
-              matchedAlias: alias,
-              score: normalize(alias) == q ? 100 : 85,
-            ),
-          );
-        }
-      }
-
-      // 2) 概念名包含匹配（「楼梯间」→「楼梯」）
-      final conceptRows = await query(
-        "SELECT id, name FROM kb_concepts WHERE name LIKE ? OR COALESCE(name_trad,'') LIKE ?",
-        ['%$rawQuery%', '%$rawQuery%'],
-      );
-      for (final r in conceptRows) {
-        final cid = r['id'] as String;
-        final name = r['name'] as String;
-        for (final card in await cardsOfConcept(cid)) {
-          final prev = hits[card.id];
-          if (prev == null || prev.score < 90) {
-            hits[card.id] = KbSearchHit(
-              card: card,
-              matchedBy: 'concept',
-              matchedAlias: name,
-              score: 90,
-            );
-          }
-        }
-      }
-
-      // 3) 正文匹配（标题 / 陈述 / 适用情节）
-      if (rawQuery.trim().isNotEmpty) {
-        final like = '%${rawQuery.trim()}%';
-        final textRows = await query(
-          '''
-SELECT c.id FROM kb_cards c
-JOIN kb_card_revisions r ON r.card_id = c.id AND r.revision = c.current_revision
-WHERE c.status = 'published'
-  AND (r.title LIKE ? OR r.statement LIKE ? OR COALESCE(r.applies,'') LIKE ? OR EXISTS (
-  SELECT 1 FROM kb_card_evidence ce JOIN kb_passages p ON p.id=ce.passage_id
-  JOIN kb_source_versions sv ON sv.id=p.source_version_id JOIN kb_sources src ON src.id=sv.source_id
-  WHERE ce.card_id=c.id AND ce.revision=c.current_revision AND (src.title LIKE ? OR sv.authors LIKE ? OR sv.identifier LIKE ?)
-))
-  AND (? IS NULL OR c.kind=?) AND (? IS NULL OR r.region=?) AND (? IS NULL OR r.era=?)
-LIMIT ?''',
-          [
-            like,
-            like,
-            like,
-            like,
-            like,
-            like,
-            kind,
-            kind,
-            region,
-            region,
-            era,
-            era,
-            limit,
-          ],
-        );
-        for (final r in textRows) {
-          final loaded = await card(r['id'] as String);
-          if (loaded == null) continue;
-          final prev = hits[loaded.id];
-          if (prev == null || prev.score < 50) {
-            hits[loaded.id] = KbSearchHit(
-              card: loaded,
-              matchedBy: 'fulltext',
-              score: 50,
-            );
-          }
-        }
-      }
+    if (limit <= 0) return [];
+    final q = normalize(rawQuery).replaceAll(RegExp(r'[，。！？、,.!?「」“”]'), '');
+    if (q.isEmpty && rawQuery.trim().isNotEmpty) return [];
+    final filter = <String>["c.status='published'"];
+    final args = <Object?>[];
+    void eq(String column, String? value) {
+      if (value == null || value.isEmpty) return;
+      filter.add('$column=?');
+      args.add(value);
     }
 
-    // 4) 过滤 + 重排
-    var list = hits.values.where((h) {
-      final c = h.card;
-      if (kind != null && kind.isNotEmpty && c.kind != kind) return false;
-      if (region != null && region.isNotEmpty && (c.region ?? '') != region) {
-        return false;
-      }
-      if (era != null && era.isNotEmpty && (c.era ?? '') != era) return false;
-      return true;
-    }).toList();
-
-    if (list.isEmpty && q.isEmpty) {
-      // 无查询词时返回全部已发布卡片（浏览模式）
+    eq('k.kind', topic);
+    eq('r.era', era);
+    eq('r.region', region);
+    if (kind == 'guide' || kind == 'practice') {
+      eq('c.kind', 'reflection');
+      filter.add("substr(c.id,1,6) ${kind == 'guide' ? '=' : '<>'} 'guide_'");
+    } else {
+      eq('c.kind', kind);
+    }
+    final aliases = <String, ({String text, int score})>{};
+    final textIds = <String>{};
+    if (q.isNotEmpty) {
+      // 比较完整别名的长度，避免“被追”挤掉“被追却不害怕”。
       final rows = await query(
         '''
-SELECT c.id FROM kb_cards c JOIN kb_card_revisions r ON r.card_id=c.id AND r.revision=c.current_revision
-WHERE c.status = 'published' AND (? IS NULL OR c.kind=?) AND (? IS NULL OR r.region=?) AND (? IS NULL OR r.era=?) ORDER BY c.kind, c.id LIMIT ?''',
-        [kind, kind, region, region, era, era, limit],
+SELECT a.concept_id,a.alias,a.alias_norm,k.name,k.name_trad
+FROM kb_aliases a JOIN kb_concepts k ON k.id=a.concept_id
+WHERE instr(?,a.alias_norm)>0 AND a.alias_norm<>'' ''',
+        [q],
       );
       for (final r in rows) {
-        final loaded = await card(r['id'] as String);
-        if (loaded == null) continue;
-        if (kind != null && kind.isNotEmpty && loaded.kind != kind) continue;
-        if (region != null &&
-            region.isNotEmpty &&
-            (loaded.region ?? '') != region) {
-          continue;
+        final term = r['alias_norm'] as String;
+        final id = r['concept_id'] as String;
+        final main = term == r['name'] || term == r['name_trad'];
+        final score =
+            (term == q ? 100 : 70 + term.length.clamp(1, 20).toInt()) +
+            (main ? 1 : 0);
+        if (score > (aliases[id]?.score ?? 0)) {
+          aliases[id] = (text: r['alias'] as String, score: score);
         }
-        if (era != null && era.isNotEmpty && (loaded.era ?? '') != era) {
-          continue;
-        }
-        list.add(KbSearchHit(card: loaded, matchedBy: 'topic', score: 10));
+      }
+      // 衔接口语中的插入语，保留反转情节，避免单独的“害怕”盖过否定。
+      if (RegExp(r'(被.{0,6}追|追我|追著我|追着我).{0,12}(不怕|不害怕|没有害怕|沒有害怕|沒覺得害怕|没觉得害怕)')
+          .hasMatch(q)) {
+        aliases['chaseplay'] = (text: '被追却不害怕', score: 97);
+      }
+      if (RegExp(
+        r'(考[試试]|考[場场]|[趕赶]考).{0,8}([遲迟]到|[來来]不及).{0,9}(?<![没沒未不])([趕赶]上|及[時时]到|[準准][時时]到)',
+      ).hasMatch(q)) {
+        aliases['catchup'] = (text: '考试迟到但赶上了', score: 97);
+      }
+      // 不把 % 和 _ 当作通配符，也不把用户输入拼进 SQL。
+      final sources = await query(
+        '''
+SELECT DISTINCT c.id FROM kb_cards c
+JOIN kb_card_evidence e ON e.card_id=c.id AND e.revision=c.current_revision
+JOIN kb_passages p ON p.id=e.passage_id
+JOIN kb_source_versions v ON v.id=p.source_version_id
+JOIN kb_sources s ON s.id=v.source_id
+WHERE instr(lower(replace(s.title||' '||COALESCE(s.institution,'')||' '||
+ COALESCE(v.authors,'')||' '||COALESCE(v.identifier,'')||' '||
+ COALESCE(p.locator,''),' ','')),?)>0''',
+        [normalize(rawQuery)],
+      );
+      textIds.addAll(sources.map((r) => r['id'] as String));
+    }
+    final rows = await query(
+      '$_currentCards WHERE ${filter.join(" AND ")}',
+      args,
+    );
+    // 首页优先展示有多个资料视角的词条，便于从情境解读跳转到原文。
+    final laneCount = <Object?, Set<String>>{};
+    if (q.isEmpty) {
+      for (final r in rows) {
+        if ((r['id'] as String).startsWith('card_catalog_')) continue;
+        (laneCount[r['concept_id']] ??= <String>{}).add(r['kind'] as String);
       }
     }
-
-    // 重排：分数优先，其次同一概念多卡时保持类型多样性
-    list.sort((a, b) {
-      final s = b.score.compareTo(a.score);
-      if (s != 0) return s;
-      return a.card.id.compareTo(b.card.id);
+    final matches =
+        <
+          ({
+            Map<String, Object?> row,
+            int score,
+            String? alias,
+            String via,
+            int priority,
+          })
+        >[];
+    for (final row in rows) {
+      final id = row['id'] as String;
+      final found = aliases[row['concept_id']];
+      final name = row['concept_name'] as String? ?? '';
+      final title = row['title'] as String;
+      int score = 10;
+      String via = 'topic';
+      String? alias;
+      if (q.isNotEmpty) {
+        if (found != null) {
+          score = found.score;
+          alias = found.text;
+          via = 'alias';
+        } else if (name.contains(q) ||
+            (row['name_trad'] as String? ?? '').contains(q)) {
+          score = 65;
+          alias = name;
+          via = 'concept';
+        } else if (normalize(title).contains(q)) {
+          via = 'fulltext';
+          score = 60;
+        } else if (textIds.contains(id)) {
+          via = 'source';
+          score = 60;
+        } else if (normalize(row['statement'] as String).contains(q) ||
+            normalize(row['applies'] as String? ?? '').contains(q)) {
+          via = 'fulltext';
+          score = 50;
+        } else {
+          continue;
+        }
+      }
+      // 目录仅作检索线索。可读的资料导读优先，即使书名出现在目录标题中。
+      if (id.startsWith('card_catalog_') && q.isNotEmpty) score = 5;
+      if (q.isEmpty && id.startsWith('guide_')) {
+        score += laneCount[row['concept_id']]?.length ?? 0;
+      }
+      final priority = id.startsWith('guide_')
+          ? 0
+          : id.startsWith('card_catalog_')
+          ? 3
+          : row['kind'] == 'reflection'
+          ? 2
+          : 1;
+      matches.add((
+        row: row,
+        score: score,
+        alias: alias,
+        via: via,
+        priority: priority,
+      ));
+    }
+    matches.sort((a, b) {
+      final delta = b.score.compareTo(a.score);
+      if (delta != 0) return delta;
+      final rank = a.priority.compareTo(b.priority);
+      if (rank != 0) return rank;
+      return (a.row['id'] as String).compareTo(b.row['id'] as String);
     });
-    return list.take(limit).toList();
+    final top = matches.take(limit).toList();
+    final out = <KbSearchHit>[];
+    // 一批读取当前修订的出处，避免浏览大量卡片时逐张往返数据库。
+    for (int i = 0; i < top.length; i += 400) {
+      final batch = top.skip(i).take(400);
+      final ids = batch.map((m) => m.row['id']).toList();
+      final placeholders = List.filled(ids.length, '?').join(',');
+      final evidence = await query(
+        '''$_evidence
+        JOIN kb_cards c ON c.id=e.card_id AND c.current_revision=e.revision
+        WHERE e.card_id IN ($placeholders)
+        ORDER BY CASE e.evidence_role WHEN 'support' THEN 0 WHEN 'background' THEN 1 ELSE 2 END''',
+        ids,
+      );
+      final byId = <String, List<Map<String, Object?>>>{};
+      for (final e in evidence) {
+        (byId[e['card_id'] as String] ??= []).add(e);
+      }
+      for (final m in batch) {
+        out.add(
+          KbSearchHit(
+            card: _decode(m.row, byId[m.row['id']] ?? []),
+            matchedBy: m.via,
+            matchedAlias: m.alias,
+            score: m.score,
+          ),
+        );
+      }
+    }
+    return out;
   }
 
   /// 某概念下的全部已发布卡片。
   Future<List<KbCard>> cardsOfConcept(String conceptId) async {
     final rows = await query(
-      "SELECT id FROM kb_cards WHERE concept_id = ? AND status = 'published'",
+      "SELECT id FROM kb_cards WHERE concept_id = ? AND status = 'published' ORDER BY CASE WHEN substr(id,1,6)='guide_' THEN 0 WHEN substr(id,1,13)='card_catalog_' THEN 3 WHEN kind='reflection' THEN 2 ELSE 1 END,id",
       [conceptId],
     );
     final out = <KbCard>[];
@@ -471,6 +516,28 @@ WHERE c.status = 'published' AND (? IS NULL OR c.kind=?) AND (? IS NULL OR r.reg
     }
     return out;
   }
+
+  static const _currentCards =
+      '''SELECT c.id, c.kind, c.current_revision, c.status, c.concept_id,
+       r.revision, r.title, r.statement, r.applies, r.limits, r.scope,
+       r.view_type, r.region, r.era, r.reviewed_at, r.review_note,
+       k.name AS concept_name,k.name_trad
+FROM kb_cards c
+JOIN kb_card_revisions r ON r.card_id = c.id
+  AND r.revision = c.current_revision
+LEFT JOIN kb_concepts k ON k.id = c.concept_id
+''';
+  static const _evidence =
+      '''SELECT e.card_id,e.passage_id, e.evidence_role, e.editor_note,
+       p.locator, p.quote, p.summary, p.public_level, p.evidence_state,
+       s.title AS source_title, s.kind AS source_kind,
+       v.authors, v.issued, v.identifier, v.identifier_type, v.url,
+       v.license, v.edition
+FROM kb_card_evidence e
+JOIN kb_passages p ON p.id = e.passage_id
+JOIN kb_source_versions v ON v.id = p.source_version_id
+JOIN kb_sources s ON s.id = v.source_id
+''';
 
   /// 读取一张卡（默认当前修订）。
   Future<KbCard?> card(String cardId, {int? revision}) async {
@@ -492,20 +559,16 @@ WHERE c.id = ? AND c.status = 'published' ''',
 
     final evRows = await query(
       '''
-SELECT e.passage_id, e.evidence_role, e.editor_note,
-       p.locator, p.quote, p.summary, p.public_level, p.evidence_state,
-       s.title AS source_title, s.kind AS source_kind,
-       v.authors, v.issued, v.identifier, v.identifier_type, v.url,
-       v.license, v.edition
-FROM kb_card_evidence e
-JOIN kb_passages p ON p.id = e.passage_id
-JOIN kb_source_versions v ON v.id = p.source_version_id
-JOIN kb_sources s ON s.id = v.source_id
+$_evidence
 WHERE e.card_id = ? AND e.revision = ?
 ORDER BY CASE e.evidence_role WHEN 'support' THEN 0 WHEN 'background' THEN 1 ELSE 2 END''',
       [cardId, r['revision']],
     );
 
+    return _decode(r, evRows);
+  }
+
+  KbCard _decode(Map<String, Object?> r, List<Map<String, Object?>> evRows) {
     return KbCard(
       id: r['id'] as String,
       revision: (r['revision'] as num).toInt(),

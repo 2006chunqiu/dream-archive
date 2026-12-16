@@ -245,7 +245,7 @@ class _Relation {
     'synonym' => '同义异体',
     'broader' => '上位主题',
     'appears_in' => '文本中出现',
-    'discusses' => '研究讨论',
+    'discusses' => '主题联读',
     'contrasts' => '不同观点',
     _ => relation,
   };
@@ -338,7 +338,7 @@ class _CardTile extends StatelessWidget {
           Text(
             card.statement,
             style: DreamType.small,
-            maxLines: 3,
+            maxLines: card.isGuide ? 8 : 3,
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 6),
