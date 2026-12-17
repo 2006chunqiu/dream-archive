@@ -14,6 +14,8 @@ import '../../core/time.dart';
 import '../../services/app_scope.dart';
 import '../settings/ai_settings_page.dart';
 import '../widgets.dart';
+import 'record_page.dart' show RecordingPage, RecordingResult;
+import 'recovery.dart';
 
 /// 授权卡片：分阶段授权、绑定服务设置、可撤销。
 Future<bool> ensureConsent(BuildContext context, String scope) async {
@@ -142,6 +144,10 @@ class _ReviewPageState extends State<ReviewPage> {
   StreamSubscription<PlayerState>? _playerEvents;
   String? _taskLabel;
   String? _noticeCode;
+  bool _failedAudio = false;
+  final _manualFocus = FocusNode();
+  bool _working = false;
+  String? _seenJob;
   Timer? _poll;
 
   /// 30 秒体验的关键计时：进入可校对界面即可停止。
@@ -160,6 +166,7 @@ class _ReviewPageState extends State<ReviewPage> {
 
   @override
   void dispose() {
+    _manualFocus.dispose();
     _poll?.cancel();
     _textCtrl.dispose();
     _titleCtrl.dispose();
@@ -199,6 +206,20 @@ class _ReviewPageState extends State<ReviewPage> {
       }
       if (symbols.isNotEmpty) _symbols = symbols;
       if (people.isNotEmpty) _people = people;
+      final current = DreamJob.tryParse(d.jobJson);
+      if (d.jobJson != _seenJob) {
+        _seenJob = d.jobJson;
+        final failure = current?.lastError;
+        if (current != null &&
+            failure != null &&
+            failure.startsWith('E') &&
+            current.pausedReason != 'manual_pause') {
+          _failedAudio = current.stage == 'asr';
+          _noticeCode = failure;
+        } else if (current == null || failure == null) {
+          _noticeCode = null;
+        }
+      }
       _taskLabel = _runningLabel(d);
       _loading = false;
     });
@@ -220,19 +241,73 @@ class _ReviewPageState extends State<ReviewPage> {
       (_textCtrl.text.trim().isEmpty);
 
   Future<void> _transcribe() async {
-    if (!await ensureConsent(context, 'asr')) return;
-    final r = await slf.jobs.advance(widget.dreamId, manual: true);
-    if (!mounted) return;
-    setState(() => _noticeCode = r.ok ? null : r.message);
-    await _load();
+    if (_working || slf.jobs.isRunning(widget.dreamId)) return;
+    final original = _textCtrl.text;
+    if (original.trim().isNotEmpty) {
+      final replace = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: const Text('重新转写这段录音？'),
+          content: const Text('转写成功后替换当前文字。失败时仍保留当前内容。'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: const Text('保留原文'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: const Text('重新转写'),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || replace != true) return;
+    }
+    if (!await ensureConsent(context, 'asr') || !mounted) return;
+    setState(() {
+      _working = true;
+      _taskLabel = '正在转写录音';
+      _noticeCode = null;
+    });
+    try {
+      final r = await slf.jobs.advance(
+        widget.dreamId,
+        manual: true,
+        transcribe: true,
+      );
+      if (!mounted) return;
+      if (r.ok && _textCtrl.text == original) {
+        final updated = await slf.dreams.byId(widget.dreamId);
+        if (!mounted) return;
+        if (_textCtrl.text == original && updated != null)
+          _textCtrl.text = updated.text;
+      }
+      setState(() {
+        _failedAudio = true;
+        _noticeCode = r.ok ? null : r.message;
+      });
+      await _load();
+    } finally {
+      if (mounted)
+        setState(() {
+          _working = false;
+          _taskLabel = null;
+        });
+    }
   }
 
   Future<void> _extract() async {
+    if (_working || slf.jobs.isRunning(widget.dreamId)) return;
+    if (_textCtrl.text.trim().isEmpty) {
+      _manualFocus.requestFocus();
+      return;
+    }
     if (!await ensureConsent(context, 'text')) {
       _showNotice(DreamNotice.e07);
       return;
     }
     if (!mounted) return;
+    _failedAudio = false;
     final submittedText = _textCtrl.text.trim();
     final r = await slf.jobs.advance(
       widget.dreamId,
@@ -462,6 +537,7 @@ class _ReviewPageState extends State<ReviewPage> {
             SectionTitle(widget.manualEntry ? '梦境正文' : '校订文本'),
             TextField(
               controller: _textCtrl,
+              focusNode: _manualFocus,
               minLines: 6,
               maxLines: null,
               style: DreamType.dreamBody,
@@ -762,37 +838,41 @@ class _ReviewPageState extends State<ReviewPage> {
     _detailsChanged = true;
   }
 
-  Widget _codeNotice(String code) {
-    final notice = switch (code) {
-      'E04' => DreamNotice.e04,
-      'E05' => DreamNotice.e05,
-      'E07' => DreamNotice.e07,
-      'E08' => DreamNotice.e08,
-      'E09' => DreamNotice.e09,
-      'E413' => DreamNotice.tooLarge,
-      'E10' => DreamNotice.e10,
-      'E11' => DreamNotice.e11,
-      _ => DreamNotice.e11,
-    };
-    return NoticeView(
-      notice: notice,
-      compact: true,
-      onPrimary: () {
-        if (code == 'E413' || code == 'E09' || code == 'E08' || code == 'E10') {
-          Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => AiSettingsPage(slf: slf)));
-        } else {
-          _extract();
-        }
-      },
-      onSecondary: code == 'E413'
-          ? null
-          : _needsTranscribe
-          ? _transcribe
-          : null,
+  Future<void> _rerecord() async {
+    if (_playing) await _togglePlay();
+    if (!mounted) return;
+    final next = await Navigator.push<RecordingResult>(
+      context,
+      MaterialPageRoute(builder: (_) => const RecordingPage()),
     );
+    if (!mounted || next == null) return;
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => ReviewPage(dreamId: next.dreamId)),
+    );
+    if (mounted) Crumbs.show(context, '原录音仍保留在这份草稿中');
   }
+
+  Widget _codeNotice(String code) => RecoveryNotice(
+    code: code,
+    audio: _failedAudio,
+    retryAudio: _transcribe,
+    retryText: _extract,
+    replay: _togglePlay,
+    recordAgain: _rerecord,
+    settings: () => Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => AiSettingsPage(slf: slf)),
+    ),
+    write: () {
+      setState(() => _noticeCode = null);
+      _manualFocus.requestFocus();
+    },
+    cancel: () async {
+      setState(() => _noticeCode = null);
+      await slf.jobs.pauseRetry(widget.dreamId);
+    },
+  );
 
   Future<void> _openFollowups(Dream d) async {
     await Navigator.of(context)

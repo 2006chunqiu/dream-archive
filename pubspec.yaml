@@ -1,7 +1,7 @@
 name: dream_archive
 description: "梦境档案员 — 醒来时先把梦说下来，稍后再校对、整理，从自己的梦里找到能回看的线索。"
 publish_to: 'none'
-version: 0.5.4+21
+version: 0.6.0+22
 
 environment:
   sdk: ^3.14.0

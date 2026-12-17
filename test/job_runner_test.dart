@@ -51,6 +51,46 @@ void main() {
     return jobs;
   }
 
+  for (final status in [503, 200]) {
+    test(
+      'empty or failed ASR $status retries audio after returning to review',
+      () async {
+        final file = File(storage.absolute('clip.m4a'));
+        await file.writeAsBytes([1, 2, 3]);
+        final id = await dreams.createRecordingDraft(
+          audioPath: 'clip.m4a',
+          durationMs: 2000,
+        );
+        await settings.grant('asr');
+        var calls = 0;
+        final jobs = runner(
+          MockClient((req) async {
+            expect(req.url.path, endsWith('/audio/transcriptions'));
+            calls++;
+            if (calls == 1) return http.Response('{"text":""}', status);
+            return http.Response('{"text":"shore"}', 200);
+          }),
+        );
+        final failed = await jobs.advance(id, manual: true);
+        expect(failed.message, status == 503 ? 'E11' : 'E05');
+        await jobs.pauseRetry(id);
+        await settings.grant('background');
+        await jobs.resumePending();
+        expect(calls, 1);
+        final d = (await dreams.byId(id))!;
+        await dreams.setJobState(d, DreamStatus.review);
+        expect(
+          (await jobs.advance(id, manual: true, transcribe: true)).ok,
+          true,
+        );
+        expect(calls, 2);
+        expect((await dreams.byId(id))!.text, 'shore');
+        expect(await settings.consented('text'), false);
+        expect(await file.exists(), true);
+      },
+    );
+  }
+
   test('独立语音端点保留分段，只有同源端点复用文本密钥', () async {
     var requests = 0;
     final client = MockClient((req) async {

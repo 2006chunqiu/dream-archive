@@ -324,7 +324,7 @@ RETURNING *
       await db.run(
         '''
 UPDATE dreams SET transcript_raw = ?, transcript_clean = ?, low_confidence_json = ?,
-  status = ?, job_json = NULL, updated_at = ? WHERE id = ?''',
+  status = ?, job_json = NULL, proposal_json = NULL, updated_at = ? WHERE id = ?''',
         [
           raw,
           useClean ? raw : clean,

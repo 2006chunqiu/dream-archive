@@ -96,6 +96,7 @@ class JobRunner {
     int dreamId, {
     bool manual = false,
     String? overrideText,
+    bool transcribe = false,
   }) async {
     if (_disposed || !_running.add(dreamId)) {
       return JobResult(ok: false, message: '该任务正在执行');
@@ -105,6 +106,12 @@ class JobRunner {
     try {
       final dream = await dreams.byId(dreamId);
       if (dream == null) return JobResult(ok: false, message: '梦条目不存在');
+      // A retry is bound to a specific operation even if the draft is in review.
+      if (transcribe && dream.status != DreamStatus.ready) {
+        if ((dream.audioPath ?? '').isEmpty)
+          return JobResult(ok: false, message: '缺少录音文件');
+        return await _runAsr(dream, manual: manual);
+      }
       if (dream.status != DreamStatus.ready && overrideText != null) {
         return await _runExtract(
           dream,
@@ -341,10 +348,15 @@ class JobRunner {
         job.attempts < DreamJob.maxAutoAttempts &&
         await settings.consented('background');
     final backoff = Duration(seconds: _backoffSeconds(job.attempts));
-    final paused = error.needsUserAction ? error.pausedReason : null;
+    final paused = error.status == 413
+        ? 'oversize'
+        : error.needsUserAction
+        ? error.pausedReason
+        : null;
+    final failure = error.status == 413 ? 'E413' : _friendly(error);
     final nextJob = job.copyWith(
       pausedReason: paused,
-      lastError: error.code.code,
+      lastError: failure,
       nextRetryAt: retry ? DreamTime.iso(DateTime.now().add(backoff)) : null,
     );
     final status = retry ? pending : fallback;
@@ -354,11 +366,35 @@ class JobRunner {
     if (retry) _scheduleRetry(dream, nextJob);
     return JobResult(
       ok: false,
-      message: error.status == 413 ? 'E413' : _friendly(error),
+      message: failure,
       pausedReason: paused,
       permanent:
           error.needsUserAction || error.code == AiErrorCode.invalidSchema,
     );
+  }
+
+  Future<void> pauseRetry(int id) async {
+    _retryTimers.remove(id)?.cancel();
+    await dreams.db.transaction(() async {
+      final d = await dreams.byId(id);
+      final job = DreamJob.tryParse(d?.jobJson);
+      if (d == null ||
+          job == null ||
+          d.status == DreamStatus.ready ||
+          job.lastError == null ||
+          isRunning(id))
+        return;
+      await dreams.setJobState(
+        d,
+        job.stage == 'asr' ? DreamStatus.localDraft : DreamStatus.review,
+        job: DreamJob(
+          stage: job.stage,
+          attempts: job.attempts,
+          pausedReason: 'manual_pause',
+          lastError: job.lastError,
+        ),
+      );
+    });
   }
 
   void _scheduleRetry(Dream dream, DreamJob job) {
@@ -394,7 +430,9 @@ class JobRunner {
     AiErrorCode.invalidSchema => 'E07',
     AiErrorCode.notConfigured => 'E08',
     AiErrorCode.unauthorized => 'E09',
-    AiErrorCode.rateLimited || AiErrorCode.quota => 'E10',
+    AiErrorCode.rateLimited => 'E429',
+    AiErrorCode.network when e.status == null => 'E04',
+    AiErrorCode.quota => 'E10',
     _ => 'E11',
   };
 
