@@ -67,7 +67,7 @@ class Redactor {
     r'([\u4e00-\u9fa5]{2,8})(大学|学院|中学|高中|附中|小学)',
   );
   static final RegExp _address = RegExp(
-    r'([\u4e00-\u9fa5]{1,6}(省|市|区|县|镇|街道|路|街|号|栋|楼)){2,}',
+    r'([\u4e00-\u9fa5]{1,6}(省|市|区|县|镇|街道|(?<!迷)路|街|号|栋|楼(?!梯))){2,}',
   );
   static final RegExp _schoolClass = RegExp(
     r'([一二三四五六七八九十\d]{1,3})(年级|班|系)|([\u4e00-\u9fa5]{2,6})(专业)',
@@ -162,11 +162,13 @@ class Redactor {
 
     // 组合线索：在相似时间、具体地点与人物同时出现时提示用户复核。
     final combos = <String>[];
-    if (RegExp(r'[一二三四五六七八九十两\d]+(点|点钟|时半?)').hasMatch(masked) &&
-        RegExp(r'某地|某楼|某大厦|地址').hasMatch(masked)) {
+    // Retain combination warnings when a generic building name is preserved.
+    final hasPlace =
+        RegExp(r'某地|某楼|某大厦|地址').hasMatch(masked) || _building.hasMatch(masked);
+    if (RegExp(r'[一二三四五六七八九十两\d]+(点|点钟|时半?)').hasMatch(masked) && hasPlace) {
       combos.add('时间与具体地点同时出现，熟人可能据此推测当事人');
     }
-    if (RegExp(r'某人').hasMatch(masked) && RegExp(r'某地').hasMatch(masked)) {
+    if (RegExp(r'某人').hasMatch(masked) && hasPlace) {
       combos.add('人物与地点同时出现，请确认不会让熟人认出当事人');
     }
     if (RegExp(r'老师|辅导员|班长|室友|同桌|男朋友|女朋友').hasMatch(masked)) {
@@ -191,6 +193,24 @@ class Redactor {
     var cursor = 0;
     for (final m in matches) {
       if (m.start < cursor) continue;
+      // Generic phrases such as 在图书馆 do not identify a specific building.
+      // Known places have already been masked by the time we reach this pass.
+      if (pattern == _building &&
+          !text.contains('某人') &&
+          const {
+            '在',
+            '我在',
+            '走进',
+            '来到',
+            '我走进',
+            '我来到',
+            '回到',
+            '回了',
+            '从',
+            '去',
+            '我去',
+          }.contains(m[1]))
+        continue;
       buffer.write(text.substring(cursor, m.start));
       final original = m.group(0)!;
       final replacement = '某$label';

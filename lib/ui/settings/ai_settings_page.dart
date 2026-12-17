@@ -58,8 +58,7 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
 
   /// 各服务商的默认地址与模型，选中后自动填入，减少手输错误。
   ///
-  /// DeepSeek 目前只提供对话接口（/audio/transcriptions 返回 404），
-  /// 因此语音模型留空，界面会提示"未配置转写模型"。
+  /// 文本与语音预设分别填写，跨服务不会复用文本密钥。
   static const _providerPresets = <String, Map<String, String>>{
     'trial': {
       'base': String.fromEnvironment('TRIAL_URL'),
@@ -391,6 +390,30 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
                 autocorrect: false,
                 decoration: const InputDecoration(labelText: '文本模型'),
               ),
+              if (_provider == 'deepseek' ||
+                  _provider == 'openai-compatible') ...[
+                const SizedBox(height: 12),
+                TextButton.icon(
+                  onPressed: _saving || _testing
+                      ? null
+                      : () {
+                          setState(() {
+                            if (!ServiceConfig.sameOrigin(
+                              _asrBaseUrl.text,
+                              'https://api.siliconflow.cn/v1',
+                            )) {
+                              _asrKeyCtrl.clear();
+                            }
+                            _asrBaseUrl.text = 'https://api.siliconflow.cn/v1';
+                            _asrModel.text = 'FunAudioLLM/SenseVoiceSmall';
+                            _asrResult = null;
+                          });
+                        },
+                  icon: const Icon(Icons.mic_none, size: 18),
+                  label: const Text('填入硅基流动语音配置'),
+                ),
+                const Text('语音密钥单独填写。仅用文字解梦时可跳过。', style: DreamType.small),
+              ],
               const SizedBox(height: 12),
               TextField(
                 controller: _asrModel,

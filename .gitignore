@@ -55,3 +55,6 @@ key.properties
 
 /avd/
 /user/
+
+# Synthetic live integration runs
+/results053_*.json

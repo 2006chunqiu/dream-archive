@@ -38,5 +38,18 @@ class TestTrial(unittest.TestCase):
         self.assertEqual(t.json.loads(b)['model'],'fixed')
         self.assertEqual(t.json.loads(b)['max_tokens'],1600)
 
+
+    def test_flash_reading(self):
+        body=b'{"messages":[{"role":"system","content":"JSON"},{"role":"user","content":"demo"}],"response_format":{"type":"json_object"}}'
+        with patch.dict(os.environ,CHAT_KEY="fake",CHAT_BASE="https://api.deepseek.com/v1",CHAT_MODEL="deepseek-flash"), patch.object(t.http,"build_opener") as opener:
+            opener.return_value.open.return_value.__enter__.return_value.read.return_value=b'{"choices":[]}'
+            t.forward("CHAT","/v1/chat/completions",body,"application/json")
+            sent=t.json.loads(opener.return_value.open.call_args.args[0].data)
+            self.assertEqual(sent["thinking"],{"type":"disabled"})
+            self.assertEqual(sent["response_format"],{"type":"json_object"})
+            os.environ["CHAT_BASE"]="https://example.test/v1"
+            t.forward("CHAT","/v1/chat/completions",body,"application/json")
+            self.assertNotIn("thinking",t.json.loads(opener.return_value.open.call_args.args[0].data))
+
 if __name__=='__main__':
     unittest.main()

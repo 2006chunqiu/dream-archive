@@ -113,6 +113,12 @@ def forward(kind,path,body,mime):
         (url.scheme!="https" and not(url.scheme=="http" and url.hostname=="127.0.0.1"))):
         raise RuntimeError("invalid upstream")
     raw,ct=encode(kind,body,mime,os.environ[kind+"_MODEL"])
+    if kind=="CHAT" and url.hostname=="api.deepseek.com" and os.environ["CHAT_MODEL"]=="deepseek-flash":
+        obj=json.loads(raw)
+        obj["thinking"]={"type":"disabled"}
+        if json.loads(body).get("response_format")=={"type":"json_object"}:
+            obj["response_format"]={"type":"json_object"}
+        raw=json.dumps(obj,ensure_ascii=False).encode("utf-8")
     req=http.Request(base+path[3:],raw,{"Content-Type":ct,"Authorization":"Bearer "+os.environ[kind+"_KEY"]})
     with http.build_opener(NoRedirect).open(req,timeout=85 if kind=="ASR" else 48) as r:
         data=json.loads(r.read(2_000_000))

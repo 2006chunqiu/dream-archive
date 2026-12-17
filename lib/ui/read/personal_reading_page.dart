@@ -714,7 +714,11 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
       const SizedBox(height: 10),
       const InlineHint('这些看法可由你自行判断。点每段下方的来源，核对原梦、打点、统计或资料原文。'),
       const SizedBox(height: 14),
-      for (final l in req.lenses) ...[
+      // Put the cross-source reading before the individual observations.
+      for (final l in [
+        ...req.lenses.where((v) => v.id == 'link'),
+        ...req.lenses.where((v) => v.id != 'link'),
+      ]) ...[
         DCard(
           border: l.id == 'link'
               ? DreamColors.moon.withValues(alpha: .55)
@@ -735,6 +739,33 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
                 ans[l.id]!,
                 style: DreamType.body.copyWith(height: 1.7),
               ),
+              if (l.id == 'day' || l.id == 'contrast') ...[
+                const SizedBox(height: 8),
+                const Text('同夜的梦共用打点。原文没写的细节，请当作联想。', style: DreamType.small),
+                if (req.sources.containsKey('D0'))
+                  ExpansionTile(
+                    title: const Text('核对原梦和当天经历', style: DreamType.small),
+                    tilePadding: EdgeInsets.zero,
+                    children: [
+                      for (final key in ['P1', 'D0'])
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(
+                            req.sources[key]!.group,
+                            style: DreamType.small.copyWith(
+                              color: DreamColors.moon,
+                            ),
+                          ),
+                          subtitle: Text(
+                            key == 'P1'
+                                ? req.sources[key]!.body.split('\n').first
+                                : req.sources[key]!.body,
+                            style: DreamType.small,
+                          ),
+                        ),
+                    ],
+                  ),
+              ],
               const SizedBox(height: 12),
               Wrap(
                 spacing: 6,

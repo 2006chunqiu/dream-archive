@@ -284,7 +284,21 @@ class ReadingArchive {
             (d.symbols.containsKey(v) ? 4 : 2) +
             (anchor.symbols.containsKey(v) ? 3 : 1),
       );
-      ranked.add((dream: d, shared: common, score: score));
+      // A familiar person in a shared scene is a stronger match than a
+      // generic object. The people list stays local and is not sent as a field.
+      final sharedPerson = anchor.people
+          .intersection(d.people)
+          .any(
+            (name) =>
+                name.trim().length > 1 &&
+                !{'某人', '陌生人', '未知', '同学'}.contains(name),
+          );
+      final sameMood = anchor.mood != null && anchor.mood == d.mood;
+      ranked.add((
+        dream: d,
+        shared: common,
+        score: score + (sharedPerson ? 8 : 0) + (sameMood ? 1 : 0),
+      ));
     }
     ranked.sort((a, b) {
       final diff = b.score.compareTo(a.score);
@@ -360,7 +374,7 @@ class ReadingArchive {
         ReadingSource(
           key,
           l.isBackfilled ? '醒后补记' : '睡前打点',
-          '${l.isBackfilled ? "醒后补记，不能视为事前记录" : "同夜打点"} · ${excerpt(clean(text), 380)}',
+          '${key == "D0" ? "本梦" : "旧梦专用"}${l.isBackfilled ? "醒后补记，不能视为事前记录" : "当晚打点"} · ${excerpt(clean(text), 380)}',
           log: l,
           reason: l.logDate,
           parent: parent,
@@ -379,13 +393,21 @@ class ReadingArchive {
         ...profile.recurring.where(related),
         ...profile.recurring.where((g) => !related(g)),
       ].take(3);
+      // A co-occurrence must be supported by a dream containing BOTH tags.
+      final pairs = profile.duets
+          .where(
+            (g) => g.name
+                .split(' · ')
+                .every((name) => anchor.symbols.containsKey(name)),
+          )
+          .take(2);
       final stats = [
         '此前${days == 0 ? "全部" : "$days 夜内"} · ${profile.count} 场 · ${profile.nights} 夜 · ${profile.title}',
         '${profile.feelingCount} 场有情绪标签。${profile.moods.take(3).map((m) => "${m.name} ${m.dreams.length} 场").join("、")}',
         for (final r in recurrent)
           '${r.name} · ${r.dreams.length} 场 / ${ProfilePeriod.nightsOf(r.dreams)} 夜${_feelings(r.dreams)}',
-        if (profile.duets.any((g) => keys.any(g.name.contains)))
-          '重复组合 ${profile.duets.firstWhere((g) => keys.any(g.name.contains)).name}',
+        for (final pair in pairs) '同场出现 ${pair.name} · ${pair.dreams.length} 场',
+        if (pairs.isEmpty) '未找到本梦意象跨夜重复的组合',
       ].join('\n');
       add(
         ReadingSource(
@@ -401,12 +423,19 @@ class ReadingArchive {
     }
     day('D0', 'P1', anchor);
     final nights = <String>{};
-    for (final r in ranked) {
-      if (!nights.add(r.dream.night)) continue;
+    // Keep the strongest match first, then cover different motifs where possible.
+    final covered = <String>{};
+    while (ranked.isNotEmpty && nights.length < 3) {
+      final r = ranked.firstWhere(
+        (candidate) => candidate.shared.any((s) => !covered.contains(s)),
+        orElse: () => ranked.first,
+      );
+      nights.add(r.dream.night);
+      covered.addAll(r.shared);
+      ranked.removeWhere((candidate) => candidate.dream.night == r.dream.night);
       final n = nights.length;
       dream('H$n', r.dream, r.shared);
       day('D$n', 'H$n', r.dream, initial: false);
-      if (n >= 3) break;
     }
     final cards = await _library(anchor, keys, pinned);
     int k = 0, b = 0;
@@ -415,9 +444,12 @@ class ReadingArchive {
       final direct = c.canSupportAiClaim;
       final key = direct ? 'K${++k}' : 'B${++b}';
       final topic = c.conceptName ?? '';
+      // Historical accounts are available for deliberate comparison. When
+      // they are the only verified match, the user can still opt in.
       final initial =
           c.id == pinned ||
           (c.kind != 'astrology' &&
+              c.kind != 'psych_history' &&
               opened.add(direct ? 'k_${c.kind}' : 'b') &&
               (direct ? k <= 3 : b <= 2));
       final text = [

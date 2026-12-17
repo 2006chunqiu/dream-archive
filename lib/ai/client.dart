@@ -269,8 +269,18 @@ class AiClient {
       if (cfg.provider != 'mock') throw AiException(AiErrorCode.unauthorized);
     }
     return _track(feature, cfg.chatModel, () async {
+      // The official Flash endpoint can spend the entire short response budget
+      // reasoning. Other OpenAI-compatible endpoints must not receive these flags.
+      final flash =
+          Uri.parse(cfg.baseUrl.trim()).host == 'api.deepseek.com' &&
+          cfg.chatModel.trim() == 'deepseek-flash';
+      final reading =
+          feature == 'reading_check' || feature == 'personal_reading';
       final body = jsonEncode({
-        'model': cfg.chatModel,
+        'model': cfg.chatModel.trim(),
+        if (flash) 'thinking': {'type': 'disabled'},
+        if ((flash || cfg.provider == 'trial') && reading)
+          'response_format': {'type': 'json_object'},
         'temperature': temperature,
         'max_tokens': maxTokens,
         'messages': [

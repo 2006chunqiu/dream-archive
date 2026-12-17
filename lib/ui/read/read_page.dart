@@ -1,4 +1,5 @@
 import 'personal_reading_page.dart';
+import 'reading_examples.dart';
 import '../record/draft_flow.dart' show ensureConsent;
 import '../demo_tour.dart';
 import 'profile_page.dart';
@@ -114,6 +115,15 @@ class _ReadPageState extends State<ReadPage> {
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 0, 16, 10),
             child: ReadingEntry(),
+          ),
+          Center(
+            child: TextButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const ReadingExamples()),
+              ),
+              icon: const Icon(Icons.menu_book_outlined, size: 18),
+              label: const Text('DeepSeek 实测回放 · 林屿的梦'),
+            ),
           ),
           if (slf.isDemo) const DemoTour(),
           // 方案 §五：读梦首页提供「我的梦」和「知识图谱」两个入口。

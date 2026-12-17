@@ -266,6 +266,127 @@ void main() {
       );
     }
   });
+  test('官方 Flash 短预算关闭推理，JSON 设置不传给普通兼容服务', () async {
+    final sent = <Map>[];
+    final ai = AiClient(
+      client: MockClient((request) async {
+        sent.add(jsonDecode(utf8.decode(request.bodyBytes)) as Map);
+        return http.Response('{"choices":[{"message":{"content":"ok"}}]}', 200);
+      }),
+    );
+    for (final base in [
+      'https://api.deepseek.com/v1',
+      'https://example.org/v1',
+    ]) {
+      for (final feature in ['reading_check', 'personal_reading', 'caption']) {
+        await ai.chat(
+          cfg: cfg.copyWith(baseUrl: base, chatModel: 'deepseek-flash'),
+          apiKey: 'test',
+          system: 'json',
+          user: 'demo',
+          feature: feature,
+        );
+        if (base.contains('deepseek')) {
+          expect(sent.last['thinking'], {'type': 'disabled'});
+          expect(
+            sent.last.containsKey('response_format'),
+            feature != 'caption',
+          );
+        } else {
+          expect(sent.last.keys, isNot(contains('thinking')));
+          expect(sent.last.keys, isNot(contains('response_format')));
+        }
+      }
+    }
+  });
+  test('旧梦按共同人物和意象补足不同场景，打点按夜绑定且普通楼梯不会被当作地址', () async {
+    final a = await archive.load(1);
+    expect(a.items['D0']!.body, contains('在图书馆找到'));
+    expect(a.items['A1']!.body, contains('同场出现 海 · 灯塔 · 4 场'));
+    final b = await archive.load(5);
+    expect(b.items['P1']!.body, contains('尽头的楼梯'));
+    expect(b.items['A1']!.body, isNot(contains('同场出现 教室')));
+    expect(b.items['D1']!.body, startsWith('旧梦专用'));
+    final c = await archive.load(7);
+    expect(c.items['H1']!.dream!.people, contains('外婆'));
+  });
+  test('动作主体错误、串夜、越界引用以及中文场次被拦截', () async {
+    final p = await archive.load(14);
+    final r = ReadingRequest(p, {...p.recommended, 'D1'});
+    final response = jsonDecode(r.demo());
+    for (final t in ['你跑回来拿包。', '画像里一共有九十九场梦。', 'H97有两只猫。']) {
+      response['link']['text'] = t;
+      expect(
+        () => r.validate(jsonEncode(response)),
+        throwsFormatException,
+        reason: t,
+      );
+    }
+    final d = p.items['D1']!.body.split(' · ')[1].replaceFirst('印象最深的事 ', '');
+    response['link']['text'] = '同夜你还记得$d';
+    expect(() => r.validate(jsonEncode(response)), throwsFormatException);
+  });
+  test('局部重试保留合格段落，只发送错误问题所需材料，重组后再次验全篇', () async {
+    final p = await archive.load(1);
+    final r = ReadingRequest(p, p.recommended);
+    final example = jsonDecode(r.demo()) as Map;
+    final id = r.lenses.last.id;
+    final question = example.remove(id);
+    int counter = 0;
+    final ai = AiClient(
+      client: MockClient((request) async {
+        final wire = jsonDecode(utf8.decode(request.bodyBytes));
+        final body = jsonDecode(wire['messages'][1]['content']);
+        counter++;
+        if (counter == 3) {
+          expect(body['材料'].keys, unorderedEquals(r.lenses.last.refs));
+          expect(body['输出模板'].keys, [id]);
+        }
+        final reply = counter == 1
+            ? {'flag': 'ok'}
+            : counter == 2
+            ? example
+            : {id: question};
+        return http.Response.bytes(
+          utf8.encode(
+            jsonEncode({
+              'choices': [
+                {
+                  'message': {'content': jsonEncode(reply)},
+                },
+              ],
+            }),
+          ),
+          200,
+        );
+      }),
+    );
+    final answer = await PersonalReading(
+      archive,
+      ai,
+    ).run(r, cfg: cfg, apiKey: 'test', demo: false, active: () => true);
+    expect(counter, 3);
+    expect(r.validate(answer), r.validate(r.demo()));
+  });
+  test('离线实测包中的每项引用都有材料，三种输入的视角数量不同', () async {
+    final text = File('assets/demo/reading_samples.json').readAsStringSync();
+    final examples = jsonDecode(text) as List;
+    expect(examples.length, 7);
+    expect(text, isNot(contains('Authorization')));
+    expect(
+      (examples.first['versions'] as List).map((v) => v['sections'].length),
+      [8, 6, 2],
+    );
+    for (final example in examples) {
+      for (final v in example['versions']) {
+        final refs = (v['materials'] as Map).keys.toSet();
+        for (final part in v['sections']) {
+          expect(refs.containsAll((part['refs'] as List)), isTrue);
+          expect(part['text'], isNotEmpty);
+        }
+      }
+    }
+  });
   test('演示账号所有 48 场都能离线按自己的材料生成并校验', () async {
     final pool = await archive.list(pinned: 'verse_ocean');
     expect(pool, hasLength(48));
