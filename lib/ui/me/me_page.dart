@@ -32,6 +32,7 @@ class MePage extends StatefulWidget {
 class _MePageState extends State<MePage> {
   late final AppScope slf = AppScope.of(context);
   Map<String, int> _summary = const {};
+  bool _experience = false;
   Map<String, bool> _consents = const {};
   bool _loading = true;
   bool _checking = false;
@@ -123,10 +124,12 @@ class _MePageState extends State<MePage> {
   Future<void> _load() async {
     final summary = await slf.settings.dataSummary();
     final consents = await slf.settings.consents();
+    final cfg = await slf.jobs.config();
     if (!mounted) return;
     setState(() {
       _summary = summary;
       _consents = consents;
+      _experience = cfg.isExperience;
       _loading = false;
     });
   }
@@ -215,7 +218,11 @@ class _MePageState extends State<MePage> {
             child: _SettingsTile(
               icon: Icons.cloud_outlined,
               title: 'AI 服务设置',
-              subtitle: slf.isDemo ? '采用离线模拟，个人密钥不可用' : '转写、整理与观察所调用的服务',
+              subtitle: slf.isDemo
+                  ? '采用离线模拟，个人密钥不可用'
+                  : _experience
+                  ? '免费体验 · 查询剩余额度或自接 API'
+                  : '切换免费体验或管理自己的 API',
               trailing: '设置',
               onTap: () async {
                 await _openSettings();
@@ -231,24 +238,30 @@ class _MePageState extends State<MePage> {
                   children: [
                     _ConsentRow(
                       title: '音频转写',
-                      desc: '整段录音发送到所选服务；可能包含说出口的姓名',
+                      desc: _experience
+                          ? '开发者网关转交硅基流动，整段录音可能含有姓名。每段最多 90 秒。'
+                          : '整段录音发送到所选服务，可能包含说出口的姓名',
                       on: _consents['asr'] ?? false,
                       onChanged: (v) => _toggle('asr', v),
                     ),
                     const Divider(),
                     _ConsentRow(
                       title: '文本处理',
-                      desc: '发送选中的文本以整理、分类、对读或续写',
+                      desc: _experience
+                          ? '开发者网关把所选文字转交 DeepSeek。首次整理可能包含姓名或地点。'
+                          : '发送选中的文本以整理、分类、对读或续写',
                       on: _consents['text'] ?? false,
                       onChanged: (v) => _toggle('text', v),
                     ),
-                    const Divider(),
-                    _ConsentRow(
-                      title: '向量检索',
-                      desc: '仅点云端精排并确认时提交搜索词与候选片段',
-                      on: _consents['embedding'] ?? false,
-                      onChanged: (v) => _toggle('embedding', v),
-                    ),
+                    if (!_experience) ...[
+                      const Divider(),
+                      _ConsentRow(
+                        title: '向量检索',
+                        desc: '仅点云端精排并确认时提交搜索词与候选片段',
+                        on: _consents['embedding'] ?? false,
+                        onChanged: (v) => _toggle('embedding', v),
+                      ),
+                    ],
                     const Divider(),
                     _ConsentRow(
                       title: '自动续跑',

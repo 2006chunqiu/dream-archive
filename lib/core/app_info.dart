@@ -3,15 +3,15 @@ class AppInfo {
   AppInfo._();
 
   static const String name = '梦境档案员';
-  static const String version = '0.5.3';
-  static const int buildNumber = 20;
+  static const String version = '0.5.4';
+  static const int buildNumber = 21;
   static const int schemaVersion = 5;
 
   /// Public knowledge snapshot endpoint, configured independently of APK updates.
   static const kbManifestUrl = String.fromEnvironment('KB_MANIFEST_URL');
 
   /// 本轮迭代标签（§九 四轮迭代）
-  static const String round = '专业版 / v0.5.3';
+  static const String round = '专业版 / v0.5.4';
 
   /// 更新检查地址。为空字符串表示关闭检查。
   ///

@@ -52,7 +52,7 @@ def reserve(token):
         return 401 if not row else (403 if row[0] <= now else 402)
 
 
-def encode(kind, body, mime, model):
+def encode(kind, body, mime, model, inspect_audio=None):
     if kind == "ASR":
         if not mime.startswith("multipart/form-data;") or len(mime)>256:
             raise ValueError()
@@ -65,6 +65,8 @@ def encode(kind, body, mime, model):
         data = files[0].get_payload(decode=True)
         if not data:
             raise ValueError()
+        if inspect_audio is not None:
+            inspect_audio(data)
         ext = "wav" if data.startswith(b"RIFF") else "m4a"
         out = EmailMessage()
         out.make_mixed()

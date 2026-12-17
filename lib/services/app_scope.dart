@@ -107,6 +107,15 @@ class AppScope {
     final misc = MiscRepository(db);
     final samples = SampleLibrary(dreams, settings);
     final credentials = demo ? CredentialStore.temporary() : CredentialStore();
+    if (!demo && !await settings.getBool('experience_default_v1')) {
+      await settings.installExperienceDefault(
+        hasOwnKeys:
+            (await credentials.read(CredentialStore.apiKeyKey) ?? '')
+                .isNotEmpty ||
+            (await credentials.read(CredentialStore.asrKeyKey) ?? '')
+                .isNotEmpty,
+      );
+    }
     final events = AppEvents();
     final client = demo
         ? DemoClient()

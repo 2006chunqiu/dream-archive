@@ -74,16 +74,18 @@ class JobRunner {
     );
   }
 
-  Future<String?> apiKey() async => credentials.read(
-    await settings.get('service_provider') == 'trial'
-        ? 'trial_token'
-        : CredentialStore.apiKeyKey,
-  );
+  Future<String?> apiKey() async {
+    final provider = await settings.get('service_provider');
+    if (provider == 'experience') return credentials.experienceKey();
+    return credentials.read(
+      provider == 'trial' ? 'trial_token' : CredentialStore.apiKeyKey,
+    );
+  }
 
   Future<(ServiceConfig, String?)> asrConfigAndKey() =>
       settings.db.transaction(() async {
         final cfg = await config();
-        final own = cfg.provider == 'trial'
+        final own = cfg.isExperience || cfg.provider == 'trial'
             ? null
             : await credentials.read(CredentialStore.asrKeyKey);
         return (cfg, cfg.resolveAsrKey(own, await apiKey()));
@@ -352,7 +354,7 @@ class JobRunner {
     if (retry) _scheduleRetry(dream, nextJob);
     return JobResult(
       ok: false,
-      message: _friendly(error),
+      message: error.status == 413 ? 'E413' : _friendly(error),
       pausedReason: paused,
       permanent:
           error.needsUserAction || error.code == AiErrorCode.invalidSchema,

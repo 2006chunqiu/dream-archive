@@ -69,7 +69,9 @@ Future<bool> ensureConsent(BuildContext context, String scope) async {
           Text(t.$2),
           const SizedBox(height: 10),
           Text(
-            '服务：${cfg.label} · ${scope == 'asr' ? cfg.effectiveAsrBaseUrl : cfg.baseUrl}  密钥：${key == null ? '未填写' : '已配置'}',
+            cfg.isExperience
+                ? '免费体验通过开发者网关转交${scope == 'asr' ? '硅基流动，每段最多 90 秒、1 MiB' : 'DeepSeek'}。每次转发使用 1 次对应额度。网关用安装标识和网络地址的摘要计数。'
+                : '服务：${cfg.label} · ${scope == 'asr' ? cfg.effectiveAsrBaseUrl : cfg.baseUrl}  密钥：${key == null ? '未填写' : '已配置'}',
             style: DreamType.small,
           ),
           const SizedBox(height: 6),
@@ -767,6 +769,7 @@ class _ReviewPageState extends State<ReviewPage> {
       'E07' => DreamNotice.e07,
       'E08' => DreamNotice.e08,
       'E09' => DreamNotice.e09,
+      'E413' => DreamNotice.tooLarge,
       'E10' => DreamNotice.e10,
       'E11' => DreamNotice.e11,
       _ => DreamNotice.e11,
@@ -775,7 +778,7 @@ class _ReviewPageState extends State<ReviewPage> {
       notice: notice,
       compact: true,
       onPrimary: () {
-        if (code == 'E09' || code == 'E08' || code == 'E10') {
+        if (code == 'E413' || code == 'E09' || code == 'E08' || code == 'E10') {
           Navigator.of(
             context,
           ).push(MaterialPageRoute(builder: (_) => AiSettingsPage(slf: slf)));
@@ -783,7 +786,11 @@ class _ReviewPageState extends State<ReviewPage> {
           _extract();
         }
       },
-      onSecondary: _needsTranscribe ? _transcribe : null,
+      onSecondary: code == 'E413'
+          ? null
+          : _needsTranscribe
+          ? _transcribe
+          : null,
     );
   }
 

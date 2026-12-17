@@ -1,5 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:http/io_client.dart';
+
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -11,6 +16,15 @@ import 'probe_audio.dart';
 
 /// 服务配置（设置页写入 app_settings，密钥写入安全存储）
 class ServiceConfig {
+  static const experience = ServiceConfig(
+    provider: 'experience',
+    baseUrl: 'https://218.197.118.44/dream-api/v1',
+    chatModel: 'deepseek-flash',
+    embeddingModel: '',
+    asrModel: 'FunAudioLLM/SenseVoiceSmall',
+  );
+  bool get isExperience => provider == 'experience';
+
   const ServiceConfig({
     required this.provider,
     required this.baseUrl,
@@ -75,7 +89,8 @@ class ServiceConfig {
   }
 
   String get label => switch (provider) {
-    'trial' => '开发者体验网关',
+    'experience' => '开发者免费体验',
+    'trial' => '自建体验码网关',
     'mock' => '离线模拟服务（本机）',
     'deepseek' => 'DeepSeek',
     'openai-compatible' => 'OpenAI 兼容服务',
@@ -227,6 +242,71 @@ class AiClient {
     return Uri.parse('$base$path');
   }
 
+  // This dedicated trust store applies only to our three fixed URLs.
+  // No token or self-supplied key can cross between the two transports.
+  Future<http.Response> _dispatch(
+    http.BaseRequest request,
+    Duration timeout,
+    ServiceConfig cfg,
+  ) async {
+    request.followRedirects = false;
+    final auth = request.headers['Authorization'] ?? '';
+    final base = ServiceConfig.experience.baseUrl;
+    final install = RegExp(r'^Bearer da1_[a-f0-9]{64}$').hasMatch(auth);
+    if (!cfg.isExperience) {
+      if (install || request.url.origin == Uri.parse(base).origin)
+        throw AiException(AiErrorCode.revoked);
+      return _client
+          .send(request)
+          .then(http.Response.fromStream)
+          .timeout(timeout);
+    }
+    if (!install ||
+        cfg.baseUrl != base ||
+        cfg.effectiveAsrBaseUrl != base ||
+        !{
+          '$base/chat/completions',
+          '$base/audio/transcriptions',
+          '$base/quota',
+        }.contains(request.url.toString())) {
+      throw AiException(AiErrorCode.revoked);
+    }
+    final asset = await rootBundle.load('assets/dream-gateway.pem');
+    final context = SecurityContext(withTrustedRoots: false)
+      ..setTrustedCertificatesBytes(
+        asset.buffer.asUint8List(asset.offsetInBytes, asset.lengthInBytes),
+      );
+    final transport = IOClient(
+      HttpClient(context: context)
+        ..connectionTimeout = const Duration(seconds: 12),
+    );
+    try {
+      return await transport
+          .send(request)
+          .then(http.Response.fromStream)
+          .timeout(timeout);
+    } finally {
+      transport.close();
+    }
+  }
+
+  /// An explicit, non-billable balance check. No dream, audio or archive data.
+  Future<({int text, int audio, String day})> experienceQuota(
+    String token,
+  ) async {
+    const cfg = ServiceConfig.experience;
+    final req = http.Request('POST', _endpoint(cfg, '/quota'))
+      ..headers.addAll(_headers(token));
+    final resp = await _dispatch(req, const Duration(seconds: 15), cfg);
+    _ensureOk(resp);
+    final obj = jsonDecode(utf8.decode(resp.bodyBytes));
+    return (
+      text: obj['text'] as int,
+      audio: obj['audio'] as int,
+      day: obj['day'] as String,
+    );
+  }
+
   Future<http.Response> _send(
     http.BaseRequest request,
     Duration timeout,
@@ -235,11 +315,7 @@ class AiClient {
   }) async {
     await _check(scope, cfg);
     try {
-      request.followRedirects = false;
-      final response = await _client
-          .send(request)
-          .then(http.Response.fromStream)
-          .timeout(timeout);
+      final response = await _dispatch(request, timeout, cfg);
       await _check(scope, cfg);
       return response;
     } on AiException {
@@ -303,6 +379,7 @@ class AiClient {
       final req = http.Request('POST', _endpoint(cfg, '/chat/completions'))
         ..headers.addAll(_headers(apiKey))
         ..body = body;
+      if (cfg.isExperience) req.headers['X-Dream-Op'] = feature;
       final resp = await _send(req, const Duration(seconds: 60), cfg);
       _ensureOk(resp);
       try {
@@ -332,6 +409,8 @@ class AiClient {
     if (apiKey == null || apiKey.trim().isEmpty) {
       if (cfg.provider != 'mock') throw AiException(AiErrorCode.unauthorized);
     }
+    if (cfg.isExperience && audio.length > 1048576)
+      throw AiException(AiErrorCode.badResponse, status: 413);
     return _track('asr', cfg.asrModel, () async {
       final req = http.MultipartRequest(
         'POST',

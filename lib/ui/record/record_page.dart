@@ -327,6 +327,11 @@ class _RecordPageState extends State<RecordPage> with WidgetsBindingObserver {
       detail = '录音和文字保存在本机，转写已关闭';
       color = DreamColors.textDim;
       icon = Icons.lock_outline;
+    } else if (provider == 'experience') {
+      label = '开发者免费体验';
+      detail = '无需密钥 · 授权后可转写和解梦 · 点此查额度或自接 API';
+      color = DreamColors.moon;
+      icon = Icons.cloud_done_outlined;
     } else if (provider == null || provider == 'mock') {
       label = slf.isDemo ? '本地模拟' : '仅本机';
       detail = slf.isDemo ? '录音可回听，转写展示固定示例文稿' : '已保存的录音可回听，配置语音服务后可转写';
@@ -469,6 +474,7 @@ class _RecordingPageState extends State<RecordingPage> {
   String? _error;
   bool _finalizing = false;
   Duration _elapsed = Duration.zero;
+  bool _experience = false;
 
   @override
   void initState() {
@@ -502,6 +508,9 @@ class _RecordingPageState extends State<RecordingPage> {
       setState(() => _error = r.error);
       return;
     }
+    slf.jobs.config().then((cfg) {
+      if (mounted) setState(() => _experience = cfg.isExperience);
+    });
     _history.fillRange(0, 28, 0);
     _levels = rec.levels().listen((amplitude) {
       if (!mounted || rec.phase != RecorderPhase.recording) return;
@@ -712,7 +721,13 @@ class _RecordingPageState extends State<RecordingPage> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  phase == RecorderPhase.paused ? '已暂停' : '正在录音，说慢一点也可以',
+                  _experience && _elapsed.inSeconds >= 90
+                      ? '超过体验时长，仍可保存在本机'
+                      : phase == RecorderPhase.paused
+                      ? '已暂停'
+                      : _experience
+                      ? '正在录音 · 免费转写每段最多 90 秒'
+                      : '正在录音，说慢一点也可以',
                   style: DreamType.small,
                 ),
                 const Spacer(),

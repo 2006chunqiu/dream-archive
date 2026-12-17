@@ -1,7 +1,7 @@
 name: dream_archive
 description: "梦境档案员 — 醒来时先把梦说下来，稍后再校对、整理，从自己的梦里找到能回看的线索。"
 publish_to: 'none'
-version: 0.5.3+20
+version: 0.5.4+21
 
 environment:
   sdk: ^3.14.0
@@ -48,6 +48,7 @@ flutter:
     # 内置知识库快照（方案 §十二：离线可读已缓存内容）
     - assets/kb/kb_snapshot.json
     - assets/art/veil.png
+    - assets/dream-gateway.pem
     - assets/demo/
   shaders:
     - shaders/crystal.frag

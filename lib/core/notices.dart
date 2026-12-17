@@ -103,10 +103,16 @@ class DreamNotice {
     primaryAction: '检查设置',
     tone: NoticeTone.error,
   );
+  static const tooLarge = DreamNotice(
+    code: 'E413',
+    title: '内容超过服务上限',
+    body: '原稿保留在本机。体验转写每段最多 90 秒、1 MiB。可缩短内容或改用自接服务。',
+    primaryAction: '查看设置',
+  );
   static const e10 = DreamNotice(
     code: 'E10',
     title: '服务暂时不可用。',
-    body: '请稍后重试，或检查剩余额度。',
+    body: '原稿已保留。可稍后重试，或在 AI 服务设置查询体验额度、切换自接服务。',
     primaryAction: '查看设置',
     secondaryAction: '重试',
   );

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -20,6 +22,27 @@ class CredentialStore {
   final FlutterSecureStorage _storage;
   final Map<String, String> _memory = {};
   bool _secureAvailable = true;
+
+  // Independent of all self-supplied keys. One random identifier per installation.
+  Future<String>? _pending;
+  Future<String> experienceKey() =>
+      _pending ??= _installation().whenComplete(() => _pending = null);
+
+  Future<String> _installation() async {
+    const name = 'dream_experience_install_1';
+    final saved = await read(name);
+    if (saved != null && RegExp(r'^da1_[0-9a-f]{64}$').hasMatch(saved))
+      return saved;
+    final rng = Random.secure();
+    final id =
+        'da1_' +
+        List.generate(
+          32,
+          (_) => rng.nextInt(256).toRadixString(16).padLeft(2, '0'),
+        ).join();
+    await write(name, id);
+    return id;
+  }
 
   static const String apiKeyKey = 'ai_api_key';
   static const String asrKeyKey = 'asr_api_key';

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../sculpture.dart';
 
 import 'package:flutter/material.dart';
@@ -48,8 +50,14 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
   ConnectivityResult? _textResult;
   ConnectivityResult? _asrResult;
 
+  String? _balance;
+  ServiceConfig? _personal;
+  String? _ownText, _ownAsr;
+  bool get _experience => _provider == 'experience';
+
   static const _providers = {
-    'trial': '开发者限额体验',
+    'experience': '开发者免费体验（免密钥）',
+    'trial': '自建网关（体验码）',
     'mock': '离线模拟服务（本机）',
     'deepseek': 'DeepSeek',
     'openai-compatible': 'OpenAI 兼容服务',
@@ -92,10 +100,35 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
 
   Future<void> _load({bool refreshConfig = true}) async {
     final cfg = await slf.jobs.config();
-    final textKey = await slf.jobs.apiKey();
-    final asrKey = cfg.provider == 'trial'
+    final textKey = cfg.isExperience ? null : await slf.jobs.apiKey();
+    final asrKey = cfg.isExperience || cfg.provider == 'trial'
         ? null
         : await slf.credentials.read(CredentialStore.asrKeyKey);
+    if (refreshConfig) {
+      _personal = null;
+      _ownText = null;
+      _ownAsr = null;
+      if (cfg.isExperience) {
+        final saved = await slf.credentials.read('personal_route');
+        if (saved != null) {
+          try {
+            final m = jsonDecode(saved) as Map<String, dynamic>;
+            _personal = ServiceConfig(
+              provider: m['provider'],
+              baseUrl: m['base_url'],
+              chatModel: m['chat_model'],
+              asrBaseUrl: m['asr_base_url'],
+              asrModel: m['asr_model'],
+              embeddingModel: m['embedding_model'],
+            );
+            _ownText = await slf.credentials.read(CredentialStore.apiKeyKey);
+            _ownAsr = await slf.credentials.read(CredentialStore.asrKeyKey);
+          } catch (_) {
+            _personal = null;
+          }
+        }
+      }
+    }
     final consents = await slf.settings.consents();
     final history = await slf.settings.consentHistory();
     final calls = await slf.settings.recentCalls(limit: 12);
@@ -121,27 +154,35 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
     });
   }
 
-  ServiceConfig get _cfg => ServiceConfig(
-    provider: _provider,
-    baseUrl: _baseUrl.text.trim(),
-    chatModel: _chatModel.text.trim().isEmpty
-        ? 'deepseek-chat'
-        : _chatModel.text.trim(),
-    embeddingModel: _embeddingModel.text.trim().isEmpty
-        ? 'dream-embed-v1'
-        : _embeddingModel.text.trim(),
-    asrModel: _asrModel.text.trim(),
-    asrBaseUrl: _asrBaseUrl.text.trim(),
-  );
+  ServiceConfig get _cfg => _experience
+      ? ServiceConfig.experience
+      : ServiceConfig(
+          provider: _provider,
+          baseUrl: _baseUrl.text.trim(),
+          chatModel: _chatModel.text.trim().isEmpty
+              ? 'deepseek-chat'
+              : _chatModel.text.trim(),
+          embeddingModel: _embeddingModel.text.trim().isEmpty
+              ? 'dream-embed-v1'
+              : _embeddingModel.text.trim(),
+          asrModel: _asrModel.text.trim(),
+          asrBaseUrl: _asrBaseUrl.text.trim(),
+        );
 
-  String? _textKey(ServiceConfig cfg) => _keyCtrl.text.trim().isNotEmpty
+  String? _textKey(ServiceConfig cfg) => cfg.isExperience
+      ? null
+      : _keyCtrl.text.trim().isNotEmpty
       ? _keyCtrl.text.trim()
       : cfg.provider == _savedConfig?.provider &&
             ServiceConfig.sameOrigin(_savedConfig?.baseUrl ?? '', cfg.baseUrl)
       ? _savedKey
+      : cfg.provider == _personal?.provider &&
+            ServiceConfig.sameOrigin(_personal!.baseUrl, cfg.baseUrl)
+      ? _ownText
       : null;
 
-  String? _audioKey(ServiceConfig cfg) => cfg.provider == 'trial'
+  String? _audioKey(ServiceConfig cfg) =>
+      cfg.isExperience || cfg.provider == 'trial'
       ? null
       : _asrKeyCtrl.text.trim().isNotEmpty
       ? _asrKeyCtrl.text.trim()
@@ -150,6 +191,12 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
           cfg.effectiveAsrBaseUrl,
         )
       ? _savedAsrKey
+      : cfg.provider == _personal?.provider &&
+            ServiceConfig.sameOrigin(
+              _personal!.effectiveAsrBaseUrl,
+              cfg.effectiveAsrBaseUrl,
+            )
+      ? _ownAsr
       : null;
 
   Future<void> _save() async {
@@ -195,9 +242,21 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
             entry.value as String?,
           );
         }
-        if (cfg.provider == 'trial') {
+        if (cfg.isExperience) {
+          if (previous != null &&
+              const {
+                'deepseek',
+                'openai-compatible',
+              }.contains(previous.provider)) {
+            await slf.credentials.write(
+              'personal_route',
+              jsonEncode(previous.toJson()),
+            );
+          }
+        } else if (cfg.provider == 'trial') {
           await _saveCredential('trial_token', textKey);
         } else {
+          await slf.credentials.delete('personal_route');
           await _saveCredential(CredentialStore.apiKeyKey, textKey);
           await _saveCredential(CredentialStore.asrKeyKey, asrKey);
           await slf.credentials.delete('trial_token');
@@ -311,7 +370,7 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
               children: [
                 _providerSection(),
                 const SizedBox(height: 20),
-                _keySection(),
+                if (_experience) _experienceSection() else _keySection(),
                 const SizedBox(height: 20),
                 _consentSection(),
                 const SizedBox(height: 20),
@@ -356,6 +415,7 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
                   final preset = _providerPresets[next];
                   setState(() {
                     _provider = next;
+                    _balance = null;
                     _keyCtrl.clear();
                     _asrKeyCtrl.clear();
                     _asrBaseUrl.clear();
@@ -370,79 +430,174 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
                       _chatModel.text = preset['chat'] ?? '';
                       _asrModel.text = preset['asr'] ?? '';
                     }
+                    final own = _personal;
+                    if (own != null && next == own.provider) {
+                      _baseUrl.text = own.baseUrl;
+                      _chatModel.text = own.chatModel;
+                      _asrModel.text = own.asrModel;
+                      _asrBaseUrl.text = own.asrBaseUrl ?? '';
+                      _embeddingModel.text = own.embeddingModel;
+                    }
                   });
                 },
               ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _baseUrl,
-                keyboardType: TextInputType.url,
-                autocorrect: false,
-                decoration: const InputDecoration(
-                  labelText: '服务地址（OpenAI 兼容，含 /v1）',
-                  hintText: 'http://10.0.2.2:8787/v1',
-                ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _chatModel,
-                readOnly: _provider == 'trial',
-                autocorrect: false,
-                decoration: const InputDecoration(labelText: '文本模型'),
-              ),
-              if (_provider == 'deepseek' ||
-                  _provider == 'openai-compatible') ...[
+              if (!_experience) ...[
                 const SizedBox(height: 12),
-                TextButton.icon(
-                  onPressed: _saving || _testing
-                      ? null
-                      : () {
-                          setState(() {
-                            if (!ServiceConfig.sameOrigin(
-                              _asrBaseUrl.text,
-                              'https://api.siliconflow.cn/v1',
-                            )) {
-                              _asrKeyCtrl.clear();
-                            }
-                            _asrBaseUrl.text = 'https://api.siliconflow.cn/v1';
-                            _asrModel.text = 'FunAudioLLM/SenseVoiceSmall';
-                            _asrResult = null;
-                          });
-                        },
-                  icon: const Icon(Icons.mic_none, size: 18),
-                  label: const Text('填入硅基流动语音配置'),
+                TextField(
+                  controller: _baseUrl,
+                  keyboardType: TextInputType.url,
+                  autocorrect: false,
+                  decoration: const InputDecoration(
+                    labelText: '服务地址（OpenAI 兼容，含 /v1）',
+                    hintText: 'http://10.0.2.2:8787/v1',
+                  ),
                 ),
-                const Text('语音密钥单独填写。仅用文字解梦时可跳过。', style: DreamType.small),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _chatModel,
+                  readOnly: _provider == 'trial',
+                  autocorrect: false,
+                  decoration: const InputDecoration(labelText: '文本模型'),
+                ),
+                if (_provider == 'deepseek' ||
+                    _provider == 'openai-compatible') ...[
+                  const SizedBox(height: 12),
+                  TextButton.icon(
+                    onPressed: _saving || _testing
+                        ? null
+                        : () {
+                            setState(() {
+                              if (!ServiceConfig.sameOrigin(
+                                _asrBaseUrl.text,
+                                'https://api.siliconflow.cn/v1',
+                              )) {
+                                _asrKeyCtrl.clear();
+                              }
+                              _asrBaseUrl.text =
+                                  'https://api.siliconflow.cn/v1';
+                              _asrModel.text = 'FunAudioLLM/SenseVoiceSmall';
+                              _asrResult = null;
+                            });
+                          },
+                    icon: const Icon(Icons.mic_none, size: 18),
+                    label: const Text('填入硅基流动语音配置'),
+                  ),
+                  const Text('语音密钥单独填写。仅用文字解梦时可跳过。', style: DreamType.small),
+                ],
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _asrModel,
+                  readOnly: _provider == 'trial',
+                  autocorrect: false,
+                  decoration: const InputDecoration(labelText: '语音转写模型'),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _asrBaseUrl,
+                  enabled: _provider != 'trial',
+                  keyboardType: TextInputType.url,
+                  autocorrect: false,
+                  decoration: const InputDecoration(
+                    labelText: '语音服务地址',
+                    helperText: '留空时将使用文本服务地址',
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _embeddingModel,
+                  readOnly: _provider == 'trial',
+                  autocorrect: false,
+                  decoration: const InputDecoration(
+                    labelText: '向量模型（可选，用于云端精排）',
+                  ),
+                ),
               ],
-              const SizedBox(height: 12),
-              TextField(
-                controller: _asrModel,
-                readOnly: _provider == 'trial',
-                autocorrect: false,
-                decoration: const InputDecoration(labelText: '语音转写模型'),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _asrBaseUrl,
-                enabled: _provider != 'trial',
-                keyboardType: TextInputType.url,
-                autocorrect: false,
-                decoration: const InputDecoration(
-                  labelText: '语音服务地址',
-                  helperText: '留空时将使用文本服务地址',
-                ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _embeddingModel,
-                readOnly: _provider == 'trial',
-                autocorrect: false,
-                decoration: const InputDecoration(labelText: '向量模型（可选，用于云端精排）'),
-              ),
             ],
           ),
         ),
       ],
+    );
+  }
+
+  Future<void> _queryBalance() async {
+    setState(() {
+      _testing = true;
+      _balance = null;
+    });
+    try {
+      final id = await slf.credentials.experienceKey();
+      final left = await slf.client.experienceQuota(id);
+      if (mounted && _experience)
+        setState(
+          () => _balance =
+              '${left.day} 可用额度\n文本剩 ${left.text} 次 · 转写剩 ${left.audio} 次',
+        );
+    } catch (_) {
+      if (mounted && _experience)
+        setState(() => _balance = '暂时无法查询，请检查网络后重试。未扣除额度。');
+    } finally {
+      if (mounted) setState(() => _testing = false);
+    }
+  }
+
+  Widget _experienceSection() {
+    final saved = _savedConfig?.isExperience == true;
+    return DCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text('每日体验额度', style: DreamType.section),
+          const SizedBox(height: 12),
+          for (final row in const [
+            (Icons.auto_awesome_outlined, 'DeepSeek 文本', '12 次'),
+            (Icons.mic_none_rounded, '硅基流动转写', '4 次'),
+          ])
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: Row(
+                children: [
+                  Icon(row.$1, color: DreamColors.moon, size: 20),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(row.$2, style: DreamType.body)),
+                  Text(row.$3, style: DreamType.label),
+                ],
+              ),
+            ),
+          const Divider(height: 24),
+          const Text(
+            '无需密钥。首次使用时分别授权，开发者网关会把所选文字或录音转交对应服务。录音每段最多 90 秒、1 MiB。',
+            style: DreamType.small,
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            '整理通常用 1 次文本，个性化解梦通常用 2 至 3 次。按转发请求计数，失败和重试也可能计入。',
+            style: DreamType.small,
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            '每次安装的日额度在北京时间零点重置。共享网络和全站另有上限，月额度下月恢复。可随时切换到自己的 API。',
+            style: DreamType.small,
+          ),
+          const SizedBox(height: 14),
+          if (saved) ...[
+            if (_balance != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Text(_balance!, style: DreamType.body),
+              ),
+            OutlinedButton.icon(
+              onPressed: _testing || _saving ? null : _queryBalance,
+              icon: const Icon(Icons.refresh_rounded),
+              label: Text(_testing ? '正在查询…' : '查询剩余额度'),
+            ),
+            const Text(
+              '查询只发送随机安装标识，不含梦或录音，不扣次数。网关以标识和网络地址的摘要计数。',
+              style: DreamType.small,
+            ),
+          ] else
+            const Text('点底部保存即可启用，首次使用时再授权。', style: DreamType.body),
+        ],
+      ),
     );
   }
 
@@ -473,7 +628,7 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    '已保存：${CredentialStore.mask(_savedKey)}',
+                    '已保存：${CredentialStore.mask(_textKey(_cfg))}',
                     style: DreamType.small,
                   ),
                 ],
@@ -498,7 +653,7 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
                 enableSuggestions: false,
                 decoration: InputDecoration(
                   labelText: '语音服务密钥',
-                  helperText: '已保存 ${CredentialStore.mask(_savedAsrKey)}',
+                  helperText: '已保存 ${CredentialStore.mask(_audioKey(_cfg))}',
                 ),
               ),
               const SizedBox(height: 12),
@@ -601,13 +756,14 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
           child: Column(
             children: [
               for (final (scope, title, desc) in scopes)
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  value: _consents[scope] ?? false,
-                  title: Text(title),
-                  subtitle: Text(desc, style: DreamType.small),
-                  onChanged: (v) => _toggleConsent(scope, v),
-                ),
+                if (!_experience || scope != 'embedding')
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: _consents[scope] ?? false,
+                    title: Text(title),
+                    subtitle: Text(desc, style: DreamType.small),
+                    onChanged: (v) => _toggleConsent(scope, v),
+                  ),
               const Divider(),
               Align(
                 alignment: Alignment.centerLeft,

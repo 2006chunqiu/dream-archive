@@ -465,7 +465,9 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
         if (!await ensureConsent(context, 'text') || !active()) return;
         if (!await approval(
               req,
-              '${cfg.label} · ${Uri.parse(cfg.baseUrl).origin} · ${cfg.chatModel}',
+              cfg.isExperience
+                  ? '开发者网关转交 DeepSeek，本次预计使用 2 至 3 次文本额度'
+                  : '${cfg.label} · ${Uri.parse(cfg.baseUrl).origin} · ${cfg.chatModel}',
             ) ||
             !active())
           return;
@@ -500,8 +502,10 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
                 AiErrorCode.unauthorized => '密钥或体验码无效，请检查服务设置。',
                 AiErrorCode.notConfigured => '请先配置文本模型服务。',
                 AiErrorCode.revoked => '授权或服务配置已变化，请重新确认。',
-                AiErrorCode.rateLimited ||
-                AiErrorCode.quota => '服务繁忙或额度不足，请稍后重试。',
+                AiErrorCode.rateLimited => '请求较多，请稍后再试。',
+                AiErrorCode.quota => '可用额度已用完。请在 AI 服务设置中查询体验额度，或切换自接 API。',
+                AiErrorCode.badResponse when e.status == 413 =>
+                  '本次材料过长，请减少勾选后重试。',
                 _ => '模型暂未返回可用结果，已保留你的选择。',
               }
             : '本次未完成。材料已保留，请刷新后重试。';

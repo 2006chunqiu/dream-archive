@@ -40,6 +40,31 @@ class SettingsRepository {
     }
   }
 
+  /// Select the built-in service only for untouched release defaults.
+  /// Merely enabling the route does not authorize any network request.
+  Future<void> installExperienceDefault({required bool hasOwnKeys}) async {
+    const flag = 'experience_default_v1';
+    if (await getBool(flag)) return;
+    await db.transaction(() async {
+      final saved = await allSettings();
+      if (!hasOwnKeys &&
+          saved['service_provider'] == 'mock' &&
+          saved['service_base_url'] == 'http://10.0.2.2:8787/v1' &&
+          (saved['service_asr_base_url'] ?? '').isEmpty &&
+          saved['service_chat_model'] == 'deepseek-chat' &&
+          saved['service_asr_model'] == 'whisper-1' &&
+          saved['service_embedding_model'] == 'dream-embed-v1') {
+        for (final key in (await consents()).entries) {
+          if (key.value) await revoke(key.key);
+        }
+        for (final e in ServiceConfig.experience.toJson().entries) {
+          await set('service_${e.key}', e.value as String?);
+        }
+      }
+      await setBool(flag, true);
+    });
+  }
+
   static const consentVersion = 'v0.2-2026-12';
 
   Future<String?> get(String key) async {

@@ -41,6 +41,6 @@ class InstalledVersion {
     return fallback;
   }
 
-  static String _fallbackName() => '0.5.3';
-  static int _fallbackCode() => 20;
+  static String _fallbackName() => '0.5.4';
+  static int _fallbackCode() => 21;
 }

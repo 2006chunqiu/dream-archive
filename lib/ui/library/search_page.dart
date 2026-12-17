@@ -131,6 +131,10 @@ class _SearchPageState extends State<SearchPage> {
     final kw = _last;
     final (cfg, key) = await slf.configAndKey();
     if (!mounted || token != _request) return;
+    if (cfg.isExperience) {
+      if (mounted) Crumbs.show(context, '当前使用本地搜索。云端精排需在 AI 服务设置自接向量模型。');
+      return;
+    }
     if (!await slf.settings.allows('embedding', cfg) ||
         cfg.embeddingModel.isEmpty) {
       if (mounted) setState(() => _message = '请先在 AI 服务设置里填写向量模型，并开启文本与向量授权。');

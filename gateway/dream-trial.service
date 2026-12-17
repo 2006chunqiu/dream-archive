@@ -1,0 +1,36 @@
+[Unit]
+Description=Dream Archive limited AI experience
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=dream-trial
+StateDirectoryMode=0700
+WorkingDirectory=/opt/dream-trial
+LoadCredential=chat:/etc/dream-trial/chat
+LoadCredential=asr:/etc/dream-trial/asr
+LoadCredential=pepper:/etc/dream-trial/pepper
+ExecStart=/usr/bin/python3 -B /opt/dream-trial/experience.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+LockPersonality=yes
+TasksMax=32
+MemoryMax=192M
+LimitCORE=0
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
