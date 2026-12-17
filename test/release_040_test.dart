@@ -29,7 +29,7 @@ void main() {
       await kb.close();
     });
     test('每个概念都有发布内容，每张卡都有出处', () async {
-      expect((await kb.stats())['cards'], 332);
+      expect((await kb.stats())['cards'], 362);
       final cards = await kb.search('', limit: 400);
       expect(cards.map((v) => v.card.conceptId).toSet().length, 160);
       for (final h in cards) {

@@ -195,6 +195,16 @@ void main() {
       throwsFormatException,
     );
   });
+  test('第一场只选本梦，不引入后来的旧梦、画像、未选打点或资料', () async {
+    final p = await archive.load(48);
+    expect(p.profileCount, 0);
+    expect(p.missingDreams, 5);
+    expect(p.missingNights, 3);
+    final req = ReadingRequest(p, {'P1'});
+    expect(req.materialSummary, '本梦 1 场');
+    expect(req.lenses.map((e) => e.id), ['story', 'ask']);
+    expect((jsonDecode(req.prompt())['材料'] as Map).keys, ['P1']);
+  });
   test('保存重开后校验数据指纹，删改旧梦或打点撤下联动解读', () async {
     for (final target in ['H1', 'D0', 'D1']) {
       final p = await archive.load(1);

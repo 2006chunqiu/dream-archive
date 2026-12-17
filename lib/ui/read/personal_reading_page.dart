@@ -401,6 +401,7 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const Text('确认本次发送内容', style: DreamType.section),
+                    Text(req.materialSummary, style: DreamType.small),
                     const SizedBox(height: 8),
                     Text(
                       '接收方 $host。先检查所选个人片段，再结合资料生成。格式错误时最多重试一次。已替换部分姓名和联系方式，仍可能含有可识别的细节。',
@@ -660,7 +661,34 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
       if (p.items['A1'] != null)
         sourceRow(p.items['A1']!, expand: true)
       else
-        InlineHint(p.summary),
+        DCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('画像积累进度', style: DreamType.section),
+              const SizedBox(height: 10),
+              for (final row in [
+                ('此前的梦', p.profileCount, 5),
+                ('不同夜晚', p.nights, 3),
+              ]) ...[
+                Text(
+                  '${row.$1}    ${row.$2} / ${row.$3}',
+                  style: DreamType.small,
+                ),
+                const SizedBox(height: 5),
+                LinearProgressIndicator(
+                  value: (row.$2 / row.$3).clamp(0.0, 1.0),
+                  borderRadius: BorderRadius.circular(5),
+                  minHeight: 6,
+                  color: DreamColors.moon,
+                  backgroundColor: DreamColors.raised,
+                ),
+                const SizedBox(height: 10),
+              ],
+              Text(p.nextStep, style: DreamType.small),
+            ],
+          ),
+        ),
       ...heading('同夜经历', '只取 ${p.anchor.night} 的打点。醒后补记会单独标明。'),
       if (p.items['D0'] != null)
         sourceRow(p.items['D0']!, expand: true)
@@ -716,6 +744,8 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
         ],
       ),
       const SizedBox(height: 10),
+      Text('本次材料　${req.materialSummary}', style: DreamType.small),
+      const SizedBox(height: 8),
       const InlineHint('这些看法可由你自行判断。点每段下方的来源，核对原梦、打点、统计或资料原文。'),
       const SizedBox(height: 14),
       // Put the cross-source reading before the individual observations.
@@ -877,6 +907,46 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
                               )
                             : const SizedBox.shrink(),
                       ),
+                    DCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            p.profileCount == 0 ? '从第一场梦开始' : '本次选材',
+                            style: DreamType.section,
+                          ),
+                          const SizedBox(height: 8),
+                          Text(req.materialSummary, style: DreamType.body),
+                          if (!p.items.containsKey('A1')) ...[
+                            const SizedBox(height: 8),
+                            const Text(
+                              '可以先看看画面与感受，再回答一个问题。同夜打点和有出处的资料都可选，暂不归纳长期规律。',
+                              style: DreamType.small,
+                            ),
+                          ],
+                          Wrap(
+                            spacing: 10,
+                            children: [
+                              TextButton(
+                                onPressed: running
+                                    ? null
+                                    : () => setState(() => chosen = {'P1'}),
+                                child: const Text('只选本梦'),
+                              ),
+                              TextButton(
+                                onPressed: running
+                                    ? null
+                                    : () => setState(
+                                        () => chosen = {...p.recommended},
+                                      ),
+                                child: const Text('恢复推荐'),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
                     ...materials(p),
                   ],
                 ],

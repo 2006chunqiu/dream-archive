@@ -57,7 +57,7 @@ class KnowledgeBootstrap {
         _version = rows.isEmpty ? null : rows.first['value'] as String?;
         kb.releaseVersion = _version;
         // 内置图谱升级，同时保留原有卡片编号和个人收藏。线上版本仍按发布编号管理。
-        if ((_version == null || _version!.compareTo('2026.12.16-a') < 0) &&
+        if ((_version == null || _version!.compareTo('2026.12.17-b') < 0) &&
             await kb.installedReleaseNumber() == 0) {
           final upgraded = await reloadFromAsset();
           if (!upgraded.ok) _error = upgraded.error;

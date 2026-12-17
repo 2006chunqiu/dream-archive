@@ -123,6 +123,17 @@ class ReadingPlan {
         .toString();
   }
 
+  int get missingDreams => (5 - profileCount).clamp(0, 5);
+  int get missingNights => (3 - nights).clamp(0, 3);
+  String get nextStep {
+    final need = [
+      if (missingDreams > 0) '$missingDreams 场梦',
+      if (missingNights > 0) '$missingNights 个不同夜晚',
+    ];
+    if (need.isEmpty) return '可以对照已有画像，也可取消勾选。';
+    return '所选时段还缺${need.join("、")}。只统计这场梦之前的夜晚。可以扩大时段，或先读这一场。';
+  }
+
   String get summary =>
       items['A1']?.body ??
       '样本不足。此前有 $profileCount 场梦，分布在 $nights 夜。至少 5 场、跨 3 夜才归纳画像。';

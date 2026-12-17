@@ -1,5 +1,5 @@
 {
-  "kb_version": "2026.12.16-a",
+  "kb_version": "2026.12.17-b",
   "schema_version": 1,
   "concepts": [
     {
@@ -11119,6 +11119,66 @@
       "kind": "religion_lit",
       "title": "《夜游宫·记梦寄师伯浑》",
       "institution": "维基文库 · 数字文本"
+    },
+    {
+      "id": "src_060_0",
+      "kind": "religion_lit",
+      "title": "《木蘭詩》",
+      "institution": "北朝民歌"
+    },
+    {
+      "id": "src_060_1",
+      "kind": "religion_lit",
+      "title": "《天淨沙·秋思》",
+      "institution": "马致远"
+    },
+    {
+      "id": "src_060_2",
+      "kind": "religion_lit",
+      "title": "《春望》",
+      "institution": "杜甫"
+    },
+    {
+      "id": "src_060_3",
+      "kind": "religion_lit",
+      "title": "《月夜憶舍弟》",
+      "institution": "杜甫"
+    },
+    {
+      "id": "src_060_4",
+      "kind": "religion_lit",
+      "title": "《楓橋夜泊》",
+      "institution": "张继"
+    },
+    {
+      "id": "src_060_5",
+      "kind": "religion_lit",
+      "title": "《夜雨寄北》",
+      "institution": "李商隐"
+    },
+    {
+      "id": "src_060_7",
+      "kind": "religion_lit",
+      "title": "《題都城南莊》",
+      "institution": "崔护"
+    },
+    {
+      "id": "src_060_8",
+      "kind": "religion_lit",
+      "title": "《九月九日憶山東兄弟》",
+      "institution": "王维"
+    },
+    {
+      "id": "src_060_9",
+      "kind": "religion_lit",
+      "title": "《送元二使安西》",
+      "institution": "王维"
+    },
+    {
+      "id": "src_060_10",
+      "kind": "religion_lit",
+      "title": "《逢入京使》",
+      "institution": "岑参"
     }
   ],
   "source_versions": [
@@ -11428,8 +11488,8 @@
       "authors": "庄周",
       "language": "zh",
       "url": "https://zh.wikisource.org/wiki/%E8%8E%8A%E5%AD%90%E5%85%A7%E7%AF%87%E8%A8%BB/%E5%8D%B7%E4%BA%8C",
-      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
-      "verified_at": "2026-12-14"
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "ver_lit1",
@@ -11438,8 +11498,8 @@
       "authors": "沈既济",
       "language": "zh",
       "url": "https://zh.wikisource.org/wiki/%E6%9E%95%E4%B8%AD%E8%A8%98",
-      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
-      "verified_at": "2026-12-14"
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "ver_lit2",
@@ -11448,8 +11508,8 @@
       "authors": "李公佐",
       "language": "zh",
       "url": "https://zh.wikisource.org/wiki/%E5%8D%97%E6%9F%AF%E5%A4%AA%E5%AE%88%E5%82%B3",
-      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
-      "verified_at": "2026-12-14"
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "ver_lit3",
@@ -11458,8 +11518,8 @@
       "authors": "苏轼",
       "language": "zh",
       "url": "https://zh.wikisource.org/wiki/%E6%B1%9F%E5%9F%8E%E5%AD%90_%28%E8%98%87%E8%BB%BE%29/%E6%B1%9F%E5%9F%8E%E5%AD%90_%28%E4%B9%99%E5%8D%AF%E6%AD%A3%E6%9C%88%E4%BA%8C%E5%8D%81%E6%97%A5%E5%A4%9C%E8%A8%98%E5%A4%A2%29",
-      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
-      "verified_at": "2026-12-14"
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "ver_lit4",
@@ -11468,8 +11528,8 @@
       "authors": "陆游",
       "language": "zh",
       "url": "https://zh.wikisource.org/wiki/%E5%8D%81%E4%B8%80%E6%9C%88%E5%9B%9B%E6%97%A5%E9%A3%8E%E9%9B%A8%E5%A4%A7%E4%BD%9C",
-      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
-      "verified_at": "2026-12-14"
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "ver_lit5",
@@ -11478,8 +11538,8 @@
       "authors": "李白",
       "language": "zh",
       "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E9%81%8A%E5%A4%A9%E5%A7%A5%E5%90%9F%E7%95%99%E5%88%A5",
-      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
-      "verified_at": "2026-12-14"
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "ver_lit6",
@@ -11488,8 +11548,8 @@
       "authors": "杜甫",
       "language": "zh",
       "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E6%9D%8E%E7%99%BD%E4%BA%8C%E9%A6%96",
-      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
-      "verified_at": "2026-12-14"
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "ver_lit7",
@@ -11498,8 +11558,8 @@
       "authors": "汤显祖",
       "language": "zh",
       "url": "https://zh.wikisource.org/wiki/%E7%89%A1%E4%B8%B9%E4%BA%AD/%E9%A9%9A%E5%A4%A2",
-      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
-      "verified_at": "2026-12-14"
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "ver_lit8",
@@ -11508,8 +11568,8 @@
       "authors": "苏轼",
       "language": "zh",
       "url": "https://zh.wikisource.org/wiki/%E8%A5%BF%E6%B1%9F%E6%9C%88_%28%E8%98%87%E8%BB%BE%29",
-      "license": "仅提供题录、链接和独立中文概述，原文权利归原权利人",
-      "verified_at": "2026-12-14"
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
     },
     {
       "id": "ver_sky0",
@@ -11943,6 +12003,106 @@
       "verified_at": "2026-12-16",
       "license": "古典诗词短引，仅摘录对应原句。现代导读由应用另行编写。",
       "authors": "陆游"
+    },
+    {
+      "id": "ver_060_0",
+      "source_id": "src_060_0",
+      "edition": "维基文库正文",
+      "authors": "北朝民歌",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E6%9C%A8%E8%98%AD%E8%A9%A9",
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
+    },
+    {
+      "id": "ver_060_1",
+      "source_id": "src_060_1",
+      "edition": "维基文库正文",
+      "authors": "马致远",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E6%B7%A8%E6%B2%99%C2%B7%E7%A7%8B%E6%80%9D",
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
+    },
+    {
+      "id": "ver_060_2",
+      "source_id": "src_060_2",
+      "edition": "维基文库正文",
+      "authors": "杜甫",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E6%98%A5%E6%9C%9B",
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
+    },
+    {
+      "id": "ver_060_3",
+      "source_id": "src_060_3",
+      "edition": "维基文库正文",
+      "authors": "杜甫",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E6%9C%88%E5%A4%9C%E6%86%B6%E8%88%8D%E5%BC%9F",
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
+    },
+    {
+      "id": "ver_060_4",
+      "source_id": "src_060_4",
+      "edition": "维基文库正文",
+      "authors": "张继",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E6%A5%93%E6%A9%8B%E5%A4%9C%E6%B3%8A",
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
+    },
+    {
+      "id": "ver_060_5",
+      "source_id": "src_060_5",
+      "edition": "维基文库正文",
+      "authors": "李商隐",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%9C%E9%9B%A8%E5%AF%84%E5%8C%97",
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
+    },
+    {
+      "id": "ver_060_7",
+      "source_id": "src_060_7",
+      "edition": "维基文库正文",
+      "authors": "崔护",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E9%A1%8C%E9%83%BD%E5%9F%8E%E5%8D%97%E8%8E%8A",
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
+    },
+    {
+      "id": "ver_060_8",
+      "source_id": "src_060_8",
+      "edition": "维基文库正文",
+      "authors": "王维",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E4%B9%9D%E6%9C%88%E4%B9%9D%E6%97%A5%E6%86%B6%E5%B1%B1%E6%9D%B1%E5%85%84%E5%BC%9F",
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
+    },
+    {
+      "id": "ver_060_9",
+      "source_id": "src_060_9",
+      "edition": "维基文库正文",
+      "authors": "王维",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E9%80%81%E5%85%83%E4%BA%8C%E4%BD%BF%E5%AE%89%E8%A5%BF",
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
+    },
+    {
+      "id": "ver_060_10",
+      "source_id": "src_060_10",
+      "edition": "维基文库正文",
+      "authors": "岑参",
+      "language": "zh",
+      "url": "https://zh.wikisource.org/wiki/%E9%80%A2%E5%85%A5%E4%BA%AC%E4%BD%BF",
+      "license": "古典原文节引，页面版本及许可见所列维基文库链接。",
+      "verified_at": "2026-12-17"
     }
   ],
   "passages": [
@@ -12576,73 +12736,82 @@
       "id": "pas_lit0_butterfly",
       "source_version_id": "ver_lit0",
       "locator": "篇末梦蝶一节",
-      "public_level": "summary",
+      "public_level": "excerpt",
       "summary": "故事从庄周梦见自己是蝴蝶，转向醒后对两种身份的追问。重读时可以注意，叙述的确定感在哪一刻发生了变化。",
-      "evidence_state": "verbatim"
+      "evidence_state": "verbatim",
+      "quote": "昔者庄周梦为蝴蝶，栩栩然蝴蝶也"
     },
     {
       "id": "pas_lit1_pillow",
       "source_version_id": "ver_lit1",
       "locator": "卢生入梦至梦醒",
-      "public_level": "summary",
+      "public_level": "excerpt",
       "summary": "卢生借枕入睡，在梦中经历仕途、荣辱与衰老。醒后，旅店的饭还没熟。故事用微小的日常细节提醒读者，梦内外的时间可以形成反差。",
-      "evidence_state": "verbatim"
+      "evidence_state": "verbatim",
+      "quote": "其枕青甆，而竅其兩端"
     },
     {
       "id": "pas_lit2_tree",
       "source_version_id": "ver_lit2",
       "locator": "槐树下入梦与醒后寻穴",
-      "public_level": "summary",
+      "public_level": "excerpt",
       "summary": "淳于棼在梦中进入槐安国，醒来后又在树下寻找梦中地理的对应。可以比较作者怎样利用近在身边的景物构造一个遥远世界。",
-      "evidence_state": "verbatim"
+      "evidence_state": "verbatim",
+      "quote": "尋槐下穴"
     },
     {
       "id": "pas_lit3_loss",
       "source_version_id": "ver_lit3",
       "locator": "下片小窗重逢",
-      "public_level": "summary",
+      "public_level": "excerpt",
       "summary": "词人在梦中回到故乡，见到妻子在窗前梳妆。一个寻常动作代替了大段对话。回想自己的梦时，也可以只保留最清楚的动作。",
-      "evidence_state": "verbatim"
+      "evidence_state": "verbatim",
+      "quote": "夜來幽夢忽還鄉"
     },
     {
       "id": "pas_lit4_rain",
       "source_version_id": "ver_lit4",
       "locator": "第二首末两句",
-      "public_level": "summary",
+      "public_level": "excerpt",
       "summary": "诗的视角从卧听风雨转到梦中的冰河与铁骑。声音让两幅相距很远的画面接在一起，适合用来观察梦境叙事怎样换景。",
-      "evidence_state": "verbatim"
+      "evidence_state": "verbatim",
+      "quote": "鐵馬冰河入夢來"
     },
     {
       "id": "pas_lit5_mountain",
       "source_version_id": "ver_lit5",
       "locator": "入梦、登山与惊醒",
-      "public_level": "summary",
+      "public_level": "excerpt",
       "summary": "诗人在梦里跨过湖面、登山、进入奇景，随后惊醒。把每次转场前的声音或光线标出来，能看清这段梦游的节奏。",
-      "evidence_state": "verbatim"
+      "evidence_state": "verbatim",
+      "quote": "天姥連天向天橫"
     },
     {
       "id": "pas_lit6_friend",
       "source_version_id": "ver_lit6",
       "locator": "两首诗中故人来去的段落",
-      "public_level": "summary",
+      "public_level": "excerpt",
       "summary": "杜甫在组诗中写梦见友人，从盼望相见写到担心归途。把相同人物在不同场景的动作并排读，比孤立地看一个名字更有意思。",
-      "evidence_state": "verbatim"
+      "evidence_state": "verbatim",
+      "quote": "故人入我夢"
     },
     {
       "id": "pas_lit7_garden",
       "source_version_id": "ver_lit7",
       "locator": "游园至梦中相会",
-      "public_level": "summary",
+      "public_level": "excerpt",
       "summary": "杜丽娘游园所见的春色延伸到梦中相会。阅读时可以把游园前、游园时和梦中的感受分开，看一处园景如何连接三段体验。",
-      "evidence_state": "verbatim"
+      "evidence_state": "verbatim",
+      "quote": "轉過這芍藥欄前"
     },
     {
       "id": "pas_lit8_moon",
       "source_version_id": "ver_lit8",
       "locator": "起句与中秋月色",
-      "public_level": "summary",
+      "public_level": "excerpt",
       "summary": "词中以梦比人生，又写到中秋独处与月色。整理梦境素材时，可区分睡着时经历的场景与醒后用来形容它的比喻。",
-      "evidence_state": "verbatim"
+      "evidence_state": "verbatim",
+      "quote": "月明多被雲妨"
     },
     {
       "id": "pas_sky0_stars",
@@ -14535,6 +14704,258 @@
       "summary": "梦中先有雪天拂晓的声音，所在之处却说不清。醒来后有灯、有月、有窗纸。对照两个场景可以看到，场景清晰与能说出它的位置是两回事。",
       "evidence_state": "verbatim",
       "quote": "夢遊處、不知何地"
+    },
+    {
+      "id": "pas_e60_l_door",
+      "source_version_id": "ver_060_0",
+      "locator": "归家段",
+      "public_level": "excerpt",
+      "quote": "開我東閣門，坐我西閣床",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_clothes",
+      "source_version_id": "ver_060_0",
+      "locator": "归家段",
+      "public_level": "excerpt",
+      "quote": "脫我戰時袍，著我舊時裳",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_bridge",
+      "source_version_id": "ver_060_1",
+      "locator": "第二句",
+      "public_level": "excerpt",
+      "quote": "小橋、流水、人家",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_road",
+      "source_version_id": "ver_060_1",
+      "locator": "第三句",
+      "public_level": "excerpt",
+      "quote": "古道、西風、瘦馬",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_cry",
+      "source_version_id": "ver_060_2",
+      "locator": "颔联",
+      "public_level": "excerpt",
+      "quote": "感時花濺淚，恨別鳥驚心",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_letter",
+      "source_version_id": "ver_060_2",
+      "locator": "颈联",
+      "public_level": "excerpt",
+      "quote": "家書抵萬金",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_separate",
+      "source_version_id": "ver_060_3",
+      "locator": "颈联",
+      "public_level": "excerpt",
+      "quote": "有弟皆分散",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_offline",
+      "source_version_id": "ver_060_3",
+      "locator": "尾联",
+      "public_level": "excerpt",
+      "quote": "寄書長不達",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_heat",
+      "source_version_id": "ver_060_4",
+      "locator": "第一句",
+      "public_level": "excerpt",
+      "quote": "月落烏啼霜滿天",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_candle",
+      "source_version_id": "ver_060_5",
+      "locator": "第三句",
+      "public_level": "excerpt",
+      "quote": "共剪西窗燭",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_wish",
+      "source_version_id": "ver_060_5",
+      "locator": "起句",
+      "public_level": "excerpt",
+      "quote": "君問歸期未有期",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_cave",
+      "source_version_id": "ver_lit5",
+      "locator": "登山入洞段",
+      "public_level": "excerpt",
+      "quote": "洞天石扉，訇然中開",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_wonder",
+      "source_version_id": "ver_lit5",
+      "locator": "惊醒段",
+      "public_level": "excerpt",
+      "quote": "忽魂悸以魄動，怳驚起而長嗟",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_flower",
+      "source_version_id": "ver_060_7",
+      "locator": "首联与结句",
+      "public_level": "excerpt",
+      "quote": "桃花依舊笑春風",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_backtime",
+      "source_version_id": "ver_060_7",
+      "locator": "首句",
+      "public_level": "excerpt",
+      "quote": "去年今日此門中",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_family",
+      "source_version_id": "ver_060_8",
+      "locator": "末句",
+      "public_level": "excerpt",
+      "quote": "遍插茱萸少一人",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_alone",
+      "source_version_id": "ver_060_8",
+      "locator": "起句",
+      "public_level": "excerpt",
+      "quote": "獨在異鄉",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_hotel",
+      "source_version_id": "ver_060_9",
+      "locator": "第二句",
+      "public_level": "excerpt",
+      "quote": "客舍青青柳色新",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_l_reunion",
+      "source_version_id": "ver_060_10",
+      "locator": "第三句",
+      "public_level": "excerpt",
+      "quote": "馬上相逢無紙筆",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_s_touch",
+      "source_version_id": "ver_atlas_38928535",
+      "locator": "PubMed 摘要 · PMID 38928535",
+      "public_level": "excerpt",
+      "quote": "vision was the most common sensory dream experience, followed by audition and touch",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_s_sound",
+      "source_version_id": "ver_atlas_38928535",
+      "locator": "PubMed 摘要 · PMID 38928535",
+      "public_level": "excerpt",
+      "quote": "Multisensory dreams were far more prevalent than unisensory dreams",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_s_smell",
+      "source_version_id": "ver_atlas_9885043",
+      "locator": "PubMed 摘要 · PMID 9885043",
+      "public_level": "excerpt",
+      "quote": "Olfactory and gustatory sensations occurred in approximately 1% of all dream reports",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_s_color",
+      "source_version_id": "ver_atlas_18845457",
+      "locator": "PubMed 摘要 · PMID 18845457",
+      "public_level": "excerpt",
+      "quote": "experienced more greyscale dreams than people with no such exposure",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_s_joy",
+      "source_version_id": "ver_9817817",
+      "locator": "PubMed 摘要 · PMID 9817817",
+      "public_level": "excerpt",
+      "quote": "underestimation of positive emotions in the external ratings",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_s_sadness",
+      "source_version_id": "ver_9817817",
+      "locator": "PubMed 摘要 · PMID 9817817",
+      "public_level": "excerpt",
+      "quote": "only in the case of external raters' estimates do negative emotions outweigh the positive ones",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_s_lost",
+      "source_version_id": "ver_20417102",
+      "locator": "PubMed 摘要 · PMID 20417102",
+      "public_level": "excerpt",
+      "quote": "Subjects were trained on a virtual navigation task",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_s_memory",
+      "source_version_id": "ver_20417102",
+      "locator": "PubMed 摘要 · PMID 20417102",
+      "public_level": "excerpt",
+      "quote": "Improved performance at retest was strongly associated with task-related dream imagery",
+      "summary": null,
+      "evidence_state": "verbatim"
+    },
+    {
+      "id": "pas_e60_s_recall",
+      "source_version_id": "ver_atlas_37058584",
+      "locator": "PubMed 摘要 · PMID 37058584",
+      "public_level": "excerpt",
+      "quote": "a strong and statistically significant association between task-related dreaming and memory performance",
+      "summary": null,
+      "evidence_state": "verbatim"
     }
   ],
   "cards": [
@@ -16688,6 +17109,186 @@
       "id": "verse_snow",
       "concept_id": "snow",
       "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_door",
+      "concept_id": "door",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_clothes",
+      "concept_id": "clothes",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_bridge",
+      "concept_id": "bridge",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_road",
+      "concept_id": "road",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_horse",
+      "concept_id": "horse",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_cry",
+      "concept_id": "cry",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_letter",
+      "concept_id": "letter",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_separate",
+      "concept_id": "separate",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_offline",
+      "concept_id": "offline",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_heat",
+      "concept_id": "heat",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_candle",
+      "concept_id": "candle",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_wish",
+      "concept_id": "wish",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_cave",
+      "concept_id": "cave",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_wonder",
+      "concept_id": "wonder",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_flower",
+      "concept_id": "flower",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_backtime",
+      "concept_id": "backtime",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_family",
+      "concept_id": "family",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_alone",
+      "concept_id": "alone",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_hotel",
+      "concept_id": "hotel",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_l_reunion",
+      "concept_id": "reunion",
+      "kind": "religion_lit",
+      "status": "published"
+    },
+    {
+      "id": "e60_s_touch",
+      "concept_id": "touch",
+      "kind": "science",
+      "status": "published"
+    },
+    {
+      "id": "e60_s_sound",
+      "concept_id": "sound",
+      "kind": "science",
+      "status": "published"
+    },
+    {
+      "id": "e60_s_smell",
+      "concept_id": "smell",
+      "kind": "science",
+      "status": "published"
+    },
+    {
+      "id": "e60_s_taste",
+      "concept_id": "taste",
+      "kind": "science",
+      "status": "published"
+    },
+    {
+      "id": "e60_s_color",
+      "concept_id": "color",
+      "kind": "science",
+      "status": "published"
+    },
+    {
+      "id": "e60_s_joy",
+      "concept_id": "joy",
+      "kind": "science",
+      "status": "published"
+    },
+    {
+      "id": "e60_s_sadness",
+      "concept_id": "sadness",
+      "kind": "science",
+      "status": "published"
+    },
+    {
+      "id": "e60_s_lost",
+      "concept_id": "lost",
+      "kind": "science",
+      "status": "published"
+    },
+    {
+      "id": "e60_s_memory",
+      "concept_id": "memory",
+      "kind": "science",
+      "status": "published"
+    },
+    {
+      "id": "e60_s_recall",
+      "concept_id": "recall",
+      "kind": "science",
       "status": "published"
     }
   ],
@@ -20735,6 +21336,396 @@
       "view_type": "textual",
       "lang": "zh",
       "review_note": "已对照所列数字文本与原句。限于作品叙事，供用户选择后引用。"
+    },
+    {
+      "card_id": "e60_l_door",
+      "revision": 1,
+      "title": "回家从推开门开始",
+      "statement": "木兰回家先开门、落座。若梦里出现熟悉的门，可以对比门后房间是否仍按记忆摆放。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_clothes",
+      "revision": 1,
+      "title": "换回旧衣的时刻",
+      "statement": "归来的木兰换下战袍，穿回旧衣。可比较梦中换衣前后的环境和在场的人。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_bridge",
+      "revision": 1,
+      "title": "桥边的屋子是谁的",
+      "statement": "小桥、水流与人家并列在同一个近景中。可以回想自己当时在桥上、岸边，还是屋里。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_road",
+      "revision": 1,
+      "title": "路上的风与同行者",
+      "statement": "诗句把道路、迎面的风和马排在一起。回忆路程时可以先描述周遭细节，再考虑要去哪里。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_horse",
+      "revision": 1,
+      "title": "看见马，还是骑着马",
+      "statement": "这三个并列的意象并未写明骑乘动作。核对梦中所见与自己做过的动作，避免替记忆添加细节。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_cry",
+      "revision": 1,
+      "title": "眼泪与眼前的景色",
+      "statement": "花鸟和泪水在诗里并置。回想梦境时，先记下流泪前最后看到的画面，保留感受的多种可能。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_letter",
+      "revision": 1,
+      "title": "一封信的重量",
+      "statement": "诗中家书被赋予极高的价值。可以对照梦里等待消息、拆开信件或读到内容的那一刻。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_separate",
+      "revision": 1,
+      "title": "散在不同地方的人",
+      "statement": "诗中亲人分散。若梦里出现告别，可以分辨梦里亲眼看到的离开和醒来后才想起的分别。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_offline",
+      "revision": 1,
+      "title": "信一直没有到达",
+      "statement": "写信与抵达在诗中被分开。回忆失联的梦时，可以问消息卡在发出、送达还是得到回应。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_heat",
+      "revision": 1,
+      "title": "霜落时听见了什么",
+      "statement": "诗里月落、乌啼与霜同时出现。可分开描述看到的环境和身体实际感觉到的温度。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_candle",
+      "revision": 1,
+      "title": "一起剪烛的愿望",
+      "statement": "剪烛是诗中设想的重聚场景。可区分梦里已经发生的相聚与盼望发生的画面。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_wish",
+      "revision": 1,
+      "title": "迟迟未定的归期",
+      "statement": "对方问归期，回答仍未确定。若梦里在等待，可以分开记下约好的时间和自己估计的时间。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_cave",
+      "revision": 1,
+      "title": "声音把空间打开",
+      "statement": "诗里石门伴随巨响开启。试着对照梦中的明暗与声音，找出场景转换的第一处细节。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_wonder",
+      "revision": 1,
+      "title": "惊醒前后的两种感觉",
+      "statement": "诗句把突然惊动和醒来叹息连在一起。可核对惊动来自梦内的事物还是醒后才听到的声音。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_flower",
+      "revision": 1,
+      "title": "仍然开花的地方",
+      "statement": "诗里再次到访时桃花仍在。可回想熟悉的地方有哪些细节依旧，有哪些人已经不同。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_backtime",
+      "revision": 1,
+      "title": "回到同一天",
+      "statement": "诗人以同一处门和同一日历时刻回望去年。对照梦境可以区分时间重来与地点重现。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_family",
+      "revision": 1,
+      "title": "家人里面少了谁",
+      "statement": "诗人设想亲人相聚时少了自己。若梦里家人聚在一起，可留意自己是参与者还是旁观者。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_alone",
+      "revision": 1,
+      "title": "身在异乡的视角",
+      "statement": "诗中孤身在外的视角可供比较。可以区分一个人待着、置身陌生环境和感到孤独。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_hotel",
+      "revision": 1,
+      "title": "旅店外的清晨",
+      "statement": "诗的送行场景写到客舍与柳色。回想临时停留的梦时，可以留意窗外景色给出的时间线索。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_l_reunion",
+      "revision": 1,
+      "title": "相逢时来不及写下的话",
+      "statement": "诗中的偶遇发生在马上，身边没有纸笔。若梦中短暂相见，最想传达的那句话是否已经说完？",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "作品场景仅作文学对读，无固定寓意，不能据此预测。",
+      "scope": "古典文学中的场景与叙述",
+      "view_type": "textual",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_s_touch",
+      "revision": 1,
+      "title": "触觉排在画面和声音之后",
+      "statement": "这组居家日记中，视觉最常被报告，听觉和触觉随后。回想时可以把手碰到的材质与眼前画面分开记。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "研究样本与方法有边界。只能说明群体背景，不能推定个人原因。",
+      "scope": "论文摘要中的研究观察",
+      "view_type": "background",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_s_sound",
+      "revision": 1,
+      "title": "声音和画面可以一同出现",
+      "statement": "这组日记中多感官体验比单一感官更常见。试着核对一句话、脚步声和画面的先后顺序。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "研究样本与方法有边界。只能说明群体背景，不能推定个人原因。",
+      "scope": "论文摘要中的研究观察",
+      "view_type": "background",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_s_smell",
+      "revision": 1,
+      "title": "提到物体和闻到味道的差别",
+      "statement": "这组居家报告很少明确写出嗅觉和味觉。看到花与闻见花香可分别记录。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "研究样本与方法有边界。只能说明群体背景，不能推定个人原因。",
+      "scope": "论文摘要中的研究观察",
+      "view_type": "background",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_s_taste",
+      "revision": 1,
+      "title": "吃东西时尝到味道了吗",
+      "statement": "这组报告中直接写到味觉或嗅觉的比例很低。可以分开记下食物的样子、咀嚼动作与实际味道。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "研究样本与方法有边界。只能说明群体背景，不能推定个人原因。",
+      "scope": "论文摘要中的研究观察",
+      "view_type": "background",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_s_color",
+      "revision": 1,
+      "title": "没有颜色，还是记不清颜色",
+      "statement": "研究按早年接触黑白媒介的情况对照两组，报告灰度梦的情况有差异。记录时把没有颜色和没留意颜色分开。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "研究样本与方法有边界。只能说明群体背景，不能推定个人原因。",
+      "scope": "论文摘要中的研究观察",
+      "view_type": "background",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_s_joy",
+      "revision": 1,
+      "title": "谁来判断梦里的感受",
+      "statement": "这项日记研究发现，外部评分者会低估积极感受。即使场景看似紧张，也应先听记录者如何描述当时的心情。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "研究样本与方法有边界。只能说明群体背景，不能推定个人原因。",
+      "scope": "论文摘要中的研究观察",
+      "view_type": "background",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_s_sadness",
+      "revision": 1,
+      "title": "情节和自评分开记录",
+      "statement": "在这组记录中，只有外部评判的消极情绪占比更高。可对照自己梦中与醒来后的感受，保留差异。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "研究样本与方法有边界。只能说明群体背景，不能推定个人原因。",
+      "scope": "论文摘要中的研究观察",
+      "view_type": "background",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_s_lost",
+      "revision": 1,
+      "title": "在梦里重走白天的路线",
+      "statement": "研究让参与者练习虚拟导航，再考察午睡中的相关梦。若白天走过新路线，可比较梦中岔路的相同点与变化。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "研究样本与方法有边界。只能说明群体背景，不能推定个人原因。",
+      "scope": "论文摘要中的研究观察",
+      "view_type": "background",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_s_memory",
+      "revision": 1,
+      "title": "午睡里出现刚学的任务",
+      "statement": "虚拟导航实验中，午睡时梦到相关任务与复测进步有关联。不能据此凭一场梦预测个人成绩。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "研究样本与方法有边界。只能说明群体背景，不能推定个人原因。",
+      "scope": "论文摘要中的研究观察",
+      "view_type": "background",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
+    },
+    {
+      "card_id": "e60_s_recall",
+      "revision": 1,
+      "title": "醒后记得哪些学习片段",
+      "statement": "汇总研究发现梦到学习任务与记忆表现相关。可以对照练习内容与醒来记得的细节，不将相关性解释为原因。",
+      "lang": "zh",
+      "applies": "原梦有相关细节时，先对照亲历，再看出处。",
+      "limits": "研究样本与方法有边界。只能说明群体背景，不能推定个人原因。",
+      "scope": "论文摘要中的研究观察",
+      "view_type": "background",
+      "reviewed_at": "2026-12-17",
+      "review_note": "核对所列原句与定位。延伸问题由编辑编写。"
     }
   ],
   "card_evidence": [
@@ -22759,6 +23750,216 @@
       "revision": 1,
       "passage_id": "pas_verse_snow",
       "evidence_role": "support"
+    },
+    {
+      "card_id": "e60_l_door",
+      "revision": 1,
+      "passage_id": "pas_e60_l_door",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_clothes",
+      "revision": 1,
+      "passage_id": "pas_e60_l_clothes",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_bridge",
+      "revision": 1,
+      "passage_id": "pas_e60_l_bridge",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_road",
+      "revision": 1,
+      "passage_id": "pas_e60_l_road",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_horse",
+      "revision": 1,
+      "passage_id": "pas_e60_l_road",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_cry",
+      "revision": 1,
+      "passage_id": "pas_e60_l_cry",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_letter",
+      "revision": 1,
+      "passage_id": "pas_e60_l_letter",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_separate",
+      "revision": 1,
+      "passage_id": "pas_e60_l_separate",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_offline",
+      "revision": 1,
+      "passage_id": "pas_e60_l_offline",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_heat",
+      "revision": 1,
+      "passage_id": "pas_e60_l_heat",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_candle",
+      "revision": 1,
+      "passage_id": "pas_e60_l_candle",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_wish",
+      "revision": 1,
+      "passage_id": "pas_e60_l_wish",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_cave",
+      "revision": 1,
+      "passage_id": "pas_e60_l_cave",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_wonder",
+      "revision": 1,
+      "passage_id": "pas_e60_l_wonder",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_flower",
+      "revision": 1,
+      "passage_id": "pas_e60_l_flower",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_backtime",
+      "revision": 1,
+      "passage_id": "pas_e60_l_backtime",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_family",
+      "revision": 1,
+      "passage_id": "pas_e60_l_family",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_alone",
+      "revision": 1,
+      "passage_id": "pas_e60_l_alone",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_hotel",
+      "revision": 1,
+      "passage_id": "pas_e60_l_hotel",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_l_reunion",
+      "revision": 1,
+      "passage_id": "pas_e60_l_reunion",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_s_touch",
+      "revision": 1,
+      "passage_id": "pas_e60_s_touch",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_s_sound",
+      "revision": 1,
+      "passage_id": "pas_e60_s_sound",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_s_smell",
+      "revision": 1,
+      "passage_id": "pas_e60_s_smell",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_s_taste",
+      "revision": 1,
+      "passage_id": "pas_e60_s_smell",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_s_color",
+      "revision": 1,
+      "passage_id": "pas_e60_s_color",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_s_joy",
+      "revision": 1,
+      "passage_id": "pas_e60_s_joy",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_s_sadness",
+      "revision": 1,
+      "passage_id": "pas_e60_s_sadness",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_s_lost",
+      "revision": 1,
+      "passage_id": "pas_e60_s_lost",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_s_memory",
+      "revision": 1,
+      "passage_id": "pas_e60_s_memory",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
+    },
+    {
+      "card_id": "e60_s_recall",
+      "revision": 1,
+      "passage_id": "pas_e60_s_recall",
+      "evidence_role": "support",
+      "editor_note": "原句支持资料背景，个人联想由读者判断。"
     }
   ],
   "edges": [

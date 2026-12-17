@@ -382,7 +382,7 @@ class _MePageState extends State<MePage> {
                 _SettingsTile(
                   icon: Icons.rate_review_outlined,
                   title: '试用反馈',
-                  subtitle: '记录体验，在本机预览与复制',
+                  subtitle: '匿名填写、分次保留、核对后复制',
                   trailing: '填写',
                   onTap: () => Navigator.push(
                     context,

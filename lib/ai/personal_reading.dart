@@ -31,6 +31,16 @@ class ReadingRequest {
       verified.where((e) => e.card!.kind == 'science').firstOrNull ??
       verified.where((e) => e.card!.kind == 'religion_lit').firstOrNull ??
       verified.firstOrNull;
+  String get materialSummary => [
+    '本梦 1 场',
+    if (history.isNotEmpty) '旧梦 ${history.length} 场',
+    if (sources.containsKey('A1')) '画像统计',
+    if (sources.containsKey('D0')) '同夜打点',
+    if (previousDays.isNotEmpty) '旧打点 ${previousDays.length} 份',
+    if (verified.isNotEmpty) '原文对照 ${verified.length} 张',
+    if (cards.length > verified.length)
+      '提问参考 ${cards.length - verified.length} 张',
+  ].join('、');
   String get bridge => [
     '综合段用100至160字，把下面每条线索编织成一个连贯的假说。不要罗列或只写来源编号。',
     '从本梦的一处动作出发，',

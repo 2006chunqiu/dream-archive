@@ -16,6 +16,33 @@ void main() {
   tearDownAll(() async {
     await kb.close();
   });
+  test('新版可定位的资料保留来源、摘句、使用范围和提问边界', () async {
+    final rows = await kb.search('', limit: 800);
+    final added = rows
+        .map((h) => h.card)
+        .where((c) => c.id.startsWith('e60_'))
+        .toList();
+    expect(added, hasLength(30));
+    for (final c in added) {
+      expect(c.canSupportAiClaim, true);
+      expect(c.evidences.single.canonicalUrl, startsWith('https://'));
+      expect(c.evidences.single.quote, isNotEmpty);
+      expect(c.evidences.single.locator, isNotEmpty);
+      expect(c.limits, isNotEmpty);
+    }
+    final direct = rows.where((h) => h.card.canSupportAiClaim);
+    expect(direct, hasLength(70));
+    expect(direct.map((h) => h.card.conceptId).toSet(), hasLength(59));
+    for (final h in direct) {
+      expect(
+        h.card.evidences.any(
+          (e) => e.role == 'support' && (e.quote ?? '').trim().isNotEmpty,
+        ),
+        true,
+        reason: h.card.id,
+      );
+    }
+  });
   test('七个主题都可以独立浏览，每个词条有唯一情境解读、两种情境、回想问题和连边', () async {
     const expected = {
       'image': 48,
