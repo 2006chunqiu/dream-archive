@@ -7,6 +7,7 @@ import 'motif_words.dart';
 class ProfileDream {
   ProfileDream(Map<String, Object?> r)
     : id = r['id'] as int,
+      revision = r['revision'] as int? ?? 1,
       night = r['night_date'] as String,
       title = (r['title'] as String?)?.trim() ?? '',
       text = (r['body'] as String?)?.trim() ?? '',
@@ -20,7 +21,7 @@ class ProfileDream {
       interrupted = r['is_interrupted'] == 1,
       lucid = r['is_lucid'] == 1,
       nightmare = r['is_nightmare'] == 1;
-  final int id;
+  final int id, revision;
   final String night, title, text, highlight;
   final Mood? mood;
   final int? intensity, stress;
@@ -162,7 +163,7 @@ class DreamProfile {
     final archive = await db.transaction(() async {
       final rows = await db.query(
         '''
-     SELECT d.id,d.title,d.night_date,coalesce(d.transcript_clean,d.transcript_raw) AS body,
+     SELECT d.id,d.revision,d.title,d.night_date,coalesce(d.transcript_clean,d.transcript_raw) AS body,
        d.mood,d.mood_intensity,d.is_lucid,d.is_nightmare,d.is_interrupted,p.stress,p.caffeine,p.exercise,p.highlight_emotion,
        coalesce(nullif(p.highlight,''),p.day_residue) AS day
      FROM dreams d LEFT JOIN pre_sleep_logs p ON p.log_date=d.night_date

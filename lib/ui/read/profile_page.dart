@@ -1,3 +1,5 @@
+import 'personal_reading_page.dart';
+
 import 'dart:math' as math;
 
 import 'world.dart';
@@ -437,6 +439,8 @@ class _ProfilePageState extends State<ProfilePage> {
             icon: const Icon(Icons.public_rounded),
             label: const Text('进入我的梦境世界'),
           ),
+          const SizedBox(height: 10),
+          const ReadingEntry(),
           if (p.enough &&
               recent != null &&
               p.topFeeling.length >= 2 &&

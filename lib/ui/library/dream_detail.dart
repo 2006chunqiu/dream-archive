@@ -13,6 +13,7 @@ import '../../services/app_scope.dart';
 import '../common.dart';
 import '../create/dream_create.dart';
 import '../read/multi_lens_page.dart';
+import '../read/personal_reading_page.dart';
 import '../read/read_page.dart';
 import '../record/draft_flow.dart';
 import '../record/pre_sleep_page.dart';
@@ -255,7 +256,7 @@ class _DreamDetailPageState extends State<DreamDetailPage> {
               ),
             ),
             if (_observations.isEmpty)
-              const InlineHint('可以从“多视角观察”或“反问式解梦”开始；观察只引用这场梦的原话。')
+              const InlineHint('点下方「解梦」对照画像、旧梦与打点。综合解读保存在解梦页，单场观察列在这里。')
             else
               for (final o in _observations) ...[
                 _ObservationTile(interp: o),
@@ -529,8 +530,12 @@ class _DreamDetailPageState extends State<DreamDetailPage> {
             const SizedBox(width: 8),
             Expanded(
               child: FilledButton(
-                onPressed: () => _push(MultiLensPage(dreamId: d.id)),
-                child: const Text('观察'),
+                onPressed: () => _push(
+                  d.isSample
+                      ? MultiLensPage(dreamId: d.id)
+                      : PersonalReadingPage(dreamId: d.id),
+                ),
+                child: Text(d.isSample ? '观察' : '解梦'),
               ),
             ),
           ],

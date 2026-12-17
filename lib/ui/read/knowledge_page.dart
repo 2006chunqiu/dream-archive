@@ -1,3 +1,4 @@
+import 'personal_reading_page.dart';
 import '../sculpture.dart';
 import 'atlas.dart';
 
@@ -695,6 +696,10 @@ class _KnowledgeCardPageState extends State<KnowledgeCardPage> {
                   ),
                 ],
                 const SizedBox(height: 18),
+                if (c.evidenceState != 'category') ...[
+                  ReadingEntry(pinned: c.id),
+                  const SizedBox(height: 12),
+                ],
                 if (c.canSupportAiClaim) ...[
                   SizedBox(
                     height: 48,
@@ -724,7 +729,11 @@ class _KnowledgeCardPageState extends State<KnowledgeCardPage> {
                 ],
                 if (!c.canSupportAiClaim) ...[
                   const SizedBox(height: 6),
-                  InlineHint('此卡供自主阅读，不进入 AI 解读证据。'),
+                  InlineHint(
+                    c.evidenceState == 'category'
+                        ? '仅作查找线索，不发给模型。'
+                        : '个性化解梦只用此卡启发问题，不作为结论依据。',
+                  ),
                 ],
                 const SizedBox(height: 18),
                 if ((c.reviewNote ?? '').isNotEmpty)

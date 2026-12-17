@@ -1,3 +1,4 @@
+import 'personal_reading_page.dart';
 import '../record/draft_flow.dart' show ensureConsent;
 import '../demo_tour.dart';
 import 'profile_page.dart';
@@ -109,6 +110,10 @@ class _ReadPageState extends State<ReadPage> {
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 8, 16, 10),
             child: ProfileEntry(),
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 0, 16, 10),
+            child: ReadingEntry(),
           ),
           if (slf.isDemo) const DemoTour(),
           // 方案 §五：读梦首页提供「我的梦」和「知识图谱」两个入口。

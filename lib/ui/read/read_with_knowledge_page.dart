@@ -1,3 +1,4 @@
+import 'personal_reading_page.dart';
 import '../sculpture.dart';
 import '../../data/retrieval.dart';
 import 'knowledge_page.dart';
@@ -226,6 +227,10 @@ class _ReadWithKnowledgePageState extends State<ReadWithKnowledgePage> {
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
               children: [
+                if (_cards.isNotEmpty) ...[
+                  ReadingEntry(pinned: _cards.first.id),
+                  const SizedBox(height: 14),
+                ],
                 const SectionTitle('选中的资料'),
                 for (final c in _cards) ...[
                   DCard(

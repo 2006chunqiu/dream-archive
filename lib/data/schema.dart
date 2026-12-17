@@ -1,4 +1,4 @@
-/// 17 张 SQLite 业务表（需求文档 §六 数据设计）
+/// 18 张 SQLite 业务表（需求文档 §六 数据设计）
 ///
 /// 约定：
 /// - 时间戳存 UTC（`*_at` 字段），格式为 ISO-8601；
@@ -9,9 +9,9 @@
 class DreamSchema {
   DreamSchema._();
 
-  static const int version = 4;
+  static const int version = 5;
 
-  static const List<String> createStatements = [
+  static final List<String> createStatements = [
     // ---- 1. dreams 原梦 ----
     '''
 CREATE TABLE IF NOT EXISTS dreams (
@@ -114,6 +114,25 @@ CREATE TABLE IF NOT EXISTS pre_sleep_logs (
   is_backfilled INTEGER NOT NULL DEFAULT 0,
   revision INTEGER NOT NULL DEFAULT 1
 )''',
+    // v5. 每场梦保存一份综合解读。原始片段从各自数据表按需读取。
+    '''
+CREATE TABLE IF NOT EXISTS guided_readings(
+  dream_id INTEGER PRIMARY KEY REFERENCES dreams(id) ON DELETE CASCADE,
+  days INTEGER NOT NULL,
+  pinned TEXT,
+  selection TEXT NOT NULL,
+  fingerprint TEXT NOT NULL,
+  dependencies TEXT NOT NULL,
+  result TEXT NOT NULL,
+  created_at TEXT NOT NULL
+)''',
+    // 删改引用过的旧梦或打点时一并撤下已保存的解读，避免遗留个人信息。
+    for (final event in ['DELETE', 'UPDATE'])
+      for (final source in ['dreams', 'pre_sleep_logs'])
+        '''CREATE TRIGGER IF NOT EXISTS clear_reading_${source}_$event
+          BEFORE $event ${event == 'UPDATE' && source == 'dreams' ? 'OF revision,night_date,status,is_sample,scope,transcript_clean,transcript_raw,mood,mood_intensity' : ''} ON $source
+          BEGIN DELETE FROM guided_readings WHERE instr(dependencies,
+            '|${source == 'dreams' ? 'd' : 's'}' || OLD.id || '|') > 0; END''',
     // ---- 8. interpretations 观察/解读 ----
     '''
 CREATE TABLE IF NOT EXISTS interpretations (
