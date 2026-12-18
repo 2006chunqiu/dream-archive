@@ -51,6 +51,55 @@ void main() {
     return jobs;
   }
 
+  for (final (response, code) in [
+    (0, 'E04'),
+    (402, 'E10'),
+    (429, 'E429'),
+    (413, 'E413'),
+  ]) {
+    test('语音失败 $response 保持原录音并返回 $code', () async {
+      final f = File(storage.absolute('preserve.m4a'));
+      await f.writeAsBytes([7, 4, 1]);
+      final id = await dreams.createRecordingDraft(
+        audioPath: 'preserve.m4a',
+        durationMs: 1500,
+      );
+      await settings.grant('asr');
+      final jobs = runner(
+        MockClient((r) async {
+          if (response == 0) throw http.ClientException('offline');
+          return http.Response('{}', response);
+        }),
+      );
+      final failure = await jobs.advance(id, manual: true);
+      expect(failure.message, code);
+      expect((await dreams.byId(id))!.audioPath, 'preserve.m4a');
+      expect(await f.readAsBytes(), [7, 4, 1]);
+    });
+  }
+  for (final duration in [90001, 1000]) {
+    test('免费体验本地拦截超时或超大音频 $duration，不发送请求', () async {
+      await settings.set('service_provider', 'experience');
+      final f = File(storage.absolute('oversize.m4a'));
+      await f.writeAsBytes(Uint8List(duration == 1000 ? 1048577 : 50));
+      final id = await dreams.createRecordingDraft(
+        audioPath: 'oversize.m4a',
+        durationMs: duration,
+      );
+      await settings.grant('asr');
+      var calls = 0;
+      final jobs = runner(
+        MockClient((r) async {
+          calls++;
+          return http.Response('{}', 200);
+        }),
+      );
+      final failure = await jobs.advance(id, manual: true);
+      expect(calls, 0);
+      expect(failure.message, 'E413');
+      expect(await f.exists(), true);
+    });
+  }
   for (final status in [503, 200]) {
     test(
       'empty or failed ASR $status retries audio after returning to review',

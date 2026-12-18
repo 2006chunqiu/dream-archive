@@ -185,6 +185,11 @@ class JobRunner {
       return _staleResult();
     }
     try {
+      if (cfg.isExperience &&
+          (dream.audioDurationMs > 90000 ||
+              await file.length() > 1024 * 1024)) {
+        throw AiException(AiErrorCode.badResponse, status: 413);
+      }
       final asr = await client.transcribe(
         cfg: cfg,
         apiKey: key,
