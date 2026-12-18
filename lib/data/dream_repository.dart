@@ -21,6 +21,21 @@ class DreamRepository {
   // ---------------------------------------------------------------------------
 
   /// 列表（默认只列出真实库，示例库在“示例展示模式”里单独查询）。
+  /// 共同意象按不同词条计数。只查同一档案里已归档的非示例梦。
+  Future<List<Map<String, Object?>>> relatedDreams(int id) => db.query(
+    '''
+    SELECT d.id, d.title, d.night_date, count(DISTINCT s.name) AS score,
+      group_concat(DISTINCT s.name) AS shared
+    FROM dream_symbols a JOIN dream_symbols b ON a.symbol_id=b.symbol_id
+    JOIN dreams original ON original.id=a.dream_id
+    JOIN dreams d ON d.id=b.dream_id JOIN symbols s ON s.id=a.symbol_id
+    WHERE original.id=? AND original.is_sample=0 AND original.status='ready'
+      AND d.id<>original.id AND d.status='ready' AND d.is_sample=0
+    GROUP BY d.id ORDER BY score DESC,d.night_date DESC,d.recorded_at DESC,d.id DESC LIMIT 3
+    ''',
+    [id],
+  );
+
   Future<List<Dream>> list({
     bool includeSample = false,
     bool onlyDrafts = false,

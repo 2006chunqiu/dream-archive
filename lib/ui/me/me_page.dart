@@ -1,5 +1,7 @@
 import '../read/profile_page.dart';
 import 'feedback.dart';
+import 'restore_page.dart';
+import 'observation.dart';
 import '../sculpture.dart';
 import '../account_switch.dart';
 
@@ -301,6 +303,21 @@ class _MePageState extends State<MePage> {
                 const SizedBox(height: 8),
                 if (!slf.isDemo)
                   _SettingsTile(
+                    icon: Icons.restore_rounded,
+                    title: '从本地副本恢复',
+                    subtitle: '仅恢复到空的个人档案，先核对内容',
+                    trailing: '选择',
+                    onTap: () async {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const RestorePage()),
+                      );
+                      if (mounted) await _load();
+                    },
+                  ),
+                const SizedBox(height: 8),
+                if (!slf.isDemo)
+                  _SettingsTile(
                     icon: Icons.cleaning_services_outlined,
                     title: '清除示例梦',
                     subtitle: (_summary['samples'] ?? 0) == 0
@@ -364,6 +381,31 @@ class _MePageState extends State<MePage> {
               onTap: () => openAppSettings(),
             ),
           ),
+          Section(
+            child: _SettingsTile(
+              icon: Icons.visibility_outlined,
+              title: '清醒梦 · 七日观察',
+              subtitle: '选择梦标、白天打卡和回看清醒梦比例',
+              trailing: '观察',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ObservationPage()),
+              ),
+            ),
+          ),
+          if (!slf.isDemo)
+            Section(
+              title: '晨间提醒',
+              child: _SettingsTile(
+                icon: Icons.alarm_outlined,
+                title: '在系统时钟设置闹钟',
+                subtitle: '由系统时钟管理，响铃后手动打开记梦',
+                trailing: '设置',
+                onTap: () async {
+                  await clockReminder(context, 'am');
+                },
+              ),
+            ),
           Section(
             title: '关于',
             child: Column(
@@ -489,7 +531,7 @@ class _MePageState extends State<MePage> {
       builder: (ctx) => AlertDialog(
         title: const Text('导出个人档案'),
         content: const Text(
-          'ZIP 包含原始梦境、创作、追问、意象、人物和睡前打点。文件未加密，建议选择本机私密位置。此次导出仅供查阅，暂不支持导入。',
+          'ZIP 包含原始梦境、创作、追问、意象、人物和睡前打点。文件未加密，请存放在私密位置。恢复支持新版个人副本，解压后最多 24 MiB。演示、解读、七日打卡、收藏、反馈、设置和密钥不参与恢复。',
         ),
         actions: [
           TextButton(
@@ -628,7 +670,8 @@ class Exporter {
       'app': 'dream_archive',
       'version': appVersion,
       'exported_at': DateTime.now().toUtc().toIso8601String(),
-      'schema_version': 3,
+      'schema_version': 4,
+      'mode': slf.isDemo ? 'demo' : 'personal',
       'includes_audio': includeAudio,
       'dreams': dreams.length,
       'note': '不含 AI 密钥、服务诊断响应与原始日志。已标记 AI 生成的作品保留生成标记。',
@@ -648,6 +691,9 @@ class Exporter {
           'status': d.status.code,
           'is_lucid': d.isLucid,
           'is_nightmare': d.isNightmare,
+          'is_interrupted': d.isInterrupted,
+          'audio_duration_ms': d.audioDurationMs,
+          'series_id': d.seriesId,
           'revision': d.revision,
           'audio': includeAudio && d.audioPath != null
               ? 'recordings/dream_${d.id}.m4a'
@@ -675,14 +721,17 @@ class Exporter {
         .split('.')
         .first;
     final related = <String, Object>{
+      'series': await slf.db.query(
+        "SELECT id,title,theme,created_at FROM dream_series WHERE id IN (SELECT series_id FROM dreams WHERE is_sample=0)",
+      ),
       'followups': await slf.db.query(
         "SELECT * FROM followups WHERE dream_id IN (SELECT id FROM dreams WHERE is_sample=0)",
       ),
       'symbols': await slf.db.query(
-        "SELECT ds.*,s.name FROM dream_symbols ds JOIN symbols s ON ds.symbol_id=s.id JOIN dreams d ON ds.dream_id=d.id WHERE d.is_sample=0",
+        "SELECT ds.*,s.name,s.kind,s.is_dream_sign FROM dream_symbols ds JOIN symbols s ON ds.symbol_id=s.id JOIN dreams d ON ds.dream_id=d.id WHERE d.is_sample=0",
       ),
       'people': await slf.db.query(
-        "SELECT dp.*,p.alias,p.display_name FROM dream_people dp JOIN people p ON dp.person_id=p.id JOIN dreams d ON dp.dream_id=d.id WHERE d.is_sample=0",
+        "SELECT dp.*,p.alias,p.display_name,p.relation FROM dream_people dp JOIN people p ON dp.person_id=p.id JOIN dreams d ON dp.dream_id=d.id WHERE d.is_sample=0",
       ),
       'pre_sleep': await slf.db.query(
         'SELECT * FROM pre_sleep_logs ORDER BY log_date',

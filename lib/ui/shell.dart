@@ -15,6 +15,7 @@ import '../data/settings_repository.dart';
 import '../platform/credentials.dart';
 import '../services/app_scope.dart';
 import 'create/dream_create.dart';
+import 'create/retrospective.dart';
 import 'library/library_page.dart';
 import 'me/me_page.dart';
 import 'read/knowledge_page.dart';
@@ -421,6 +422,24 @@ class _CreationsPageState extends State<CreationsPage> {
                     ),
                   ),
                 ],
+              ),
+            ),
+            Section(
+              child: DCard(
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const Retrospective()),
+                ),
+                child: const Row(
+                  children: [
+                    Icon(Icons.auto_stories_outlined, color: DreamColors.moon),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: Text('年度梦报与梦境连载', style: DreamType.section),
+                    ),
+                    Icon(Icons.chevron_right),
+                  ],
+                ),
               ),
             ),
             Section(

@@ -35,6 +35,7 @@ class _DreamDetailPageState extends State<DreamDetailPage> {
   bool _preparing = false;
 
   Dream? _dream;
+  List<Map<String, Object?>> _similar = const [];
   List<DreamSymbolLink> _symbols = const [];
   List<PersonLink> _people = const [];
   List<Interpretation> _observations = const [];
@@ -66,6 +67,7 @@ class _DreamDetailPageState extends State<DreamDetailPage> {
       });
       return;
     }
+    final similar = await slf.dreams.relatedDreams(d.id);
     final symbols = await slf.symbols.symbolsOfDream(d.id);
     final people = await slf.symbols.peopleOfDream(d.id);
     final observations = await slf.symbols.interpretationsForDream(d.id);
@@ -75,6 +77,7 @@ class _DreamDetailPageState extends State<DreamDetailPage> {
     if (!mounted) return;
     setState(() {
       _dream = d;
+      _similar = similar;
       _symbols = symbols;
       _people = people;
       _observations = observations
@@ -223,9 +226,45 @@ class _DreamDetailPageState extends State<DreamDetailPage> {
           ],
           const SizedBox(height: 20),
           _structured(d, ready),
+          if (ready && !d.isSample)
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('梦中知道自己在做梦'),
+              subtitle: const Text('标为清醒梦，计入七日观察'),
+              value: d.isLucid,
+              onChanged: (v) async {
+                try {
+                  await slf.db.run('UPDATE dreams SET is_lucid=? WHERE id=?', [
+                    v ? 1 : 0,
+                    d.id,
+                  ]);
+                  if (mounted) await _load();
+                } catch (_) {
+                  if (context.mounted)
+                    Crumbs.show(context, '未能更改标记，请重试', error: true);
+                }
+              },
+            ),
           const SizedBox(height: 20),
           // U02：把「昨晚的背景」直接放在详情里，按夜晚日期关联打点。
           _backgroundCard(d),
+          if (ready && !d.isSample && _symbols.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            const SectionTitle('相似梦 · 按共同意象'),
+            if (_similar.isEmpty) const InlineHint('还没有出现相同意象的其他梦。'),
+            for (final item in _similar)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text((item['title'] as String?) ?? '未命名的梦'),
+                subtitle: Text(
+                  "${item['night_date']} · 共同意象  ${item['shared']}",
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _push(DreamDetailPage(dreamId: item['id'] as int)),
+              ),
+          ],
           if (_followups.any((f) => (f.answer ?? '').isNotEmpty)) ...[
             const SizedBox(height: 20),
             const SectionTitle('追问补全'),

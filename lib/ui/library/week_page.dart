@@ -10,6 +10,7 @@ import '../record/pre_sleep_page.dart';
 import '../sculpture.dart';
 import '../widgets.dart';
 import 'dream_detail.dart';
+import 'week_agent_card.dart';
 
 class WeekPage extends StatefulWidget {
   const WeekPage({super.key});
@@ -159,6 +160,10 @@ class _WeekPageState extends State<WeekPage> {
               ),
             ),
             const SizedBox(height: 18),
+            if (r.dreams.isNotEmpty && !AppScope.of(context).isDemo) ...[
+              WeekAgentCard(r, key: ValueKey(r)),
+              const SizedBox(height: 16),
+            ],
             if (r.moods.isNotEmpty) ...[
               const SectionTitle('梦里的情绪'),
               Wrap(
