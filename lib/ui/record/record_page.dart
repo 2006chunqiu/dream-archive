@@ -119,7 +119,10 @@ class _RecordPageState extends State<RecordPage> with WidgetsBindingObserver {
     if (!mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => ReviewPage(dreamId: navigation.dreamId),
+        builder: (_) => ReviewPage(
+          dreamId: navigation.dreamId,
+          manualEntry: navigation.manual,
+        ),
       ),
     );
     _load();
@@ -471,6 +474,28 @@ class _RecordingPageState extends State<RecordingPage> {
   final _history = List<double>.filled(28, 0, growable: true);
   bool _starting = true;
 
+  bool _openingText = false;
+  Future<void> _startManualDraft() async {
+    if (_openingText) return;
+    _openingText = true;
+    try {
+      await rec.cancel();
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      final id = await slf.dreams.createDraft(
+        status: DreamStatus.review,
+        wakeMode: 'text',
+        transcriptClean: '',
+      );
+      if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+        Navigator.of(context).pop(RecordingResult(dreamId: id, manual: true));
+      }
+    } catch (_) {
+      if (mounted) Crumbs.show(context, '未能建立草稿，请检查储存空间后重试', error: true);
+    } finally {
+      _openingText = false;
+    }
+  }
+
   String? _error;
   bool _finalizing = false;
   Duration _elapsed = Duration.zero;
@@ -631,6 +656,10 @@ class _RecordingPageState extends State<RecordingPage> {
                 onPressed: () => Navigator.pop(context),
                 child: const Text('返回记梦'),
               ),
+              OutlinedButton(
+                onPressed: _startManualDraft,
+                child: const Text('手动写'),
+              ),
             ],
           ),
         ),
@@ -656,11 +685,7 @@ class _RecordingPageState extends State<RecordingPage> {
                   }
                   if (context.mounted) Navigator.of(context).pop();
                 },
-                onSecondary: () async {
-                  await rec.cancel();
-                  if (!context.mounted) return;
-                  Navigator.of(context).pop();
-                },
+                onSecondary: _startManualDraft,
               ),
               const Spacer(),
             ],
@@ -782,7 +807,8 @@ class _RecordingPageState extends State<RecordingPage> {
 }
 
 class RecordingResult {
-  RecordingResult({required this.dreamId});
+  RecordingResult({required this.dreamId, this.manual = false});
+  final bool manual;
   final int dreamId;
 }
 

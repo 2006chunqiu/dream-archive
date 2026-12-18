@@ -848,7 +848,10 @@ class _ReviewPageState extends State<ReviewPage> {
     if (!mounted || next == null) return;
     await Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => ReviewPage(dreamId: next.dreamId)),
+      MaterialPageRoute(
+        builder: (_) =>
+            ReviewPage(dreamId: next.dreamId, manualEntry: next.manual),
+      ),
     );
     if (mounted) Crumbs.show(context, '原录音仍保留在这份草稿中');
   }

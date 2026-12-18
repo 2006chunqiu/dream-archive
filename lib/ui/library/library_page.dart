@@ -258,12 +258,14 @@ class _LibraryPageState extends State<LibraryPage> {
     _capturing = true;
     try {
       final int? id;
+      var manual = !voice;
       if (voice) {
         final result = await Navigator.push<RecordingResult>(
           context,
           MaterialPageRoute(builder: (_) => const RecordingPage()),
         );
         id = result?.dreamId;
+        manual = result?.manual ?? false;
       } else {
         id = await slf.dreams.createDraft(
           status: DreamStatus.review,
@@ -275,7 +277,7 @@ class _LibraryPageState extends State<LibraryPage> {
       await Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => ReviewPage(dreamId: id!, manualEntry: !voice),
+          builder: (_) => ReviewPage(dreamId: id!, manualEntry: manual),
         ),
       );
       if (mounted) slf.queueVersion.value++;
