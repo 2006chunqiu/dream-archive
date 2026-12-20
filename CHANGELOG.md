@@ -1,13 +1,13 @@
 # 梦境档案员 · 版本更迭全记录
 
-**0.2.0 至 0.6.0，共 21 个版本**。Android 构建号从 2 连续到 22。
+**0.2.0 至 0.7.0，共 22 个版本**。Android 构建号从 2 连续到 23。
 
 [返回项目首页](README.md) · [PDF 版](docs/history/versions.pdf) · [Git 历史](https://github.com/2006chunqiu/dream-archive/commits/main/)
 
 ## 怎样阅读这份记录
 
 - 0.2.0 至 0.3.6 的开发动机取自[早期记录](docs/history/early-versions.md)。原文开头写了 10 版，正文和末表均列出 12 版，本表按每条版本号计数。
-- 0.3.2 至 0.6.0 的 14 份安装包已用 Android SDK 读取版本号，并提取各自的知识快照。仅核对旧包文件，未重新安装运行所有历史版本。
+- 0.3.2 至 0.7.0 的 15 份安装包已用 Android SDK 读取版本号，并提取各自的知识快照。仅核对旧包文件，未重新安装运行所有历史版本。
 - 0.4.2 源码与 [ccca59b](https://github.com/2006chunqiu/dream-archive/commit/ccca59b1daac775ca6da18235790cf20d103bc42) 导入快照的 119 个指定文件统一换行后逐一相符。核对范围见[版本核对清单](docs/history/artifact-checks.txt)。
 - 截至 v0.6.0 发布时，Git 保留了 16 次提交和 6 个发布标签。之后补充的文档提交另计。表中日期是标签所指提交的日期，未将早期说明补写成 Git 历史。文中的“早期记录”不用于推定谁独立完成了哪段代码。
 
@@ -36,6 +36,7 @@
 |0.5.3|20|真实模型联调|APK、标签 v0.5.3、[e75555e](https://github.com/2006chunqiu/dream-archive/commit/e75555eec5281bb490b483ed3ac84ce66ab1a7ff) 2026-12-17|
 |0.5.4|21|免密钥体验网关|APK、标签 v0.5.4、[c8edb14](https://github.com/2006chunqiu/dream-archive/commit/c8edb14f6f0e5cbdde1fa471544b4b59fd6a27d5) 2026-12-17|
 |0.6.0|22|课程验收增强版|APK、标签 v0.6.0、[8607aed](https://github.com/2006chunqiu/dream-archive/commit/8607aed7276874bf1a691a22db89bf83ee0c434a) 2026-12-18|
+|0.7.0|23|晴昼版，简化五个主页|[标签 v0.7.0](https://github.com/2006chunqiu/dream-archive/tree/v0.7.0)、[界面提交 f3d6494](https://github.com/2006chunqiu/dream-archive/commit/f3d64941a16b04b8f6a5288e6348c8fe1e004652) 2026-12-20、[发布验证](docs/DAYLIGHT.md)|
 
 ## 第一阶段  让梦留在本机
 
@@ -232,8 +233,32 @@
 - SHA-256 为 783445b12d15ad342c6328c0d899d0c3c04b2fa6f2989df9413b37537272f702。
 - 限制包括托管给系统时钟的提醒、摘录式上集回顾、七日打卡没有语音引导、周报编排仅限自接模型。第三方真机、真实试用及本人讲解视频仍待补齐。
 
+## 第六阶段  让刚醒来的人更快找到录音
+
+### 0.7.0 晴昼版  /  构建 23  /  2026-12-20
+
+**反馈与目标**　项目作者认为 0.6.0 的蓝紫底色偏暗，多个操作在首页争夺注意力。本轮希望刚醒来时能先录音，复盘和设置留到需要时打开。没有将设计反馈计为独立用户访谈。
+
+| 原有问题 | 实际改动 | 能复现的结果 |
+| --- | --- | --- |
+| 主按钮和其他功能的视觉权重接近 | 用飞鲸插画和朱橙色录音按钮组织首页，手写和打点紧随其后 | 宽 320 逻辑像素、文字放大至 130% 时，三个入口都在底栏上方且可点 |
+| 搜索、统计和设置项堆在一起 | 梦库将统计等移入“…”菜单。读梦优先选梦和核对材料。设置分成五组 | 在林屿虚构档案里从“海上图书馆”进入选材与模拟解读。点按页首插画仍能打开三维意象 |
+| 第一次展开授权项时出现 Impeller 文字绘制日志 | 取消设置组的展开动画，保留其他页面动效和减少动态效果开关 | 同一 Android 14 模拟器两次冷启动后反复展开该组，未复现该条日志 |
+| 调整入口后需要确认拒绝权限仍可记梦 | 将手写入口和本地保存路径列为回归重点 | 拒绝麦克风后能转到手写。保存 `AmberStation070`，强制停止重启后梦库和详情均能读到原文 |
+
+**交付与验证**　[客户端与测试提交 f3d6494](https://github.com/2006chunqiu/dream-archive/commit/f3d64941a16b04b8f6a5288e6348c8fe1e004652) 从原有 main 分支继续开发。从该提交单独导出干净源码，147 项 Flutter 测试和 8 项 Python 网关测试通过。[查看两版差异](https://github.com/2006chunqiu/dream-archive/compare/v0.6.0...v0.7.0) · [五个主页与复现路径](docs/DAYLIGHT.md)。
+
+[下载页](http://218.197.118.44:8290/dream-archive/)和 [latest.json](http://218.197.118.44:8290/dream-archive/latest.json) 已切换至构建 23。保留 0.6.0 原包。下载站回读的 APK 大小为 82,865,496 字节，SHA-256 与本地签名包一致。新旧两版使用同一签名证书，在模拟器覆盖安装成功。
+
+```text
+41eba96332fa406a39fd8aaa28d121d16ad5c67d9bf54f93feb4fdb6fff1b033
+```
+
+**边界与后续**　沿用原有数据库、知识快照和体验网关。本次未重测云端模型或实体手机，未测量真实用户的操作提速。下一轮可比较两版在真机上的首次录音用时、误触和分享接收情况。
+
 ## 依据
 
 1. [初版记录](docs/history/early-versions.md)、同目录的《v0.3实施记录.md》《真机运行验证报告.md》《版本更新说明.md》。早期运行报告明确说明使用模拟器。
 2. 本地三份 0.4.x 源码 ZIP 的 README、pubspec 和知识快照，以及《版本核对清单》列出的 14 份 APK。
 3. 0.6.0 源码的 README.md、docs/ACCEPTANCE.md、docs/ACCEPTANCE-060.md、Git 标签和本轮验收材料。
+4. [0.7.0 设计、AI 使用与复测](docs/DAYLIGHT.md)、[自动化测试](test/daylight_test.dart)及[版本核对清单](docs/history/artifact-checks.txt)。

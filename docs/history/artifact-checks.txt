@@ -1,5 +1,5 @@
 《梦境档案员》历史版本实物核对表
-仅检查本地文件和已有版本。旧包未运行，未联网调用其模型，历史 APK 不随材料分发。
+0.3.2 至 0.6.0 沿用历史核验结果。0.7.0 核对本地与服务器下载的发布包，未重新调用云端模型。
 包名  cn.dreamarchive.dream_archive
 版本名、构建号由 Android SDK aapt dump badging 读取。知识数据取自各 APK 的 kb_snapshot.json。
 
@@ -18,6 +18,7 @@
 0.5.3	20	75781066	67edf627d0b5345a679ffad4a399f14acd7f38451fe14440d7f0dd9d05f89814	160	332	176	71
 0.5.4	21	75930010	7e2dcd0c5617fd2a705ea4dc31c3334b6ac2b81bce40fb907a3f1da5d946bd6f	160	332	176	71
 0.6.0	22	77001242	783445b12d15ad342c6328c0d899d0c3c04b2fa6f2989df9413b37537272f702	160	362	176	81
+0.7.0	23	82865496	41eba96332fa406a39fd8aaa28d121d16ad5c67d9bf54f93feb4fdb6fff1b033	160	362	176	81
 
 0.4.2 源码 ZIP 与 Git ccca59b 对照
 以 lib/、test/、assets/、android/、shaders/ 和 pubspec.yaml 为范围。将 CRLF 统一成 LF 再对比，两个样本路径集合一致，119 个文件一致。以下为统一换行后的散列。
@@ -149,3 +150,11 @@ v0.5.2  ca7d7e6 2026-12-17
 v0.5.3  e75555e 2026-12-17
 v0.5.4  c8edb14 2026-12-17
 v0.6.0  8607aed 2026-12-18
+v0.7.0  见 git rev-parse --short v0.7.0^{}，客户端提交 f3d6494 2026-12-20
+
+0.7.0 晴昼版发布复核
+安装包 http://218.197.118.44:8290/dream-archive/apk/dream-archive-0.7.0.apk
+构建 23 与构建 22 的签名证书 SHA-256 相同
+f11d711397a5e87699f0707f0a6693f2b70724898ef92feec43fc2cb703c43c4
+下载页和 latest.json 均与发布文件一致。HTTP 200，回读 82865496 字节，SHA-256 与表中数值一致。
+源代码 f3d64941a16b04b8f6a5288e6348c8fe1e004652，Flutter 测试 147 项、Python 网关测试 8 项通过。
