@@ -408,9 +408,9 @@ class _Overview extends State<Retrospective> {
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                           colors: [
-                            Color(0xff29385b),
-                            Color(0xff171b38),
-                            Color(0xff343357),
+                            Color(0xffffe6c7),
+                            Color(0xfffff8e9),
+                            Color(0xffe1eddf),
                           ],
                         ),
                       ),

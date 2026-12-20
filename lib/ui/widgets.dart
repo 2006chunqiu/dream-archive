@@ -90,7 +90,7 @@ class DPill extends StatelessWidget {
         vertical: dense ? 2 : 4,
       ),
       decoration: BoxDecoration(
-        color: background ?? color.withValues(alpha: 0.12),
+        color: background ?? color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -134,9 +134,9 @@ class MoodPill extends StatelessWidget {
   static Color _moodColor(Mood m) => switch (m) {
     Mood.calm => DreamColors.moon,
     Mood.joy || Mood.wonder => DreamColors.success,
-    Mood.longing || Mood.confused => const Color(0xFF9FB4FF),
+    Mood.longing || Mood.confused => const Color(0xFF675239),
     Mood.sad || Mood.fear => DreamColors.error,
-    Mood.angry => const Color(0xFFF08A5D),
+    Mood.angry => const Color(0xFFAC3C28),
     Mood.tense => DreamColors.warning,
   };
 }

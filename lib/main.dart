@@ -13,8 +13,9 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      systemNavigationBarColor: Color(0xFF0A1121),
-      systemNavigationBarIconBrightness: Brightness.light,
+      statusBarIconBrightness: Brightness.dark,
+      systemNavigationBarColor: Color(0xFFFCF8EF),
+      systemNavigationBarIconBrightness: Brightness.dark,
     ),
   );
   debugPrint('[boot] start ${DateTime.now().toIso8601String()}');
@@ -36,7 +37,7 @@ class FatalScreen extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        backgroundColor: const Color(0xFF0A1121),
+        backgroundColor: const Color(0xFFFCF8EF),
         body: Padding(
           padding: const EdgeInsets.all(24),
           child: Center(
@@ -48,7 +49,7 @@ class FatalScreen extends StatelessWidget {
                 const Text(
                   '启动时遇到问题',
                   style: TextStyle(
-                    color: Color(0xFFECEBFA),
+                    color: Color(0xFF163B32),
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
                   ),
@@ -58,7 +59,7 @@ class FatalScreen extends StatelessWidget {
                   message,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    color: Color(0xFFA7A9C7),
+                    color: Color(0xFF616C64),
                     fontSize: 13,
                   ),
                 ),

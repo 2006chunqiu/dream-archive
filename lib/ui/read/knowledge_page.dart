@@ -239,30 +239,54 @@ class _KnowledgePageState extends State<KnowledgePage> {
           ),
           const SizedBox(height: 10),
           if (_counts.isNotEmpty) ...[
-            Wrap(
-              spacing: 5,
-              runSpacing: 2,
-              children: [
-                for (final k in <String?>[null, ..._topics.keys])
-                  if (k == null || _counts.containsKey(k))
-                    ChoiceChip(
-                      label: Text(
-                        k == null ? '全部' : '${_topics[k]} ${_counts[k]}',
-                      ),
-                      showCheckmark: false,
-                      labelStyle: const TextStyle(fontSize: 13),
-                      labelPadding: const EdgeInsets.symmetric(horizontal: 1),
-                      selected: _topic == k,
-                      onSelected: (v) {
-                        setState(() => _topic = v ? k : null);
-                        _search(_query.text);
-                      },
-                    ),
-              ],
-            ),
-            const Divider(height: 16),
             Row(
               children: [
+                Expanded(
+                  child: PopupMenuButton<String>(
+                    tooltip: '选择主题',
+                    initialValue: _topic ?? 'all',
+                    onSelected: (k) {
+                      setState(() => _topic = k == 'all' ? null : k);
+                      _search(_query.text);
+                    },
+                    itemBuilder: (_) => [
+                      const PopupMenuItem(value: 'all', child: Text('全部主题')),
+                      for (final entry in _topics.entries)
+                        if (_counts.containsKey(entry.key))
+                          PopupMenuItem(
+                            value: entry.key,
+                            child: Text(
+                              '${entry.value}   ${_counts[entry.key]}',
+                            ),
+                          ),
+                    ],
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                        color: _topic == null
+                            ? DreamColors.raised
+                            : DreamColors.sage,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              _topics[_topic] ?? '全部主题',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontSize: 14),
+                            ),
+                          ),
+                          const Icon(Icons.expand_more, size: 18),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+
                 Expanded(
                   child: PopupMenuButton<String>(
                     tooltip: '按资料类型浏览',
@@ -285,6 +309,7 @@ class _KnowledgePageState extends State<KnowledgePage> {
                         PopupMenuItem(value: key, child: Text(_kindLabel(key))),
                     ],
                     child: Container(
+                      constraints: const BoxConstraints(minHeight: 48),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
                         vertical: 12,
@@ -295,15 +320,11 @@ class _KnowledgePageState extends State<KnowledgePage> {
                       ),
                       child: Row(
                         children: [
-                          const Icon(
-                            Icons.tune_rounded,
-                            size: 17,
-                            color: DreamColors.moon,
-                          ),
-                          const SizedBox(width: 7),
                           Expanded(
                             child: Text(
-                              _kindLabel(_kindFilter ?? 'all'),
+                              _kindFilter == null
+                                  ? '全部类型'
+                                  : _kindLabel(_kindFilter!),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(fontSize: 14),
@@ -316,32 +337,42 @@ class _KnowledgePageState extends State<KnowledgePage> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                FilterChip(
-                  label: Text('收藏 ${_marks.length}'),
-                  avatar: const Icon(Icons.bookmark_outline, size: 16),
-                  showCheckmark: false,
-                  selected: _saved,
-                  onSelected: (v) {
-                    setState(() => _saved = v);
+                IconButton(
+                  tooltip: '只看收藏（${_marks.length}）',
+                  icon: Icon(
+                    _saved
+                        ? Icons.bookmark_rounded
+                        : Icons.bookmark_outline_rounded,
+                    color: _saved ? DreamColors.dream : DreamColors.moon,
+                  ),
+                  onPressed: () {
+                    setState(() => _saved = !_saved);
                     _search(_query.text);
                   },
                 ),
               ],
             ),
             if (_kindFilter != null || _topic != null || _saved)
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {
-                    setState(() {
-                      _kindFilter = null;
-                      _topic = null;
-                      _saved = false;
-                    });
-                    _search(_query.text);
-                  },
-                  child: const Text('清除筛选'),
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      _saved ? '只看收藏 · ${_marks.length} 张' : '已按条件筛选',
+                      style: DreamType.small,
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      setState(() {
+                        _kindFilter = null;
+                        _topic = null;
+                        _saved = false;
+                      });
+                      _search(_query.text);
+                    },
+                    child: const Text('清除筛选'),
+                  ),
+                ],
               ),
           ],
           if (_error != null)
@@ -534,7 +565,7 @@ class KbCardTile extends StatelessWidget {
           Text(
             c.statement,
             style: DreamType.small,
-            maxLines: 3,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 8),
@@ -546,10 +577,7 @@ class KbCardTile extends StatelessWidget {
               DPill(c.kindLabel, color: _kindColor(c.kind)),
               _evidenceBadge(c),
               DPill(c.viewLabel, color: DreamColors.textDim, dense: true),
-              if (c.region != null && c.region!.isNotEmpty)
-                DPill(c.region!, color: DreamColors.textDim, dense: true),
-              if (c.conceptName != null)
-                DPill(c.conceptName!, color: DreamColors.moon, dense: true),
+
               if (hit.matchedBy != 'topic')
                 Text(
                   '匹配${hit.matchedLabel}',

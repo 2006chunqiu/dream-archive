@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/theme.dart';
+import 'daylight.dart';
 
 part 'dream_scene.dart';
 
@@ -123,10 +124,13 @@ class _SculptureState extends State<Sculpture>
   _Brushes? _brushes;
   double spin = 0, pitch = 0, zoom = 1, _startZoom = 1;
   bool _held = false;
+  bool get illustrated =>
+      widget.stage == DreamStage.strip || widget.stage == DreamStage.hero;
   bool get large => widget.stage == DreamStage.viewer;
   @override
   void initState() {
     super.initState();
+    if (illustrated) return;
     final ready = DreamMaterial._ready;
     if (ready != null) {
       _brushes = _Brushes(ready);
@@ -146,7 +150,8 @@ class _SculptureState extends State<Sculpture>
   }
 
   void _sync() {
-    if (_held ||
+    if (illustrated ||
+        _held ||
         MediaQuery.disableAnimationsOf(context) ||
         !TickerMode.valuesOf(context).enabled) {
       _clock.stop();
@@ -188,67 +193,108 @@ class _SculptureState extends State<Sculpture>
   }
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: '${widget.relic.title}，三维模型',
-    hint: large ? '双击复位' : '点按放大',
-    button: !large,
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: large ? null : _open,
-      onDoubleTap: large
-          ? () => setState(() {
-              spin = pitch = 0;
-              zoom = 1;
-              _clock.value = 0;
-              _release();
-            })
-          : null,
-      onHorizontalDragStart: large
-          ? null
-          : (_) {
-              _clock.stop();
-              _held = true;
-            },
-      onHorizontalDragUpdate: large
-          ? null
-          : (e) => setState(() {
-              spin += e.delta.dx * 4 / (context.size?.width ?? widget.size);
-            }),
-      onHorizontalDragEnd: large ? null : (_) => _release(),
-      onHorizontalDragCancel: large ? null : _release,
-      onScaleStart: large
-          ? (e) {
-              _clock.stop();
-              _held = true;
-              _startZoom = zoom;
-            }
-          : null,
-      onScaleUpdate: large
-          ? (e) => setState(() {
-              spin += e.focalPointDelta.dx * .014;
-              pitch = (pitch + e.focalPointDelta.dy * .014).clamp(-1.5, 1.5);
-              zoom = (_startZoom * e.scale).clamp(.62, 1.75);
-            })
-          : null,
-      onScaleEnd: large ? (_) => _release() : null,
-      child: RepaintBoundary(
-        child: ClipRect(
-          child: CustomPaint(
-            size: Size.square(widget.size),
-            painter: _Studio(
-              widget.relic,
-              widget.stage,
-              spin,
-              pitch,
-              _clock,
-              zoom,
-              _brushes,
+  Widget build(BuildContext context) => illustrated
+      ? Semantics(
+          label: '查看三维意象，${widget.relic.title}',
+          button: true,
+          child: GestureDetector(
+            onTap: _open,
+            behavior: HitTestBehavior.opaque,
+            child: widget.relic == Relic.sail
+                ? const MorningSky()
+                : PaperArt(widget.relic.index),
+          ),
+        )
+      : Semantics(
+          label: '${widget.relic.title}，三维模型',
+          hint: large ? '双击复位' : '点按放大',
+          button: !large,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: large ? null : _open,
+            onDoubleTap: large
+                ? () => setState(() {
+                    spin = pitch = 0;
+                    zoom = 1;
+                    _clock.value = 0;
+                    _release();
+                  })
+                : null,
+            onHorizontalDragStart: large
+                ? null
+                : (_) {
+                    _clock.stop();
+                    _held = true;
+                  },
+            onHorizontalDragUpdate: large
+                ? null
+                : (e) => setState(() {
+                    spin +=
+                        e.delta.dx * 4 / (context.size?.width ?? widget.size);
+                  }),
+            onHorizontalDragEnd: large ? null : (_) => _release(),
+            onHorizontalDragCancel: large ? null : _release,
+            onScaleStart: large
+                ? (e) {
+                    _clock.stop();
+                    _held = true;
+                    _startZoom = zoom;
+                  }
+                : null,
+            onScaleUpdate: large
+                ? (e) => setState(() {
+                    spin += e.focalPointDelta.dx * .014;
+                    pitch = (pitch + e.focalPointDelta.dy * .014).clamp(
+                      -1.5,
+                      1.5,
+                    );
+                    zoom = (_startZoom * e.scale).clamp(.62, 1.75);
+                  })
+                : null,
+            onScaleEnd: large ? (_) => _release() : null,
+            child: RepaintBoundary(
+              child: ClipRect(
+                // 使用统一的暖色调矩阵，保留玻璃模型原有的反射和交互。
+                child: ColorFiltered(
+                  colorFilter: const ColorFilter.matrix([
+                    .78,
+                    .42,
+                    -.2,
+                    0,
+                    1,
+                    .12,
+                    .77,
+                    .11,
+                    0,
+                    0,
+                    -.08,
+                    .79,
+                    .29,
+                    0,
+                    -9,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                  ]),
+                  child: CustomPaint(
+                    size: Size.square(widget.size),
+                    painter: _Studio(
+                      widget.relic,
+                      widget.stage,
+                      spin,
+                      pitch,
+                      _clock,
+                      zoom,
+                      _brushes,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
-        ),
-      ),
-    ),
-  );
+        );
 }
 
 class _Exhibition extends StatefulWidget {
@@ -381,41 +427,29 @@ class GalleryTitle extends StatelessWidget {
   final String title, subtitle;
   final Relic relic;
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(22),
-    child: Stack(
-      alignment: Alignment.centerLeft,
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(5, 0, 0, 8),
+    child: Row(
       children: [
-        Positioned.fill(child: Sculpture(relic, stage: DreamStage.strip)),
-        IgnorePointer(
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 148),
-            alignment: Alignment.centerLeft,
-            padding: const EdgeInsets.fromLTRB(18, 20, 6, 20),
-            child: FractionallySizedBox(
-              widthFactor: .58,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: DreamType.pageTitle.copyWith(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 28,
-                      letterSpacing: 3,
-                    ),
-                  ),
-                  const SizedBox(height: 7),
-                  Text(
-                    subtitle,
-                    style: DreamType.small.copyWith(color: DreamColors.gold),
-                  ),
-                ],
+        Expanded(
+          flex: 51,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: DreamType.pageTitle.copyWith(
+                  fontSize: 31,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1,
+                ),
               ),
-            ),
+              const SizedBox(height: 7),
+              Text(subtitle, style: DreamType.small.copyWith(fontSize: 14)),
+            ],
           ),
         ),
+        Expanded(flex: 49, child: Sculpture(relic, stage: DreamStage.strip)),
       ],
     ),
   );

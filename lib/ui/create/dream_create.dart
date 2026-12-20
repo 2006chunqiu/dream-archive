@@ -513,7 +513,7 @@ class _CardComposePageState extends State<CardComposePage> {
   bool _loading = true;
   bool _saving = false;
 
-  static const _templates = ['深夜蓝', '梦紫霞', '月光雾'];
+  static const _templates = ['米色纸笺', '杏子日落', '青叶晨雾'];
 
   @override
   void initState() {
@@ -726,9 +726,9 @@ class DreamCardFace extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = switch (template % 3) {
-      1 => const [Color(0xFF3A2A63), Color(0xFF5A3F86)],
-      2 => const [Color(0xFF12333A), Color(0xFF1E4A52)],
-      _ => const [Color(0xFF1A1E3A), Color(0xFF2B2A5E)],
+      1 => const [Color(0xFFFFE6CA), Color(0xFFFFF7EE)],
+      2 => const [Color(0xFFDFEDDC), Color(0xFFF9F8E5)],
+      _ => const [Color(0xFFFCF6EC), Color(0xFFF0E7D0)],
     };
     return AspectRatio(
       aspectRatio: 3 / 4,
@@ -758,7 +758,7 @@ class DreamCardFace extends StatelessWidget {
                     '· 梦境档案员 ·',
                     style: DreamType.small.copyWith(
                       letterSpacing: 2,
-                      color: Colors.white70,
+                      color: DreamColors.textDim,
                     ),
                   ),
                   const SizedBox(height: 18),
@@ -789,7 +789,7 @@ class DreamCardFace extends StatelessWidget {
                     '本地排版 · 由你确认后才会分享',
                     style: DreamType.small.copyWith(
                       fontSize: 11,
-                      color: Colors.white54,
+                      color: DreamColors.textDim,
                     ),
                   ),
                 ],

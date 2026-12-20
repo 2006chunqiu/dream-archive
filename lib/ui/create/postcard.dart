@@ -53,10 +53,10 @@ class DreamPostcard {
           ..shader = const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF273B65), Color(0xFF101C36), DreamColors.night],
+            colors: [Color(0xFFDBEDE1), Color(0xFFFFF9E8), DreamColors.night],
           ).createShader(bounds),
       );
-      final paint = Paint()..color = const Color(0xB0FFE5B2);
+      final paint = Paint()..color = const Color(0x9CAF7134);
       for (int i = 0; i < 36; i++) {
         canvas.drawCircle(
           Offset(((i * 157) % 980) + 50.0, ((i * i * 43) % 312) + 34.0),

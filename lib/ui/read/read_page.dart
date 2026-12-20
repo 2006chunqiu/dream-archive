@@ -91,86 +91,106 @@ class _ReadPageState extends State<ReadPage> {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 40),
         children: [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(18, 14, 18, 4),
+            child: GalleryTitle('读梦', '从一条线索出发', Relic.orbit),
+          ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 20, 8, 4),
-            child: Row(
-              children: [
-                const Expanded(
-                  child: GalleryTitle('读梦', '从一条线索出发', Relic.orbit),
-                ),
-                IconButton(
-                  tooltip: '统计',
-                  icon: const Icon(Icons.insights_outlined),
-                  onPressed: () => Navigator.of(
-                    context,
-                  ).push(MaterialPageRoute(builder: (_) => const StatsPage())),
-                ),
-              ],
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+                backgroundColor: DreamColors.moon,
+                shape: const StadiumBorder(),
+              ),
+              onPressed: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const ReadingPicker())),
+              icon: const Icon(Icons.auto_awesome_outlined, size: 20),
+              label: const Text('AI 个性化解梦'),
             ),
           ),
           const Padding(
-            padding: EdgeInsets.fromLTRB(16, 8, 16, 10),
+            padding: EdgeInsets.fromLTRB(18, 14, 18, 0),
             child: ProfileEntry(),
           ),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(16, 0, 16, 10),
-            child: ReadingEntry(),
-          ),
-          Center(
-            child: TextButton.icon(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const ReadingExamples()),
-              ),
-              icon: const Icon(Icons.menu_book_outlined, size: 18),
-              label: const Text('DeepSeek 实测回放 · 林屿的梦'),
-            ),
-          ),
-          if (slf.isDemo) const DemoTour(),
-          // 方案 §五：读梦首页提供「我的梦」和「知识图谱」两个入口。
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: SegmentedButton<int>(
-              segments: const [
-                ButtonSegment(
-                  value: 0,
-                  label: Text('我的梦'),
-                  icon: Icon(Icons.person_outline, size: 16),
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const KnowledgePage()),
+                    ),
+                    icon: const Icon(Icons.hub_outlined, size: 19),
+                    label: const Text('知识图谱'),
+                  ),
                 ),
-                ButtonSegment(
-                  value: 1,
-                  label: Text('知识图谱'),
-                  icon: Icon(Icons.hub_outlined, size: 16),
+                Container(width: 1, height: 16, color: DreamColors.hairline),
+                Expanded(
+                  child: TextButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const StatsPage()),
+                    ),
+                    icon: const Icon(Icons.insights_outlined, size: 19),
+                    label: const Text('统计'),
+                  ),
                 ),
               ],
-              selected: const {0},
-              onSelectionChanged: (v) {
-                if (v.first == 1) {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const KnowledgePage()),
-                  );
-                }
-              },
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              '用你自己的记录看意象：出现次数、样本范围与真实原话。不提供通用解梦、预测或诊断。',
-              style: DreamType.small,
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: Column(
+              children: [
+                const Divider(),
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  childrenPadding: EdgeInsets.zero,
+                  leading: const Icon(
+                    Icons.menu_book_outlined,
+                    color: DreamColors.gold,
+                    size: 21,
+                  ),
+                  title: const Text('解梦示例', style: DreamType.body),
+                  children: [
+                    TextButton(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const ReadingExamples(),
+                        ),
+                      ),
+                      child: const Text('DeepSeek 实测回放 · 林屿的梦'),
+                    ),
+                    if (slf.isDemo) const DemoTour(),
+                  ],
+                ),
+                const Divider(),
+                const SizedBox(height: 16),
+                SectionTitle(
+                  '我的意象',
+                  trailing: Text(
+                    '${_symbols.length} 个',
+                    style: DreamType.small,
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 12),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: TextField(
-              onChanged: (v) => setState(() => _query = v),
-              decoration: const InputDecoration(
-                hintText: '筛选意象',
-                prefixIcon: Icon(Icons.filter_alt_outlined),
+          if (_symbols.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: TextField(
+                onChanged: (v) => setState(() => _query = v),
+                decoration: const InputDecoration(
+                  hintText: '筛选意象',
+                  prefixIcon: Icon(Icons.filter_alt_outlined),
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 12),
+            const SizedBox(height: 12),
+          ],
           if (slf.state.sampleMode)
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
@@ -182,7 +202,7 @@ class _ReadPageState extends State<ReadPage> {
           else if (_symbols.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: NoticeView(notice: DreamNotice.e14(0)),
+              child: const InlineHint('整理第一场梦后，这里会列出出现过的意象和原话。'),
             )
           else if (filtered.isEmpty)
             const Padding(
@@ -231,45 +251,64 @@ class _SymbolTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DCard(
-      onTap: onTap,
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+    final share =
+        symbol.dreamCount / (symbol.totalDreams == 0 ? 1 : symbol.totalDreams);
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      symbol.name,
-                      style: DreamType.body.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            symbol.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: DreamType.body.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 9),
+                        Text(symbol.kindEnum.label, style: DreamType.small),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    DPill(
-                      symbol.kindEnum.label,
-                      color: DreamColors.textDim,
-                      dense: true,
+                    const SizedBox(height: 5),
+                    Text(
+                      '出现 ${symbol.dreamCount} 场  ·  近 30 天 $recent 场',
+                      style: DreamType.small,
                     ),
                   ],
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  '出现 ${symbol.dreamCount} 场 / 共 ${symbol.totalDreams} 场',
-                  style: DreamType.small,
+              ),
+              SizedBox(
+                width: 68,
+                child: LinearProgressIndicator(
+                  value: share.clamp(0.0, 1.0),
+                  minHeight: 5,
+                  color: DreamColors.moon,
+                  borderRadius: BorderRadius.circular(8),
+                  semanticsLabel: '占全部 ${symbol.totalDreams} 场梦的比例',
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  '最近 30 天 $recent 场',
-                  style: DreamType.small.copyWith(fontSize: 12),
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 6),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: DreamColors.textDim,
+                size: 19,
+              ),
+            ],
           ),
-          const Icon(Icons.chevron_right, color: DreamColors.textDim),
-        ],
+        ),
       ),
     );
   }

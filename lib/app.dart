@@ -113,7 +113,7 @@ class _DreamArchiveAppState extends State<DreamArchiveApp> {
                     children: [
                       if (current.isDemo)
                         Material(
-                          color: const Color(0xFF3B355A),
+                          color: const Color(0xFFFFE9CA),
                           child: SafeArea(
                             bottom: false,
                             child: Padding(
@@ -171,7 +171,7 @@ class _DreamArchiveAppState extends State<DreamArchiveApp> {
                   if (_busy) ...[
                     const ModalBarrier(
                       dismissible: false,
-                      color: Color(0xD50A1121),
+                      color: Color(0xEEFCF8EF),
                     ),
                     Center(
                       child: Column(

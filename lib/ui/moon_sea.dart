@@ -1,8 +1,7 @@
-import 'sculpture.dart';
-
 import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
+import 'sculpture.dart';
 
 class MoonSea extends StatelessWidget {
   const MoonSea({super.key, this.height, this.relic = Relic.sail});
@@ -10,9 +9,13 @@ class MoonSea extends StatelessWidget {
   final Relic relic;
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: double.infinity,
     height: height,
-    child: Sculpture(relic, stage: DreamStage.hero),
+    child: Center(
+      child: AspectRatio(
+        aspectRatio: 1.5,
+        child: Sculpture(relic, stage: DreamStage.hero),
+      ),
+    ),
   );
 }
 
@@ -23,104 +26,131 @@ class MoonHeader extends StatelessWidget {
     required this.record,
     required this.write,
     required this.onNight,
+    required this.mode,
   });
   final String date;
   final VoidCallback? record, write;
   final VoidCallback onNight;
+  final Widget mode;
   @override
   Widget build(BuildContext context) {
-    final h = (MediaQuery.sizeOf(context).width * .95).clamp(310.0, 460.0);
-    return Stack(
+    final size = MediaQuery.sizeOf(context);
+    final compact = size.height < 670;
+    final hour = DateTime.now().hour;
+    final title = hour >= 19 || hour < 4 ? '今晚，想记点什么？' : '昨夜梦见了什么？';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        MoonSea(height: h),
-        Positioned(
-          left: 0,
-          top: 0,
-          right: 0,
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(20, 20, 0, 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  date,
-                  style: DreamType.small.copyWith(
-                    color: DreamColors.gold,
-                    letterSpacing: 1,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  '记梦',
-                  style: DreamType.pageTitle.copyWith(
-                    fontSize: 34,
-                    letterSpacing: 4,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
         Padding(
-          padding: EdgeInsets.fromLTRB(18, h * .805, 18, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          padding: EdgeInsets.fromLTRB(23, compact ? 1 : 10, 14, 0),
+          child: Row(
             children: [
-              Text(
-                '还记得什么？',
-                style: DreamType.pageTitle.copyWith(
-                  fontWeight: FontWeight.w500,
-                  letterSpacing: 1,
-                  shadows: const [Shadow(blurRadius: 12, color: Colors.black)],
-                ),
+              const Icon(
+                Icons.wb_twilight_rounded,
+                size: 22,
+                color: DreamColors.dream,
               ),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                onPressed: record,
-                style: FilledButton.styleFrom(
-                  backgroundColor: DreamColors.gold,
-                  foregroundColor: DreamColors.night,
-                  minimumSize: const Size(double.infinity, 60),
-                  shape: const StadiumBorder(),
-                ),
-                icon: const Icon(Icons.mic_rounded, size: 26),
-                label: const Text(
-                  '开始录梦',
-                  style: TextStyle(
-                    letterSpacing: 2,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  date,
+                  style: DreamType.label.copyWith(
+                    letterSpacing: .4,
+                    fontSize: 13,
                   ),
                 ),
               ),
-              const SizedBox(height: 6),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextButton.icon(
-                      onPressed: write,
-                      icon: const Icon(Icons.edit_note_rounded),
-                      label: const Text('手写梦境'),
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 22,
-                    child: VerticalDivider(color: DreamColors.hairline),
-                  ),
-                  Expanded(
-                    child: TextButton.icon(
-                      onPressed: onNight,
-                      icon: const Icon(Icons.bedtime_outlined, size: 20),
-                      label: const Text('睡前打点'),
-                    ),
-                  ),
-                ],
+              Flexible(
+                fit: FlexFit.loose,
+                child: Align(alignment: Alignment.centerRight, child: mode),
               ),
             ],
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(22, 3, 20, 4),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              title,
+              style: DreamType.pageTitle.copyWith(
+                fontSize: 30,
+                letterSpacing: 1.0,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ),
+        MoonSea(height: (size.width / 1.5).clamp(180.0, 360.0)),
+        SizedBox(height: compact ? 5 : 15),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 26),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(40),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x2AC2481D),
+                  blurRadius: 18,
+                  offset: Offset(0, 7),
+                ),
+              ],
+            ),
+            child: FilledButton.icon(
+              onPressed: record,
+              style: FilledButton.styleFrom(
+                backgroundColor: DreamColors.dream,
+                foregroundColor: Colors.white,
+                shape: const StadiumBorder(),
+                minimumSize: Size.fromHeight(compact ? 54 : 60),
+              ),
+              icon: const Icon(Icons.mic_rounded, size: 25),
+              label: const Text(
+                '开始录梦',
+                style: TextStyle(
+                  fontSize: 18,
+                  letterSpacing: 1.2,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 9),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Row(
+            children: [
+              Expanded(
+                child: _secondary(Icons.edit_note_rounded, '手写梦境', write),
+              ),
+              const SizedBox(
+                height: 16,
+                child: VerticalDivider(color: DreamColors.hairline),
+              ),
+              Expanded(
+                child: _secondary(Icons.bedtime_outlined, '睡前打点', onNight),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: compact ? 8 : 18),
       ],
     );
   }
+
+  Widget _secondary(IconData icon, String label, VoidCallback? tap) =>
+      TextButton.icon(
+        onPressed: tap,
+        style: TextButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          foregroundColor: DreamColors.text,
+        ),
+        icon: Icon(icon, size: 21, color: DreamColors.moon),
+        label: Text(
+          label,
+          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+        ),
+      );
 }

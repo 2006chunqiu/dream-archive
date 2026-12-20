@@ -22,7 +22,7 @@ class ProfileEntry extends StatelessWidget {
   Widget build(BuildContext context) {
     final demo = AppScope.of(context).isDemo;
     return DCard(
-      color: const Color(0xff222e50),
+      color: const Color(0xffe5efe4),
       padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
       onTap: () => Navigator.push(
         context,
@@ -344,14 +344,14 @@ class _ProfilePageState extends State<ProfilePage> {
             padding: const EdgeInsets.fromLTRB(17, 12, 10, 16),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: const Color(0x409DB4F9)),
+              border: Border.all(color: const Color(0x30587549)),
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Color(0xff34365e),
-                  Color(0xff192b49),
-                  Color(0xff152139),
+                  Color(0xfffcecd6),
+                  Color(0xfff9f4e2),
+                  Color(0xffd9e9dc),
                 ],
               ),
             ),

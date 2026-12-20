@@ -147,9 +147,39 @@ class _MePageState extends State<MePage> {
         padding: const EdgeInsets.only(bottom: 40),
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
-            child: const GalleryTitle('我的', '本机档案与偏好', Relic.lamp),
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 4),
+            child: GalleryTitle(
+              '我的',
+              slf.isDemo ? '林屿的演示档案' : '本机档案与偏好',
+              Relic.lamp,
+            ),
           ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+            child: Row(
+              children: [
+                for (final item in [
+                  ('dreams', '场梦'),
+                  ('drafts', '份草稿'),
+                  ('recordings', '段录音'),
+                  ('samples', '场示例'),
+                ])
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Text(
+                          '${_summary[item.$1] ?? 0}',
+                          style: DreamType.pageTitle.copyWith(fontSize: 23),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(item.$2, style: DreamType.small),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 8, 16, 12),
             child: AccountSwitch(),
@@ -158,297 +188,289 @@ class _MePageState extends State<MePage> {
             padding: EdgeInsets.fromLTRB(16, 0, 16, 10),
             child: ProfileEntry(),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              slf.isDemo ? '林屿 · 建筑系大三 · 喜欢画旧车站' : '版本 $appVersion · 梦境保存在本机',
-              style: DreamType.small,
-            ),
-          ),
-          const SizedBox(height: 12),
-          SwitchListTile.adaptive(
-            title: const Text('减少动态效果'),
-            subtitle: const Text('暂停湖面、流光和意象动画，仍可手动旋转'),
-            value: slf.state.reduceMotion,
-            onChanged: (v) async {
-              await slf.state.setMotion(v);
-              if (mounted) setState(() {});
-            },
-          ),
-          Section(
-            title: '数据概况',
-            child: DCard(
-              child: Column(
-                children: [
-                  Wrap(
-                    spacing: 28,
-                    runSpacing: 16,
-                    children: [
-                      StatTile(
-                        value: '${_summary['dreams'] ?? 0}',
-                        label: '已入库的梦',
-                      ),
-                      StatTile(
-                        value: '${_summary['drafts'] ?? 0}',
-                        label: '待处理草稿',
-                        color: DreamColors.warning,
-                      ),
-                      StatTile(
-                        value: '${_summary['recordings'] ?? 0}',
-                        label: '录音文件',
-                        color: DreamColors.moon,
-                      ),
-                      StatTile(
-                        value: '${_summary['samples'] ?? 0}',
-                        label: '示例梦',
-                        color: DreamColors.textDim,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  InlineHint(
-                    slf.isDemo
-                        ? '林屿的档案为虚构数据。3 段内置录音为合成朗读。'
-                        : '示例梦默认不计入个人统计，也不参与任何外发内容。',
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Section(
-            title: 'AI 服务与授权',
-            child: _SettingsTile(
-              icon: Icons.cloud_outlined,
-              title: 'AI 服务设置',
-              subtitle: slf.isDemo
-                  ? '采用离线模拟，个人密钥不可用'
-                  : _experience
-                  ? '免费体验 · 查询剩余额度或自接 API'
-                  : '切换免费体验或管理自己的 API',
-              trailing: '设置',
-              onTap: () async {
-                await _openSettings();
-                _load();
-              },
-            ),
-          ),
-          if (!slf.isDemo)
+
+          _fold('AI 服务与授权', Icons.cloud_outlined, [
             Section(
-              title: '分阶段授权',
-              child: DCard(
-                child: Column(
-                  children: [
-                    _ConsentRow(
-                      title: '音频转写',
-                      desc: _experience
-                          ? '开发者网关转交硅基流动，整段录音可能含有姓名。每段最多 90 秒。'
-                          : '整段录音发送到所选服务，可能包含说出口的姓名',
-                      on: _consents['asr'] ?? false,
-                      onChanged: (v) => _toggle('asr', v),
-                    ),
-                    const Divider(),
-                    _ConsentRow(
-                      title: '文本处理',
-                      desc: _experience
-                          ? '开发者网关把所选文字转交 DeepSeek。首次整理可能包含姓名或地点。'
-                          : '发送选中的文本以整理、分类、对读或续写',
-                      on: _consents['text'] ?? false,
-                      onChanged: (v) => _toggle('text', v),
-                    ),
-                    if (!_experience) ...[
-                      const Divider(),
-                      _ConsentRow(
-                        title: '向量检索',
-                        desc: '仅点云端精排并确认时提交搜索词与候选片段',
-                        on: _consents['embedding'] ?? false,
-                        onChanged: (v) => _toggle('embedding', v),
-                      ),
-                    ],
-                    const Divider(),
-                    _ConsentRow(
-                      title: '自动续跑',
-                      desc: '应用打开时自动重试，重新打开后恢复队列',
-                      on: _consents['background'] ?? false,
-                      onChanged: (v) => _toggle('background', v),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          Section(
-            title: '数据管理',
-            child: Column(
-              children: [
-                FutureBuilder<int>(
-                  future: slf.pendingDraftCount(),
-                  builder: (context, snap) {
-                    final n = snap.data ?? 0;
-                    return _SettingsTile(
-                      icon: Icons.hourglass_empty,
-                      title: '待处理队列',
-                      subtitle: n == 0 ? '没有等待中的任务' : '有 $n 条草稿等待处理',
-                      trailing: '查看',
-                      onTap: () => goToTab(context, 0),
-                    );
-                  },
-                ),
-                const SizedBox(height: 8),
-                _SettingsTile(
-                  icon: Icons.download_outlined,
-                  title: '导出本地副本',
-                  subtitle: 'JSON 清单 + 可选的录音文件（ZIP）',
-                  trailing: '导出',
-                  onTap: _exporting ? null : _export,
-                ),
-                const SizedBox(height: 8),
-                if (!slf.isDemo)
-                  _SettingsTile(
-                    icon: Icons.restore_rounded,
-                    title: '从本地副本恢复',
-                    subtitle: '仅恢复到空的个人档案，先核对内容',
-                    trailing: '选择',
-                    onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const RestorePage()),
-                      );
-                      if (mounted) await _load();
-                    },
-                  ),
-                const SizedBox(height: 8),
-                if (!slf.isDemo)
-                  _SettingsTile(
-                    icon: Icons.cleaning_services_outlined,
-                    title: '清除示例梦',
-                    subtitle: (_summary['samples'] ?? 0) == 0
-                        ? '没有示例梦'
-                        : '删除所有示例，真实记录不受影响',
-                    trailing: '清除',
-                    onTap: () async {
-                      final ok = await confirmDialog(
-                        context,
-                        title: '清除示例梦？',
-                        body: '只会删除带“示例”标记的记录。',
-                      );
-                      if (!ok) return;
-                      final n = await slf.settings.clearSamples();
-                      await _load();
-                      if (!context.mounted) return;
-                      Crumbs.show(context, '已清除 $n 条示例');
-                    },
-                  ),
-                const SizedBox(height: 8),
-                if (!slf.isDemo)
-                  _SettingsTile(
-                    icon: Icons.delete_forever_outlined,
-                    title: '删除全部个人数据',
-                    subtitle: '不可恢复；已导出的副本需要你在目标位置自行删除',
-                    trailing: '删除',
-                    danger: true,
-                    onTap: () async {
-                      final ok = await confirmDialog(
-                        context,
-                        title: '删除全部个人数据？',
-                        body: '会清除个人梦境、录音、解读、创作、打点和知识卡收藏。示例梦及服务设置保留。',
-                        confirmLabel: '全部删除',
-                        danger: true,
-                      );
-                      if (!ok) return;
-                      await slf.settings.clearAllPersonal();
-                      await slf.dreams.drainCleanupQueue(slf.storage.absolute);
-                      final pending = await slf.db.query(
-                        "SELECT key FROM app_settings WHERE key LIKE 'pending_cleanup_%' LIMIT 1",
-                      );
-                      slf.queueVersion.value++;
-                      await _load();
-                      if (!context.mounted) return;
-                      Crumbs.show(
-                        context,
-                        pending.isEmpty ? '已清除个人档案' : '档案已清除，部分文件将在下次启动时重试删除',
-                      );
-                    },
-                  ),
-              ],
-            ),
-          ),
-          Section(
-            title: '权限',
-            child: _SettingsTile(
-              icon: Icons.mic_none,
-              title: '麦克风与通知',
-              subtitle: '权限在首次操作时申请；拒绝后仍可手动写梦',
-              trailing: '设置',
-              onTap: () => openAppSettings(),
-            ),
-          ),
-          Section(
-            child: _SettingsTile(
-              icon: Icons.visibility_outlined,
-              title: '清醒梦 · 七日观察',
-              subtitle: '选择梦标、白天打卡和回看清醒梦比例',
-              trailing: '观察',
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const ObservationPage()),
-              ),
-            ),
-          ),
-          if (!slf.isDemo)
-            Section(
-              title: '晨间提醒',
               child: _SettingsTile(
-                icon: Icons.alarm_outlined,
-                title: '在系统时钟设置闹钟',
-                subtitle: '由系统时钟管理，响铃后手动打开记梦',
+                icon: Icons.cloud_outlined,
+                title: 'AI 服务设置',
+                subtitle: slf.isDemo
+                    ? '采用离线模拟，个人密钥不可用'
+                    : _experience
+                    ? '免费体验 · 查询剩余额度或自接 API'
+                    : '切换免费体验或管理自己的 API',
                 trailing: '设置',
                 onTap: () async {
-                  await clockReminder(context, 'am');
+                  await _openSettings();
+                  _load();
                 },
               ),
             ),
-          Section(
-            title: '关于',
-            child: Column(
-              children: [
-                _SettingsTile(
-                  icon: Icons.menu_book_outlined,
-                  title: '知识库',
-                  subtitle: _kbLabel,
-                  trailing: _checkingKnowledge
-                      ? '检查中'
-                      : AppInfo.kbManifestUrl.isEmpty
-                      ? '重载'
-                      : '检查更新',
-                  onTap: _checkingKnowledge ? null : _reloadKnowledge,
-                ),
-                _SettingsTile(
-                  icon: Icons.rate_review_outlined,
-                  title: '试用反馈',
-                  subtitle: '匿名填写、分次保留、核对后复制',
-                  trailing: '填写',
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const FeedbackPage()),
+            if (!slf.isDemo)
+              Section(
+                title: '分阶段授权',
+                child: DCard(
+                  child: Column(
+                    children: [
+                      _ConsentRow(
+                        title: '音频转写',
+                        desc: _experience
+                            ? '开发者网关转交硅基流动，整段录音可能含有姓名。每段最多 90 秒。'
+                            : '整段录音发送到所选服务，可能包含说出口的姓名',
+                        on: _consents['asr'] ?? false,
+                        onChanged: (v) => _toggle('asr', v),
+                      ),
+                      const Divider(),
+                      _ConsentRow(
+                        title: '文本处理',
+                        desc: _experience
+                            ? '开发者网关把所选文字转交 DeepSeek。首次整理可能包含姓名或地点。'
+                            : '发送选中的文本以整理、分类、对读或续写',
+                        on: _consents['text'] ?? false,
+                        onChanged: (v) => _toggle('text', v),
+                      ),
+                      if (!_experience) ...[
+                        const Divider(),
+                        _ConsentRow(
+                          title: '向量检索',
+                          desc: '仅点云端精排并确认时提交搜索词与候选片段',
+                          on: _consents['embedding'] ?? false,
+                          onChanged: (v) => _toggle('embedding', v),
+                        ),
+                      ],
+                      const Divider(),
+                      _ConsentRow(
+                        title: '自动续跑',
+                        desc: '应用打开时自动重试，重新打开后恢复队列',
+                        on: _consents['background'] ?? false,
+                        onChanged: (v) => _toggle('background', v),
+                      ),
+                    ],
                   ),
                 ),
-                if (AppInfo.updateUrl.isNotEmpty)
-                  _SettingsTile(
-                    icon: Icons.system_update_alt,
-                    title: '检查更新',
-                    subtitle: '当前版本 $_installedLabel',
-                    trailing: _checking ? '检查中…' : '检查',
-                    onTap: () => _checkUpdate(),
-                  ),
-              ],
+              ),
+            const Section(
+              child: InlineHint('AI 密钥只保存在系统安全存储（Keystore）中，导出时不包含密钥与日志原文。'),
             ),
-          ),
-          const Section(
-            child: InlineHint('AI 密钥只保存在系统安全存储（Keystore）中，导出时不包含密钥与日志原文。'),
+          ]),
+          _fold('数据管理', Icons.folder_open_rounded, [
+            Section(
+              child: InlineHint(
+                slf.isDemo ? '演示数据为虚构内容，录音为合成朗读。' : '示例梦不计入个人统计，也不会对外发送。',
+              ),
+            ),
+            Section(
+              child: Column(
+                children: [
+                  FutureBuilder<int>(
+                    future: slf.pendingDraftCount(),
+                    builder: (context, snap) {
+                      final n = snap.data ?? 0;
+                      return _SettingsTile(
+                        icon: Icons.hourglass_empty,
+                        title: '待处理队列',
+                        subtitle: n == 0 ? '没有等待中的任务' : '有 $n 条草稿等待处理',
+                        trailing: '查看',
+                        onTap: () => goToTab(context, 0),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 8),
+                  _SettingsTile(
+                    icon: Icons.download_outlined,
+                    title: '导出本地副本',
+                    subtitle: 'JSON 清单 + 可选的录音文件（ZIP）',
+                    trailing: '导出',
+                    onTap: _exporting ? null : _export,
+                  ),
+                  const SizedBox(height: 8),
+                  if (!slf.isDemo)
+                    _SettingsTile(
+                      icon: Icons.restore_rounded,
+                      title: '从本地副本恢复',
+                      subtitle: '仅恢复到空的个人档案，先核对内容',
+                      trailing: '选择',
+                      onTap: () async {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const RestorePage(),
+                          ),
+                        );
+                        if (mounted) await _load();
+                      },
+                    ),
+                  const SizedBox(height: 8),
+                  if (!slf.isDemo)
+                    _SettingsTile(
+                      icon: Icons.cleaning_services_outlined,
+                      title: '清除示例梦',
+                      subtitle: (_summary['samples'] ?? 0) == 0
+                          ? '没有示例梦'
+                          : '删除所有示例，真实记录不受影响',
+                      trailing: '清除',
+                      onTap: () async {
+                        final ok = await confirmDialog(
+                          context,
+                          title: '清除示例梦？',
+                          body: '只会删除带“示例”标记的记录。',
+                        );
+                        if (!ok) return;
+                        final n = await slf.settings.clearSamples();
+                        await _load();
+                        if (!context.mounted) return;
+                        Crumbs.show(context, '已清除 $n 条示例');
+                      },
+                    ),
+                  const SizedBox(height: 8),
+                  if (!slf.isDemo)
+                    _SettingsTile(
+                      icon: Icons.delete_forever_outlined,
+                      title: '删除全部个人数据',
+                      subtitle: '不可恢复；已导出的副本需要你在目标位置自行删除',
+                      trailing: '删除',
+                      danger: true,
+                      onTap: () async {
+                        final ok = await confirmDialog(
+                          context,
+                          title: '删除全部个人数据？',
+                          body: '会清除个人梦境、录音、解读、创作、打点和知识卡收藏。示例梦及服务设置保留。',
+                          confirmLabel: '全部删除',
+                          danger: true,
+                        );
+                        if (!ok) return;
+                        await slf.settings.clearAllPersonal();
+                        await slf.dreams.drainCleanupQueue(
+                          slf.storage.absolute,
+                        );
+                        final pending = await slf.db.query(
+                          "SELECT key FROM app_settings WHERE key LIKE 'pending_cleanup_%' LIMIT 1",
+                        );
+                        slf.queueVersion.value++;
+                        await _load();
+                        if (!context.mounted) return;
+                        Crumbs.show(
+                          context,
+                          pending.isEmpty ? '已清除个人档案' : '档案已清除，部分文件将在下次启动时重试删除',
+                        );
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ]),
+          _fold('提醒与七日观察', Icons.schedule_rounded, [
+            Section(
+              child: _SettingsTile(
+                icon: Icons.visibility_outlined,
+                title: '清醒梦 · 七日观察',
+                subtitle: '选择梦标、白天打卡和回看清醒梦比例',
+                trailing: '观察',
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ObservationPage()),
+                ),
+              ),
+            ),
+            if (!slf.isDemo)
+              Section(
+                child: _SettingsTile(
+                  icon: Icons.alarm_outlined,
+                  title: '在系统时钟设置闹钟',
+                  subtitle: '由系统时钟管理，响铃后手动打开记梦',
+                  trailing: '设置',
+                  onTap: () async {
+                    await clockReminder(context, 'am');
+                  },
+                ),
+              ),
+          ]),
+          _fold('界面与系统权限', Icons.tune_rounded, [
+            SwitchListTile.adaptive(
+              title: const Text('减少动态效果'),
+              subtitle: const Text('暂停飘动和旋转，可手动查看意象'),
+              value: slf.state.reduceMotion,
+              onChanged: (v) async {
+                await slf.state.setMotion(v);
+                if (mounted) setState(() {});
+              },
+            ),
+            Section(
+              child: _SettingsTile(
+                icon: Icons.mic_none,
+                title: '麦克风与通知',
+                subtitle: '权限在首次操作时申请；拒绝后仍可手动写梦',
+                trailing: '设置',
+                onTap: () => openAppSettings(),
+              ),
+            ),
+          ]),
+          _fold('知识库与反馈', Icons.info_outline_rounded, [
+            Section(
+              child: Column(
+                children: [
+                  _SettingsTile(
+                    icon: Icons.menu_book_outlined,
+                    title: '知识库',
+                    subtitle: _kbLabel,
+                    trailing: _checkingKnowledge
+                        ? '检查中'
+                        : AppInfo.kbManifestUrl.isEmpty
+                        ? '重载'
+                        : '检查更新',
+                    onTap: _checkingKnowledge ? null : _reloadKnowledge,
+                  ),
+                  _SettingsTile(
+                    icon: Icons.rate_review_outlined,
+                    title: '试用反馈',
+                    subtitle: '匿名填写、分次保留、核对后复制',
+                    trailing: '填写',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const FeedbackPage()),
+                    ),
+                  ),
+                  if (AppInfo.updateUrl.isNotEmpty)
+                    _SettingsTile(
+                      icon: Icons.system_update_alt,
+                      title: '检查更新',
+                      subtitle: '当前版本 $_installedLabel',
+                      trailing: _checking ? '检查中…' : '检查',
+                      onTap: () => _checkUpdate(),
+                    ),
+                ],
+              ),
+            ),
+          ]),
+          const SizedBox(height: 16),
+          Center(
+            child: Text(
+              slf.isDemo ? '虚拟档案 · 退出后重置' : '梦境档案员  $appVersion  ·  梦保存在本机',
+              style: DreamType.small,
+            ),
           ),
         ],
       ),
     );
   }
+
+  Widget _fold(String title, IconData icon, List<Widget> content) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 12),
+    child: Column(
+      children: [
+        ExpansionTile(
+          key: PageStorageKey(title),
+          expansionAnimationStyle: AnimationStyle.noAnimation,
+          tilePadding: const EdgeInsets.symmetric(horizontal: 10),
+          childrenPadding: const EdgeInsets.only(bottom: 8),
+          leading: Icon(icon, size: 21, color: DreamColors.moon),
+          title: Text(title, style: DreamType.body),
+          children: content,
+        ),
+        const Divider(indent: 12, endIndent: 12),
+      ],
+    ),
+  );
 
   Future<void> _checkUpdate() async {
     setState(() => _checking = true);

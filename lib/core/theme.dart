@@ -1,24 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// 暮蓝与珍珠白，主操作与辅助操作分色。
+/// 纸色页面与松墨正文。朱橙表示首要操作，青绿表示关联资料。
 class DreamColors {
   DreamColors._();
-  static const gold = Color(0xFFFFE1CC);
+  static const sage = Color(0xFFE6EFE5);
+  static const apricot = Color(0xFFFFEADB);
+  static const gold = Color(0xFFAD4C19);
 
-  static const Color night = Color(0xFF0A1121); // 深夜蓝 背景
-  static const Color card = Color(0xFF18233B); // 卡片
-  static const Color raised = Color(0xFF253253); // 抬升表面
-  static const Color dream = Color(0xFFC1C8FF); // 梦紫 主要操作
-  static const Color moon = Color(0xFF99DFE5); // 月光青 来源链接
-  static const Color text = Color(0xFFF4F4FA); // 主文字
-  static const Color textDim = Color(0xFFACBBD3); // 辅助文字
-  static const Color success = Color(0xFF4CC38A);
-  static const Color warning = Color(0xFFF2B84B);
-  static const Color error = Color(0xFFFF9399);
+  static const Color night = Color(0xFFFCF8EF); // 暖白纸色
+  static const Color card = Color(0xFFFFFEFA); // 卡片
+  static const Color raised = Color(0xFFF1EDE1); // 抬升表面
+  static const Color dream = Color(0xFFBD461D); // 朱橙 主要操作
+  static const Color moon = Color(0xFF136453); // 青绿 来源链接
+  static const Color text = Color(0xFF183F38); // 主文字
+  static const Color textDim = Color(0xFF616C64); // 辅助文字
+  static const Color success = Color(0xFF227151);
+  static const Color warning = Color(0xFF915614);
+  static const Color error = Color(0xFFB42828);
 
-  static const Color hairline = Color(0x14ACBBD3); // 分隔线（辅助文字 8%）
-  static const Color scrim = Color(0xCC0A1121);
+  static const Color hairline = Color(0x20594E32); // 分隔线（辅助文字 8%）
+  static const Color scrim = Color(0x99213731);
 }
 
 /// 排版：页面标题 22sp、分区 18sp、正文 16sp、辅助 13sp，梦正文行高 1.7。
@@ -33,7 +35,7 @@ class DreamType {
     letterSpacing: 0.2,
   );
   static const TextStyle section = TextStyle(
-    fontSize: 18,
+    fontSize: 17,
     height: 1.35,
     fontWeight: FontWeight.w600,
     color: DreamColors.text,
@@ -92,20 +94,33 @@ class DreamTheme {
   static ThemeData build() {
     final base = ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: Brightness.light,
       scaffoldBackgroundColor: DreamColors.night,
-      colorScheme: const ColorScheme.dark(
-        surface: DreamColors.night,
-        onSurface: DreamColors.text,
-        primary: DreamColors.dream,
-        onPrimary: Color(0xFF0B0D1E),
-        secondary: DreamColors.moon,
-        onSecondary: Color(0xFF07201E),
-        error: DreamColors.error,
-        onError: Color(0xFF2A0B0C),
-        surfaceContainerHighest: DreamColors.raised,
-        outline: DreamColors.textDim,
-      ),
+      colorScheme:
+          ColorScheme.fromSeed(
+            seedColor: DreamColors.moon,
+            brightness: Brightness.light,
+          ).copyWith(
+            surface: DreamColors.night,
+            onSurface: DreamColors.text,
+            primary: DreamColors.dream,
+            onPrimary: Color(0xFFFFFFFF),
+            secondary: DreamColors.moon,
+            onSecondary: Color(0xFFFFFFFF),
+            error: DreamColors.error,
+            onError: Color(0xFFFFFFFF),
+            surfaceContainerHighest: DreamColors.raised,
+            surfaceContainerLow: DreamColors.card,
+            surfaceContainer: DreamColors.card,
+            secondaryContainer: const Color(0xFFDBECE0),
+            onSecondaryContainer: DreamColors.text,
+            primaryContainer: const Color(0xFFFFE5CF),
+            onPrimaryContainer: DreamColors.gold,
+            inverseSurface: DreamColors.text,
+            onInverseSurface: DreamColors.card,
+            outlineVariant: const Color(0xFFD4D6C9),
+            outline: DreamColors.textDim,
+          ),
       // 系统无衬线用于界面（中文由系统字体渲染，避免运行时下载字体）
       fontFamilyFallback: const [
         'Noto Sans CJK SC',
@@ -134,6 +149,25 @@ class DreamTheme {
     );
 
     return base.copyWith(
+      canvasColor: DreamColors.night,
+      expansionTileTheme: const ExpansionTileThemeData(
+        shape: Border(),
+        collapsedShape: Border(),
+        iconColor: DreamColors.moon,
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          side: const WidgetStatePropertyAll(
+            BorderSide(color: DreamColors.hairline),
+          ),
+          foregroundColor: const WidgetStatePropertyAll(DreamColors.text),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? DreamColors.sage
+                : DreamColors.card,
+          ),
+        ),
+      ),
       textTheme: textTheme,
       appBarTheme: const AppBarTheme(
         backgroundColor: DreamColors.night,
@@ -143,7 +177,7 @@ class DreamTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: DreamType.pageTitle,
-        systemOverlayStyle: SystemUiOverlayStyle.light,
+        systemOverlayStyle: SystemUiOverlayStyle.dark,
       ),
       cardTheme: CardThemeData(
         color: DreamColors.card,
@@ -165,22 +199,22 @@ class DreamTheme {
         space: 1,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: const Color(0xFF0E192C),
-        indicatorColor: DreamColors.dream.withValues(alpha: 0.14),
+        backgroundColor: const Color(0xFFFFFDF8),
+        indicatorColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
-        height: 68,
+        height: 66,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final on = states.contains(WidgetState.selected);
           return TextStyle(
             fontSize: 12,
             fontWeight: on ? FontWeight.w600 : FontWeight.w500,
-            color: on ? DreamColors.text : DreamColors.textDim,
+            color: on ? DreamColors.dream : DreamColors.textDim,
           );
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final on = states.contains(WidgetState.selected);
           return IconThemeData(
-            size: 24,
+            size: 25,
             color: on ? DreamColors.dream : DreamColors.textDim,
           );
         }),
@@ -188,7 +222,7 @@ class DreamTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: DreamColors.dream,
-          foregroundColor: const Color(0xFF0B0D1E),
+          foregroundColor: const Color(0xFFFFFFFF),
           disabledBackgroundColor: DreamColors.raised,
           disabledForegroundColor: DreamColors.textDim,
           minimumSize: const Size(DreamSpace.minTap * 1.4, DreamSpace.minTap),
@@ -203,7 +237,7 @@ class DreamTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: DreamColors.text,
           minimumSize: const Size(DreamSpace.minTap, DreamSpace.minTap),
-          side: const BorderSide(color: Color(0x33ACBBD3)),
+          side: const BorderSide(color: Color(0x425F7262)),
           textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
@@ -226,7 +260,7 @@ class DreamTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: DreamColors.card,
-        hintStyle: const TextStyle(color: Color(0x99ACBBD3), fontSize: 16),
+        hintStyle: const TextStyle(color: Color(0xFF747B70), fontSize: 16),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 14,
@@ -237,7 +271,7 @@ class DreamTheme {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0x1FACBBD3)),
+          borderSide: const BorderSide(color: Color(0x30718571)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
@@ -254,7 +288,7 @@ class DreamTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: DreamColors.raised,
-        selectedColor: DreamColors.dream.withValues(alpha: 0.28),
+        selectedColor: DreamColors.apricot,
         disabledColor: DreamColors.card,
         side: BorderSide.none,
         labelStyle: const TextStyle(fontSize: 14, color: DreamColors.text),
@@ -276,7 +310,7 @@ class DreamTheme {
         ),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: DreamColors.raised,
+        backgroundColor: DreamColors.card,
         contentTextStyle: DreamType.body,
         actionTextColor: DreamColors.moon,
         behavior: SnackBarBehavior.floating,

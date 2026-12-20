@@ -1,5 +1,6 @@
 import 'sculpture.dart';
 import 'account_switch.dart';
+import 'common.dart' show TabSwitcherScope;
 import 'moon_sea.dart';
 
 import 'dart:async';
@@ -9,7 +10,7 @@ import 'package:flutter/material.dart';
 import '../ai/client.dart';
 import '../core/events.dart';
 import '../core/models.dart';
-import '../core/notices.dart';
+
 import '../core/theme.dart';
 import '../data/settings_repository.dart';
 import '../platform/credentials.dart';
@@ -77,6 +78,13 @@ class _AppShellState extends State<AppShell>
     });
   }
 
+  void _select(int i) {
+    if (i == _index || !mounted) return;
+    setState(() => _index = i);
+    if (!MediaQuery.disableAnimationsOf(context)) _entry.forward(from: 0);
+    slf.queueVersion.value++;
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!_checked) {
@@ -101,64 +109,71 @@ class _AppShellState extends State<AppShell>
       MePage(),
     ];
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: AnimatedBuilder(
-          animation: _entry,
-          builder: (context, child) {
-            final t = Curves.easeOutCubic.transform(_entry.value);
-            return Opacity(
-              opacity: .65 + .35 * t,
-              child: Transform.translate(
-                offset: Offset(0, 10 * (1 - t)),
-                child: child,
-              ),
-            );
-          },
-          child: IndexedStack(
-            index: _index,
-            children: [
-              for (var i = 0; i < pages.length; i++)
-                TickerMode(enabled: i == _index, child: pages[i]),
-            ],
+      body: TabSwitcherScope(
+        switchTab: _select,
+        child: SafeArea(
+          bottom: false,
+          child: AnimatedBuilder(
+            animation: _entry,
+            builder: (context, child) {
+              final t = Curves.easeOutCubic.transform(_entry.value);
+              return Opacity(
+                opacity: .65 + .35 * t,
+                child: Transform.translate(
+                  offset: Offset(0, 10 * (1 - t)),
+                  child: child,
+                ),
+              );
+            },
+            child: IndexedStack(
+              index: _index,
+              children: [
+                for (var i = 0; i < pages.length; i++)
+                  TickerMode(enabled: i == _index, child: pages[i]),
+              ],
+            ),
           ),
         ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) {
-          if (i == _index) return;
-          setState(() => _index = i);
-          if (!MediaQuery.disableAnimationsOf(context)) _entry.forward(from: 0);
-          slf.queueVersion.value++;
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.mic_none),
-            selectedIcon: Icon(Icons.mic),
-            label: '记梦',
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: DreamColors.hairline)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: NavigationBar(
+            elevation: 0,
+            selectedIndex: _index,
+            onDestinationSelected: _select,
+            destinations: const [
+              NavigationDestination(
+                icon: Icon(Icons.graphic_eq_rounded),
+                selectedIcon: Icon(Icons.graphic_eq_rounded),
+                label: '记梦',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.collections_bookmark_outlined),
+                selectedIcon: Icon(Icons.collections_bookmark_rounded),
+                label: '梦库',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.auto_stories_outlined),
+                selectedIcon: Icon(Icons.auto_stories),
+                label: '读梦',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.draw_outlined),
+                selectedIcon: Icon(Icons.draw),
+                label: '创作',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.person_outline),
+                selectedIcon: Icon(Icons.person),
+                label: '我的',
+              ),
+            ],
           ),
-          NavigationDestination(
-            icon: Icon(Icons.nightlight_outlined),
-            selectedIcon: Icon(Icons.nightlight),
-            label: '梦库',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.auto_stories_outlined),
-            selectedIcon: Icon(Icons.auto_stories),
-            label: '读梦',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.draw_outlined),
-            selectedIcon: Icon(Icons.draw),
-            label: '创作',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: '我的',
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -204,15 +219,12 @@ class _OnboardingState extends State<_Onboarding> {
   @override
   Widget build(BuildContext context) {
     const steps = [
-      ('醒来，先留住梦', '点一下就能录音。也可以只写几个词，等清醒以后再回来补全。', Relic.sail),
+      ('醒来，先留住梦。', '点一下就能录音。也可以只写几个词，等清醒以后再回来补全。', Relic.sail),
       ('你的梦，由你保管', '录音和文字保存在本机。只有在你配置服务并授权后，才会发送对应的音频或文字。', Relic.lamp),
       ('从哪里开始？', '可以直接记下第一场梦，或先翻翻示例。示例会单独标注，不计入个人回顾。', Relic.books),
     ];
     final item = steps[_step];
-    final height = (MediaQuery.sizeOf(context).height * .48).clamp(
-      235.0,
-      460.0,
-    );
+    final height = (MediaQuery.sizeOf(context).width / 1.5).clamp(190.0, 375.0);
     final time = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
         : const Duration(milliseconds: 310);
@@ -221,36 +233,36 @@ class _OnboardingState extends State<_Onboarding> {
         child: ListView(
           padding: const EdgeInsets.only(bottom: 20),
           children: [
-            Stack(
-              children: [
-                AnimatedSwitcher(
-                  duration: time,
-                  child: MoonSea(
-                    height: height,
-                    relic: item.$3,
-                    key: ValueKey(_step),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 10, 10, 12),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.wb_twilight_rounded,
+                    size: 26,
+                    color: DreamColors.dream,
                   ),
-                ),
-                Positioned(
-                  top: 12,
-                  left: 22,
-                  child: Text(
-                    '梦境档案员',
-                    style: DreamType.body.copyWith(letterSpacing: 2),
-                  ),
-                ),
-                Positioned(
-                  top: 0,
-                  right: 12,
-                  child: TextButton(
-                    onPressed: _loading ? null : () => _finish(),
-                    child: const Text(
-                      '跳过',
-                      style: TextStyle(color: DreamColors.text),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: Text(
+                      '梦境档案员',
+                      style: DreamType.section.copyWith(letterSpacing: 1.4),
                     ),
                   ),
-                ),
-              ],
+                  TextButton(
+                    onPressed: _loading ? null : () => _finish(),
+                    child: const Text('跳过', style: DreamType.small),
+                  ),
+                ],
+              ),
+            ),
+            AnimatedSwitcher(
+              duration: time,
+              child: MoonSea(
+                height: height,
+                relic: item.$3,
+                key: ValueKey(_step),
+              ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 8),
@@ -267,8 +279,8 @@ class _OnboardingState extends State<_Onboarding> {
                           margin: const EdgeInsets.only(right: 6),
                           decoration: BoxDecoration(
                             color: _step == i
-                                ? DreamColors.gold
-                                : DreamColors.raised,
+                                ? DreamColors.dream
+                                : DreamColors.hairline,
                             borderRadius: BorderRadius.circular(5),
                           ),
                         ),
@@ -283,7 +295,7 @@ class _OnboardingState extends State<_Onboarding> {
                       children: [
                         Text(
                           item.$1,
-                          style: DreamType.pageTitle.copyWith(fontSize: 26),
+                          style: DreamType.pageTitle.copyWith(fontSize: 28),
                         ),
                         const SizedBox(height: 10),
                         Text(
@@ -380,68 +392,56 @@ class _CreationsPageState extends State<CreationsPage> {
         child: ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-              child: const GalleryTitle('创作', '让梦有另一种结尾', Relic.prism),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(18, 14, 18, 6),
+              child: GalleryTitle('创作', '让梦有另一种结尾', Relic.prism),
             ),
-            Section(
-              child: Row(
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: Column(
                 children: [
-                  Expanded(
-                    child: _EntryCard(
-                      icon: Icons.route_outlined,
-                      title: '梦境续写',
-                      subtitle: '续写三种走向',
-                      onTap: () async {
-                        await Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const PickDreamPage(
-                              mode: PickMode.continueDream,
-                            ),
-                          ),
-                        );
-                        _load();
-                      },
-                    ),
+                  _EntryCard(
+                    icon: Icons.draw_rounded,
+                    title: '梦境续写',
+                    subtitle: '为没做完的梦，写三个结尾',
+                    featured: true,
+                    onTap: () => _pick(PickMode.continueDream),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _EntryCard(
-                      icon: Icons.style_outlined,
-                      title: '梦境卡片',
-                      subtitle: '脱敏后分享',
-                      onTap: () async {
-                        await Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                const PickDreamPage(mode: PickMode.card),
-                          ),
-                        );
-                        _load();
-                      },
-                    ),
+                  const SizedBox(height: 10),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _EntryCard(
+                          icon: Icons.style_outlined,
+                          title: '梦境卡片',
+                          subtitle: '脱敏后分享',
+                          onTap: () => _pick(PickMode.card),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _EntryCard(
+                          icon: Icons.auto_stories_outlined,
+                          title: '年报与连载',
+                          subtitle: '回看系列故事',
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const Retrospective(),
+                              ),
+                            );
+                            if (mounted) _load();
+                          },
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-            Section(
-              child: DCard(
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const Retrospective()),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(Icons.auto_stories_outlined, color: DreamColors.moon),
-                    SizedBox(width: 12),
-                    Expanded(
-                      child: Text('年度梦报与梦境连载', style: DreamType.section),
-                    ),
-                    Icon(Icons.chevron_right),
-                  ],
-                ),
-              ),
-            ),
+            const SizedBox(height: 14),
             Section(
               title: '作品',
               child: _loading
@@ -450,13 +450,21 @@ class _CreationsPageState extends State<CreationsPage> {
                       child: Center(child: CircularProgressIndicator()),
                     )
                   : _items.isEmpty
-                  ? NoticeView(
-                      notice: DreamNotice.e26,
-                      onPrimary: () async {
-                        final shell = context
-                            .findAncestorStateOfType<_AppShellState>();
-                        shell?.setState(() => shell._index = 1);
-                      },
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('保存的续写和卡片会放在这里。', style: DreamType.small),
+                        TextButton.icon(
+                          onPressed: () => context
+                              .findAncestorStateOfType<_AppShellState>()
+                              ?._select(1),
+                          icon: const Icon(
+                            Icons.collections_bookmark_outlined,
+                            size: 18,
+                          ),
+                          label: const Text('去梦库挑一场梦'),
+                        ),
+                      ],
                     )
                   : Column(
                       children: [
@@ -482,11 +490,20 @@ class _CreationsPageState extends State<CreationsPage> {
                       ],
                     ),
             ),
-            const Section(child: InlineHint('续写、解读与原梦分别保存；AI 生成的作品会永久标记来源。')),
+            if (_items.isNotEmpty)
+              const Section(child: InlineHint('创作与原梦分开保存，AI 生成的内容会标明来源。')),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _pick(PickMode mode) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => PickDreamPage(mode: mode)),
+    );
+    if (mounted) _load();
   }
 
   Future<void> _open(Creation c) async {
@@ -509,31 +526,70 @@ class _EntryCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.featured = false,
   });
   final IconData icon;
-  final String title;
-  final String subtitle;
+  final String title, subtitle;
   final VoidCallback onTap;
-
+  final bool featured;
   @override
   Widget build(BuildContext context) {
+    final warm = icon == Icons.style_outlined;
     return DCard(
       onTap: onTap,
-      color: DreamColors.raised,
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, color: DreamColors.dream, size: 26),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            style: DreamType.body.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 4),
-          Text(subtitle, style: DreamType.small),
-        ],
-      ),
+      color: featured
+          ? DreamColors.moon
+          : warm
+          ? DreamColors.apricot
+          : DreamColors.sage,
+      border: Colors.transparent,
+      child: featured
+          ? Row(
+              children: [
+                const Icon(Icons.draw_outlined, color: Colors.white, size: 30),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: DreamType.section.copyWith(color: Colors.white),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        subtitle,
+                        style: DreamType.small.copyWith(
+                          color: const Color(0xffe1f3e9),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.arrow_forward_rounded,
+                  color: Colors.white,
+                  size: 20,
+                ),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Icon(
+                    icon,
+                    color: warm ? DreamColors.dream : DreamColors.moon,
+                    size: 24,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(title, style: DreamType.section),
+                const SizedBox(height: 3),
+                Text(subtitle, style: DreamType.small),
+              ],
+            ),
     );
   }
 }

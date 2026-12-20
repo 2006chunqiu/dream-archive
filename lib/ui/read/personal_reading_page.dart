@@ -638,7 +638,7 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
               DPill(t, color: DreamColors.moon, dense: true),
           ],
         ),
-      ...heading('个人画像', '统计截至这场梦的前一夜。旧梦和画像可独立选取。'),
+      ...heading('个人画像', '统计到前一夜，不含这场梦。'),
       Wrap(
         spacing: 8,
         children: [
@@ -689,7 +689,7 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
             ],
           ),
         ),
-      ...heading('同夜经历', '只取 ${p.anchor.night} 的打点。醒后补记会单独标明。'),
+      ...heading('同夜经历', '仅使用 ${p.anchor.night} 的打点。'),
       if (p.items['D0'] != null)
         sourceRow(p.items['D0']!, expand: true)
       else ...[
@@ -746,7 +746,7 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
       const SizedBox(height: 10),
       Text('本次材料　${req.materialSummary}', style: DreamType.small),
       const SizedBox(height: 8),
-      const InlineHint('这些看法可由你自行判断。点每段下方的来源，核对原梦、打点、统计或资料原文。'),
+      const InlineHint('解读供参考。点来源可核对原话与资料。'),
       const SizedBox(height: 14),
       // Put the cross-source reading before the individual observations.
       for (final l in [
@@ -888,9 +888,7 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
                     Text('这次想带上哪些线索？', style: DreamType.pageTitle),
                     const SizedBox(height: 7),
                     Text(
-                      scope.isDemo
-                          ? '林屿的虚拟档案 · 本地规则演示，不连接模型'
-                          : '查看和筛选均在本机完成。展开可核对片段，确认后才会发送。',
+                      scope.isDemo ? '可展开核对内容，本次演示不联网。' : '在本机筛选，确认后才会发送。',
                       style: DreamType.small,
                     ),
                     const SizedBox(height: 14),
@@ -908,6 +906,8 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
                             : const SizedBox.shrink(),
                       ),
                     DCard(
+                      color: DreamColors.sage,
+                      border: Colors.transparent,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -916,11 +916,14 @@ class _PersonalReadingState extends State<PersonalReadingPage> {
                             style: DreamType.section,
                           ),
                           const SizedBox(height: 8),
-                          Text(req.materialSummary, style: DreamType.body),
+                          Text(
+                            req.materialSummary,
+                            style: DreamType.body.copyWith(fontSize: 15),
+                          ),
                           if (!p.items.containsKey('A1')) ...[
                             const SizedBox(height: 8),
                             const Text(
-                              '可以先看看画面与感受，再回答一个问题。同夜打点和有出处的资料都可选，暂不归纳长期规律。',
+                              '样本不足，暂不归纳长期规律。',
                               style: DreamType.small,
                             ),
                           ],

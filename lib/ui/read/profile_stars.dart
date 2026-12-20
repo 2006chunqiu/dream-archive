@@ -8,15 +8,15 @@ import '../../data/dream_profile.dart';
 import '../sculpture.dart';
 
 Color moodColor(Mood? mood) => switch (mood) {
-  Mood.calm => const Color(0xff8edfe1),
-  Mood.wonder => const Color(0xffc4b2ff),
-  Mood.joy => const Color(0xffffdf9c),
-  Mood.longing => const Color(0xffefb9d6),
-  Mood.tense => const Color(0xffffb18e),
-  Mood.sad => const Color(0xff89aff0),
-  Mood.angry => const Color(0xfff88ca2),
-  Mood.confused => const Color(0xff8da7de),
-  Mood.fear => const Color(0xffb7a2d3),
+  Mood.calm => const Color(0xff338375),
+  Mood.wonder => const Color(0xffd3602a),
+  Mood.joy => const Color(0xffce8617),
+  Mood.longing => const Color(0xffba6259),
+  Mood.tense => const Color(0xffa8552d),
+  Mood.sad => const Color(0xff407987),
+  Mood.angry => const Color(0xffad3935),
+  Mood.confused => const Color(0xff73824b),
+  Mood.fear => const Color(0xff88674b),
   null => DreamColors.textDim,
 };
 
@@ -89,8 +89,8 @@ class _Stars extends CustomPainter {
       Paint()
         ..shader = RadialGradient(
           colors: [
-            moodColor(p.moods.firstOrNull?.dreams.first.mood).withAlpha(99),
-            const Color(0x005369a9),
+            moodColor(p.moods.firstOrNull?.dreams.first.mood).withAlpha(45),
+            const Color(0x00f9d4ac),
           ],
         ).createShader(area),
     );
@@ -98,7 +98,7 @@ class _Stars extends CustomPainter {
     canvas.translate(center.dx, center.dy);
     final phase = t.value * math.pi * 2;
     final arc = Paint()
-      ..color = const Color(0x54bdd5ff)
+      ..color = const Color(0x5474977a)
       ..strokeWidth = .65
       ..style = PaintingStyle.stroke;
     for (int orbit = 0; orbit < 3; orbit++) {

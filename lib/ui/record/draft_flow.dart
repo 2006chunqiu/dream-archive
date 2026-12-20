@@ -548,31 +548,23 @@ class _ReviewPageState extends State<ReviewPage> {
                 hintText: '写下或修改梦的内容。原话会保留下来，方便以后回看。',
               ),
             ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                const Icon(
-                  Icons.lock_outline,
-                  size: 13,
-                  color: DreamColors.textDim,
-                ),
-                const SizedBox(width: 4),
-                Expanded(
-                  child: Text(
-                    'AI 原始转写${(d.transcriptRaw ?? '').isEmpty ? '：暂无（可用手动输入）' : '：已保留，不被校订覆盖'}',
-                    style: DreamType.small.copyWith(fontSize: 12),
-                  ),
-                ),
-                if (!widget.manualEntry)
-                  TextButton(
-                    onPressed: _extract,
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size(48, 40),
+            if ((d.transcriptRaw ?? '').isNotEmpty && !widget.manualEntry)
+              const Padding(
+                padding: EdgeInsets.only(top: 10),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.lock_outline,
+                      size: 14,
+                      color: DreamColors.textDim,
                     ),
-                    child: const Text('重新整理'),
-                  ),
-              ],
-            ),
+                    SizedBox(width: 6),
+                    Expanded(
+                      child: Text('原始转写已保留，可放心校对。', style: DreamType.small),
+                    ),
+                  ],
+                ),
+              ),
             if (_proposal.validated || _symbols.isNotEmpty) ...[
               const SizedBox(height: 8),
               const Divider(),
@@ -756,7 +748,7 @@ class _ReviewPageState extends State<ReviewPage> {
               ),
               const SizedBox(height: 8),
               Text(
-                '整理结果只是草稿，需要你核对后才会入库；不满意可以手动填写。',
+                '可以直接保存原话，也可以先整理再确认。',
                 style: DreamType.small.copyWith(fontSize: 12),
               ),
             ],

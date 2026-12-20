@@ -116,125 +116,179 @@ class _LibraryPageState extends State<LibraryPage> {
     );
   }
 
+  bool _filters = false;
   Widget _header(bool hasFilter) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 20, 8, 4),
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 4),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const GalleryTitle('梦库', '沿着时间，找回细节', Relic.books),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _iconBtn(Icons.search, '搜索', () => _push(const SearchPage())),
-              _iconBtn(
-                Icons.insights_outlined,
-                '统计',
-                () => _push(const StatsPage()),
+              Expanded(
+                child: Material(
+                  color: DreamColors.card,
+                  shape: const StadiumBorder(
+                    side: BorderSide(color: DreamColors.hairline),
+                  ),
+                  child: InkWell(
+                    customBorder: const StadiumBorder(),
+                    onTap: () => _push(const SearchPage()),
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 13,
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.search_rounded,
+                            size: 21,
+                            color: DreamColors.moon,
+                          ),
+                          SizedBox(width: 9),
+                          Expanded(
+                            child: Text('搜索梦境、意象', style: DreamType.small),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
-              _iconBtn(
-                Icons.hub_outlined,
-                '意象图谱',
-                () => _push(const GraphPage()),
-              ),
-              _iconBtn(
-                Icons.groups_outlined,
-                '人物表',
-                () => _push(const PeoplePage()),
+              PopupMenuButton<int>(
+                tooltip: '梦库工具',
+                icon: const Icon(Icons.more_horiz_rounded),
+                onSelected: (v) {
+                  _push(
+                    [
+                      const StatsPage(),
+                      const GraphPage(),
+                      const PeoplePage(),
+                    ][v],
+                  );
+                },
+                itemBuilder: (_) => const [
+                  PopupMenuItem(value: 0, child: Text('统计')),
+                  PopupMenuItem(value: 1, child: Text('意象图谱')),
+                  PopupMenuItem(value: 2, child: Text('人物表')),
+                ],
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: Row(
-              children: [
-                SegmentedButton<bool>(
-                  showSelectedIcon: false,
-                  segments: const [
-                    ButtonSegment(
-                      value: false,
-                      label: Text('时间线'),
-                      icon: Icon(Icons.view_agenda_outlined),
-                    ),
-                    ButtonSegment(
-                      value: true,
-                      label: Text('日历'),
-                      icon: Icon(Icons.calendar_month_outlined),
-                    ),
-                  ],
-                  selected: {_calendar},
-                  onSelectionChanged: (s) => _setCalendar(s.first),
-                  style: const ButtonStyle(
-                    visualDensity: VisualDensity.compact,
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              for (final pair in [(false, '时间线'), (true, '日历')])
+                TextButton(
+                  onPressed: () => _setCalendar(pair.$1),
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(54, 48),
+                    padding: const EdgeInsets.symmetric(horizontal: 7),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        pair.$2,
+                        style: DreamType.body.copyWith(
+                          fontWeight: _calendar == pair.$1
+                              ? FontWeight.w700
+                              : FontWeight.w400,
+                          color: _calendar == pair.$1
+                              ? DreamColors.text
+                              : DreamColors.textDim,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Container(
+                        height: 3,
+                        width: 18,
+                        decoration: BoxDecoration(
+                          color: _calendar == pair.$1
+                              ? DreamColors.dream
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const Spacer(),
-                if (slf.state.sampleMode)
-                  const DPill(
-                    '示例',
-                    color: DreamColors.moon,
-                    icon: Icons.badge_outlined,
-                  ),
-              ],
-            ),
+              const Spacer(),
+              if (slf.state.sampleMode) const DPill('示例', dense: true),
+              TextButton.icon(
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                ),
+                onPressed: () => setState(() => _filters = !_filters),
+                icon: Icon(
+                  Icons.tune_rounded,
+                  size: 17,
+                  color: hasFilter ? DreamColors.dream : DreamColors.textDim,
+                ),
+                label: Text(
+                  _filters
+                      ? '收起'
+                      : hasFilter
+                      ? '已筛选'
+                      : '筛选',
+                  style: DreamType.small,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 8),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                ChoiceChip(
-                  label: Text(
-                    _dateFilter == null
-                        ? '全部日期'
-                        : DreamTime.dateKey(_dateFilter!),
+          if (_filters)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  ActionChip(
+                    avatar: const Icon(Icons.calendar_today_outlined, size: 16),
+                    label: Text(
+                      _dateFilter == null
+                          ? '全部日期'
+                          : DreamTime.dateKey(_dateFilter!),
+                    ),
+                    onPressed: _pickDate,
                   ),
-                  selected: _dateFilter != null,
-                  avatar: const Icon(Icons.event_outlined, size: 16),
-                  onSelected: (_) => _pickDate(),
-                ),
-                const SizedBox(width: 8),
-                for (final m in Mood.values) ...[
-                  ChoiceChip(
-                    label: Text(m.label),
-                    selected: _mood == m,
-                    onSelected: (on) {
-                      setState(() => _mood = on ? m : null);
-                      _load();
-                    },
-                  ),
-                  const SizedBox(width: 6),
+                  for (final m in Mood.values)
+                    ChoiceChip(
+                      label: Text(m.label),
+                      selected: _mood == m,
+                      onSelected: (on) {
+                        setState(() => _mood = on ? m : null);
+                        _load();
+                      },
+                    ),
                 ],
-                if (hasFilter)
-                  TextButton(
-                    onPressed: () {
-                      setState(() {
-                        _mood = null;
-                        _dateFilter = null;
-                      });
-                      _load();
-                    },
-                    child: const Text('清除筛选'),
-                  ),
-              ],
+              ),
             ),
-          ),
-          if (slf.state.sampleMode)
-            const Padding(
-              padding: EdgeInsets.only(top: 8, right: 8),
-              child: InlineHint('示例梦带有标记，默认不计入个人统计，也不参与检索上下文与周报。'),
+          if (hasFilter)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: InputChip(
+                label: Text(
+                  [
+                    if (_dateFilter != null) DreamTime.dateKey(_dateFilter!),
+                    if (_mood != null) _mood!.label,
+                  ].join('  ·  '),
+                ),
+                deleteButtonTooltipMessage: '清除筛选',
+                onDeleted: () {
+                  setState(() {
+                    _dateFilter = null;
+                    _mood = null;
+                  });
+                  _load();
+                },
+              ),
             ),
+          if (slf.state.sampleMode) const InlineHint('示例梦不计入个人统计、解读和周报。'),
         ],
       ),
-    );
-  }
-
-  Widget _iconBtn(IconData icon, String label, VoidCallback onTap) {
-    return IconButton(
-      icon: Icon(icon, size: 22),
-      tooltip: label,
-      onPressed: onTap,
     );
   }
 
@@ -340,7 +394,10 @@ class _LibraryPageState extends State<LibraryPage> {
             children: [
               Row(
                 children: [
-                  Text(DreamTime.dateFromKey(key), style: DreamType.section),
+                  Text(
+                    DreamTime.dateFromKey(key),
+                    style: DreamType.label.copyWith(color: DreamColors.moon),
+                  ),
                   const SizedBox(width: 8),
                   Text(
                     DreamTime.weekday(DateTime.parse(key)),
@@ -494,30 +551,37 @@ class DreamRow extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: DreamType.small,
           ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              DraftStatusChip(dream: d),
-              const Spacer(),
-              if (d.audioPath != null) ...[
-                const Icon(
-                  Icons.graphic_eq,
-                  size: 14,
-                  color: DreamColors.textDim,
-                ),
-                const SizedBox(width: 3),
+          if (d.status != DreamStatus.ready || d.audioPath != null) ...[
+            const SizedBox(height: 9),
+            Wrap(
+              spacing: 10,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                if (d.status != DreamStatus.ready) DraftStatusChip(dream: d),
+                if (d.audioPath != null)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.graphic_eq_rounded,
+                        size: 16,
+                        color: DreamColors.moon,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        DreamTime.mmssFromMs(d.audioDurationMs),
+                        style: DreamType.small,
+                      ),
+                    ],
+                  ),
                 Text(
-                  DreamTime.mmssFromMs(d.audioDurationMs),
-                  style: DreamType.small.copyWith(fontSize: 12),
+                  DreamTime.friendly(DreamTime.parseOrNow(d.recordedAt)),
+                  style: DreamType.small,
                 ),
-                const SizedBox(width: 10),
               ],
-              Text(
-                DreamTime.friendly(DreamTime.parseOrNow(d.recordedAt)),
-                style: DreamType.small.copyWith(fontSize: 12),
-              ),
-            ],
-          ),
+            ),
+          ],
         ],
       ),
     );

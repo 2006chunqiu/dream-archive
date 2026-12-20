@@ -164,6 +164,7 @@ class _RecordPageState extends State<RecordPage> with WidgetsBindingObserver {
             MoonHeader(
               date:
                   '${DreamTime.dateFromKey(DreamTime.dateKey(night))}  ·  ${DreamTime.weekday(night)}',
+              mode: _loading ? const SizedBox.shrink() : _modeStrip(),
               record: _busy ? null : _startRecording,
               write: _busy ? null : _manualWrite,
               onNight: () => Navigator.of(context).push(
@@ -178,98 +179,63 @@ class _RecordPageState extends State<RecordPage> with WidgetsBindingObserver {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const SizedBox(height: 8),
-                  DCard(
-                    onTap: () async {
-                      await Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => const WeekPage()),
-                      );
-                      _load();
-                    },
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.bar_chart_rounded,
+                  if (_drafts.isEmpty) ...[
+                    const Divider(),
+                    ListTile(
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                      leading: const Icon(
+                        Icons.calendar_view_week_outlined,
+                        color: DreamColors.moon,
+                      ),
+                      title: const Text('七夜回顾', style: DreamType.body),
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        size: 20,
+                      ),
+                      subtitle: _today > 0
+                          ? Text('今天已归档 $_today 场梦', style: DreamType.small)
+                          : null,
+                      onTap: _week,
+                    ),
+                    if (_prompt != null) ...[
+                      const Divider(),
+                      ListTile(
+                        leading: const Icon(
+                          Icons.lightbulb_outline_rounded,
                           color: DreamColors.gold,
-                          size: 30,
                         ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text('七夜回顾', style: DreamType.section),
-                              Text(
-                                _loading
-                                    ? '正在读取梦库'
-                                    : _today > 0
-                                    ? '今天已归档 $_today 场梦'
-                                    : '回看原梦、情绪和白天经历',
-                                style: DreamType.small,
-                              ),
-                            ],
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                        ),
+                        title: const Text('每日一问', style: DreamType.body),
+                        trailing: const Icon(
+                          Icons.chevron_right_rounded,
+                          size: 20,
+                        ),
+                        subtitle: Text(
+                          _prompt!.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: DreamType.small,
+                        ),
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                KnowledgeCardPage(cardId: _prompt!.id),
                           ),
-                        ),
-                        const Icon(
-                          Icons.chevron_right,
-                          color: DreamColors.textDim,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  if (!_loading) _modeStrip(),
-                  if (_prompt != null && _drafts.isEmpty) ...[
-                    const SizedBox(height: 18),
-                    DCard(
-                      color: DreamColors.night,
-                      border: DreamColors.hairline,
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              KnowledgeCardPage(cardId: _prompt!.id),
                         ),
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.auto_awesome_outlined,
-                                color: DreamColors.moon,
-                                size: 17,
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  '每日一问  ·  ${_prompt!.conceptName ?? "回忆练习"}',
-                                  style: DreamType.small.copyWith(
-                                    color: DreamColors.moon,
-                                  ),
-                                ),
-                              ),
-                              const Icon(
-                                Icons.north_east,
-                                size: 16,
-                                color: DreamColors.textDim,
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          Text(_prompt!.title, style: DreamType.body),
-                          const SizedBox(height: 4),
-                          Text(
-                            _prompt!.statement,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: DreamType.small,
-                          ),
-                        ],
+                    ],
+                  ] else
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton.icon(
+                        onPressed: _week,
+                        icon: const Icon(Icons.calendar_view_week_outlined),
+                        label: const Text('七夜回顾'),
                       ),
                     ),
-                  ],
                   if (_drafts.isNotEmpty) ...[
                     const SizedBox(height: 18),
                     SectionTitle(
@@ -315,6 +281,12 @@ class _RecordPageState extends State<RecordPage> with WidgetsBindingObserver {
     );
   }
 
+  Future<void> _week() async {
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const WeekPage()));
+    if (mounted) _load();
+  }
+
   /// 三态提示：真实试用 / 自接服务 / 示例演练。
   ///
   /// 文档要求“记梦首页让用户一眼看见真实试用、自接服务与示例演练的状态，
@@ -347,36 +319,34 @@ class _RecordPageState extends State<RecordPage> with WidgetsBindingObserver {
       color = hasAsr ? DreamColors.moon : DreamColors.warning;
       icon = hasAsr ? Icons.cloud_done_outlined : Icons.cloud_off_outlined;
     }
-    return DCard(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      onTap: () async {
-        await Navigator.of(context)
-            .push(MaterialPageRoute(builder: (_) => AiSettingsPage(slf: slf)));
-        _load();
-      },
-      child: Row(
-        children: [
-          Icon(icon, size: 18, color: color),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: DreamType.body.copyWith(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: color,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(detail, style: DreamType.small),
-              ],
+    return Tooltip(
+      message: detail,
+      child: TextButton(
+        style: TextButton.styleFrom(
+          foregroundColor: color,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+        ),
+        onPressed: () async {
+          await Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => AiSettingsPage(slf: slf)));
+          if (mounted) _load();
+        },
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 16, color: color),
+            const SizedBox(width: 5),
+            Flexible(
+              child: Text(
+                label,
+                style: DreamType.small.copyWith(fontSize: 12, color: color),
+              ),
             ),
-          ),
-          Text('设置', style: DreamType.small.copyWith(color: DreamColors.moon)),
-        ],
+            const SizedBox(width: 2),
+            const Icon(Icons.keyboard_arrow_down_rounded, size: 16),
+          ],
+        ),
       ),
     );
   }
@@ -877,7 +847,7 @@ class _RoundAction extends StatelessWidget {
               child: Icon(
                 icon,
                 size: 28,
-                color: highlight ? const Color(0xFF0B0D1E) : DreamColors.text,
+                color: highlight ? const Color(0xFFFFFFFF) : DreamColors.text,
               ),
             ),
           ),

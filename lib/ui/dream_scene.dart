@@ -487,17 +487,17 @@ class _Studio extends CustomPainter {
     final viewer = stage == DreamStage.viewer;
     final gradient = stage == DreamStage.strip
         ? const LinearGradient(
-            colors: [Color(0xEE111E3A), Color(0xCD23305A), Color(0x001A254A)],
+            colors: [Color(0xEEFCF8EF), Color(0xCDFCF8EF), Color(0x00FCF8EF)],
             stops: [0, .34, .71],
           )
         : LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: const [
-              Color(0xC60C1630),
-              Color(0x001A254A),
-              Color(0x000A1121),
-              Color(0xBA0A1121),
+              Color(0xF9FCF8EF),
+              Color(0x00FCF8EF),
+              Color(0x00FCF8EF),
+              Color(0xF9FCF8EF),
               DreamColors.night,
             ],
             stops: viewer
@@ -512,7 +512,7 @@ class _Studio extends CustomPainter {
           ..shader = const RadialGradient(
             center: Alignment(-.88, -.76),
             radius: .39,
-            colors: [Color(0x640A1121), Color(0x000A1121)],
+            colors: [Color(0x64FCF8EF), Color(0x00FCF8EF)],
           ).createShader(rect),
       );
     }

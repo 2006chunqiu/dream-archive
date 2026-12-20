@@ -463,7 +463,7 @@ class _ScaleRow extends StatelessWidget {
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: value == i
-                          ? const Color(0xFF0B0D1E)
+                          ? const Color(0xFFFFFFFF)
                           : DreamColors.text,
                     ),
                   ),

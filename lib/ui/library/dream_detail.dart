@@ -226,32 +226,13 @@ class _DreamDetailPageState extends State<DreamDetailPage> {
           ],
           const SizedBox(height: 20),
           _structured(d, ready),
-          if (ready && !d.isSample)
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('梦中知道自己在做梦'),
-              subtitle: const Text('标为清醒梦，计入七日观察'),
-              value: d.isLucid,
-              onChanged: (v) async {
-                try {
-                  await slf.db.run('UPDATE dreams SET is_lucid=? WHERE id=?', [
-                    v ? 1 : 0,
-                    d.id,
-                  ]);
-                  if (mounted) await _load();
-                } catch (_) {
-                  if (context.mounted)
-                    Crumbs.show(context, '未能更改标记，请重试', error: true);
-                }
-              },
-            ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
           // U02：把「昨晚的背景」直接放在详情里，按夜晚日期关联打点。
           _backgroundCard(d),
-          if (ready && !d.isSample && _symbols.isNotEmpty) ...[
+          if (ready && !d.isSample && _similar.isNotEmpty) ...[
             const SizedBox(height: 20),
             const SectionTitle('相似梦 · 按共同意象'),
-            if (_similar.isEmpty) const InlineHint('还没有出现相同意象的其他梦。'),
+
             for (final item in _similar)
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -285,7 +266,7 @@ class _DreamDetailPageState extends State<DreamDetailPage> {
                 ),
               ),
           ],
-          if (ready) ...[
+          if (ready && _observations.isNotEmpty) ...[
             const SizedBox(height: 20),
             SectionTitle(
               '个人观察',
@@ -294,16 +275,32 @@ class _DreamDetailPageState extends State<DreamDetailPage> {
                 style: DreamType.small,
               ),
             ),
-            if (_observations.isEmpty)
-              const InlineHint('点下方「解梦」对照画像、旧梦与打点。综合解读保存在解梦页，单场观察列在这里。')
-            else
-              for (final o in _observations) ...[
-                _ObservationTile(interp: o),
-                const SizedBox(height: 8),
-              ],
+            for (final o in _observations) ...[
+              _ObservationTile(interp: o),
+              const SizedBox(height: 8),
+            ],
           ],
-          const SizedBox(height: 20),
-          const InlineHint('续写、解读与原梦分别保存；原梦只读，编辑会生成新的修订。'),
+
+          const SizedBox(height: 16), const Divider(),
+          if (ready && !d.isSample)
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('梦中知道自己在做梦'),
+              subtitle: const Text('标为清醒梦，计入七日观察'),
+              value: d.isLucid,
+              onChanged: (v) async {
+                try {
+                  await slf.db.run('UPDATE dreams SET is_lucid=? WHERE id=?', [
+                    v ? 1 : 0,
+                    d.id,
+                  ]);
+                  if (mounted) await _load();
+                } catch (_) {
+                  if (context.mounted)
+                    Crumbs.show(context, '未能更改标记，请重试', error: true);
+                }
+              },
+            ),
         ],
       ),
     );
@@ -402,24 +399,32 @@ class _DreamDetailPageState extends State<DreamDetailPage> {
           DreamTime.dateFromKey(d.nightDate),
           icon: Icons.nightlight_outlined,
         ),
-        StatusChip(d.status),
+        if (d.status != DreamStatus.ready) StatusChip(d.status),
         if (d.moodEnum != null)
           MoodPill(d.moodEnum, intensity: d.moodIntensity),
         if (d.isLucid) const DPill('清醒梦', color: DreamColors.moon),
         if (d.isNightmare) const DPill('噩梦', color: DreamColors.error),
         if (d.isInterrupted) const DPill('中途醒来', color: DreamColors.warning),
-        DPill('修订 ${d.revision}', color: DreamColors.textDim),
+        if (d.revision > 1) Text('修订 ${d.revision}', style: DreamType.small),
       ],
     );
   }
 
   Widget _originalCard(Dream d) {
     return DCard(
+      color: const Color(0xfff9f0dd),
+      border: Colors.transparent,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
+              const Icon(
+                Icons.format_quote_rounded,
+                size: 22,
+                color: DreamColors.gold,
+              ),
+              const SizedBox(width: 6),
               const Text('原话', style: DreamType.label),
               const Spacer(),
               if (d.isSample)
@@ -476,7 +481,8 @@ class _DreamDetailPageState extends State<DreamDetailPage> {
         children: [
           const Text('整理', style: DreamType.label),
           const SizedBox(height: 10),
-          if ((d.summary ?? '').isNotEmpty) ...[
+          if ((d.summary ?? '').isNotEmpty &&
+              !d.text.contains(d.summary!.trim())) ...[
             Text(d.summary!, style: DreamType.body),
             const SizedBox(height: 10),
           ],

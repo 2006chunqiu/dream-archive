@@ -56,7 +56,7 @@ class AccountSwitch extends StatelessWidget {
         onTap: change,
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         leading: CircleAvatar(
-          backgroundColor: const Color(0xFF373959),
+          backgroundColor: DreamColors.apricot,
           child: demo
               ? const Text('屿', style: DreamType.section)
               : const Icon(
